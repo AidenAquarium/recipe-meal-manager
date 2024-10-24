@@ -35,7 +35,7 @@ public class EditorPanel extends JPanel
     JButton button = new JButton(imageIcon);
     buttonContainer.add(button);
     
-    
+    add(buttonContainer);
     
     
     
