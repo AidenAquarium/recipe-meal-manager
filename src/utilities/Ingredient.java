@@ -51,6 +51,30 @@ public class Ingredient
   {
     return details;
   }
+  
+  /**
+   * Get the amount of the ingredient.
+   * 
+   * Example: The 25 in 25 grams
+   * 
+   * @return The amount of the ingredient
+   */
+  public Double getIngredientAmount()
+  {
+    return ingredientAmount;
+  }
+
+  /**
+   * Getter for the Unit of Measurement used in Ingredient amount.
+   * 
+   * Example: The grams in 25 grams
+   * 
+   * @return The unit of measurement used in the ingredient.
+   */
+  public String getUnitOfMeasurement()
+  {
+    return unitOfMeasurement;
+  }
 
   
 }
