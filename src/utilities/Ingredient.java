@@ -10,8 +10,25 @@ public class Ingredient
 {
   private String name;
   private String details;
-  private int ingredientAmount;
+  private Double ingredientAmount;
   private String unitOfMeasurement;
+  
+  /**
+   * Constructor for ingredient objects.
+   * 
+   * @param name Name of the ingredient
+   * @param details Details of the ingredient
+   * @param ingredientAmount Amount of ingredient
+   * @param unitOfMeasurement Unit used in the amount of ingredient
+   */
+  public Ingredient(final String name, final String details, 
+      final Double ingredientAmount, final String unitOfMeasurement) 
+  {
+    this.name = name;
+    this.details = details;
+    this.ingredientAmount = ingredientAmount;
+    this.unitOfMeasurement = unitOfMeasurement;
+  }
   
   /**
    * Get the name of the ingredient.
@@ -24,13 +41,16 @@ public class Ingredient
   }
   
   /**
-   * Set the name of the ingredient.
+   * Get the details of the ingredient.
    * 
-   * @param name Name to be set.
+   * Example: ground, diced, shredded
+   * 
+   * @return Details of the ingredient.
    */
-  public void setName(final String name)
+  public String getDetails()
   {
-    this.name = name;
+    return details;
   }
+
   
 }
