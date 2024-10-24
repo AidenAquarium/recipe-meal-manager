@@ -20,10 +20,21 @@ public class Ingredient
    * @param details Details of the ingredient
    * @param ingredientAmount Amount of ingredient
    * @param unitOfMeasurement Unit used in the amount of ingredient
+   * 
+   * @throws IllegalArgumentException Throws if any argument is null or empty.
    */
   public Ingredient(final String name, final String details, 
-      final Double ingredientAmount, final String unitOfMeasurement) 
+      final Double ingredientAmount, final String unitOfMeasurement) throws IllegalArgumentException
   {
+    // If any of the arguments are empty or null, Throw an IllegalArguementException
+    if (name == null || name.strip().length() == 0
+        || details == null || details.strip().length() == 0
+        || ingredientAmount == null || ingredientAmount == 0.0
+        || unitOfMeasurement == null || unitOfMeasurement.strip().length() == 0) 
+    {
+      throw new IllegalArgumentException();
+    }
+    
     this.name = name;
     this.details = details;
     this.ingredientAmount = ingredientAmount;

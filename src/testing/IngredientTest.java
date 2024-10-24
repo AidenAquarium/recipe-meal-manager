@@ -13,21 +13,85 @@ import utilities.Ingredient;
  */
 public class IngredientTest
 {
-  Ingredient testIngredient;
   
   String ingredientName = "cinnamon";
   String ingredientDetails = "ground";
   Double ingredientAmount = 0.25;
   String ingredientAmountType = "teaspoons";
+  String emptyStr = "";
   
+  Ingredient testIngredient = new Ingredient(ingredientName, ingredientDetails,
+      ingredientAmount, ingredientAmountType);
   /**
    * Testing method for Constructor.
    */
   @Test
-  public void testCtor() 
+  public void testCtorInvalid() 
+  {
+    try 
+    {
+      testIngredient = new Ingredient(null, ingredientDetails,
+          ingredientAmount, ingredientAmountType);
+      fail();
+    } catch (IllegalArgumentException e) 
+    {
+      
+    }
+    assertThrows(
+        IllegalArgumentException.class,
+        () -> testIngredient = new Ingredient(null, ingredientDetails,
+            ingredientAmount, ingredientAmountType));
+    
+    assertThrows(
+        IllegalArgumentException.class,
+        () -> testIngredient = new Ingredient(emptyStr, ingredientDetails,
+            ingredientAmount, ingredientAmountType));
+    
+    
+    // IngredientDetails
+    assertThrows(
+        IllegalArgumentException.class,
+        () -> testIngredient = new Ingredient(ingredientName, null,
+            ingredientAmount, ingredientAmountType));
+   
+    assertThrows(
+        IllegalArgumentException.class,
+        () -> testIngredient = new Ingredient(ingredientName, emptyStr,
+            ingredientAmount, ingredientAmountType));
+    
+    
+    // IngredientAmount
+    assertThrows(
+        IllegalArgumentException.class,
+        () -> testIngredient = new Ingredient(ingredientName, ingredientDetails,
+            null, ingredientAmountType));
+    
+    assertThrows(
+        IllegalArgumentException.class,
+        () -> testIngredient = new Ingredient(ingredientName, ingredientDetails,
+            0.0, ingredientAmountType));
+    
+    
+    // IngredientAmountType
+    assertThrows(
+        IllegalArgumentException.class,
+        () -> testIngredient = new Ingredient(ingredientName, ingredientDetails,
+            ingredientAmount, null));
+    
+    assertThrows(
+        IllegalArgumentException.class,
+        () -> testIngredient = new Ingredient(ingredientName, ingredientDetails,
+            ingredientAmount, emptyStr));
+  }
+  
+  /**
+   * 
+   */
+  @Test
+  public void testCtorRegular()
   {
     testIngredient = new Ingredient(ingredientName, ingredientDetails,
-          ingredientAmount, ingredientAmountType);
+        ingredientAmount, ingredientAmountType);
   }
   
   /**
@@ -39,9 +103,30 @@ public class IngredientTest
     assertEquals(ingredientName, testIngredient.getName());
   }
   
-  // GetDetails Test
+  /**
+   * Testing method for getDetails.
+   */
+  @Test
+  public void testGetDetails() 
+  {
+    assertEquals(ingredientDetails, testIngredient.getDetails());
+  }
   
-  // GetIngredientAmount Test
+  /**
+   * Testing method for getIngredientAmount.
+   */
+  @Test
+  public void testGetIngredientAmount() 
+  {
+    assertEquals(ingredientAmount, testIngredient.getIngredientAmount());
+  }
   
-  // GetUnitOfMeasurement Test
+  /**
+   * Testing Method for unit of measurement. 
+   */
+  @Test
+  public void testGetUnitOfMeasurement() 
+  {
+    assertEquals(ingredientAmountType, testIngredient.getUnitOfMeasurement());
+  }
 }
