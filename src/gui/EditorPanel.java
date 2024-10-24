@@ -1,10 +1,10 @@
 package gui;
 
-import java.awt.BorderLayout;
+import java.awt.Container;
 
+import javax.swing.BoxLayout;
 import javax.swing.ImageIcon;
-import javax.swing.JMenuBar;
-import javax.swing.JMenuItem;
+import javax.swing.JButton;
 import javax.swing.JPanel;
 
 /**
@@ -24,14 +24,21 @@ public class EditorPanel extends JPanel
   {
     super();
     
-    // Border Layout To add menu bar
-    setLayout(new BorderLayout());
+    // Border Layout To add menu icons
+    setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
     
-    // Create the Menu Bar
-    JMenuBar menuBar = new JMenuBar();
+    Container buttonContainer = new Container(); // Container to hold buttons
+    buttonContainer.setLayout(new BoxLayout(buttonContainer, BoxLayout.X_AXIS));
+
+    // Create the add Button
+    ImageIcon imageIcon = new ImageIcon("/f24team4e/src/icons/add_24dp_E8EAED.svg");
+    JButton button = new JButton(imageIcon);
+    buttonContainer.add(button);
     
-    // Create the New button
-    ImageIcon imageicon = new ImageIcon();
-    JMenuItem item = new JMenuItem();
+    
+    
+    
+    
+    
   }
 }
