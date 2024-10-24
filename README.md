@@ -10,7 +10,6 @@
 
 ### Task(s)
 
-- 1051 - Meal Editor
 - 10534 - Calorie Calculator Window
 - 10537 - Shopping List Viewer
 - 10544 - Process Viewer
