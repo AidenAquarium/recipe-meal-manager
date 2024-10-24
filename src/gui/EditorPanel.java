@@ -1,6 +1,7 @@
 package gui;
 
 import java.awt.Container;
+import java.net.URL;
 
 import javax.swing.BoxLayout;
 import javax.swing.ImageIcon;
@@ -31,7 +32,8 @@ public class EditorPanel extends JPanel
     buttonContainer.setLayout(new BoxLayout(buttonContainer, BoxLayout.X_AXIS));
 
     // Create the add Button
-    ImageIcon imageIcon = new ImageIcon("/f24team4e/src/icons/add_24dp_E8EAED.svg");
+    URL iconURL = getClass().getResource("/icons/add_24dp_E8EAED.png");
+    ImageIcon imageIcon = new ImageIcon(iconURL);
     JButton button = new JButton(imageIcon);
     buttonContainer.add(button);
     
