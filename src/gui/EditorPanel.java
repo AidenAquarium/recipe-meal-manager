@@ -1,5 +1,10 @@
 package gui;
 
+import java.awt.BorderLayout;
+
+import javax.swing.ImageIcon;
+import javax.swing.JMenuBar;
+import javax.swing.JMenuItem;
 import javax.swing.JPanel;
 
 /**
@@ -18,5 +23,15 @@ public class EditorPanel extends JPanel
   public EditorPanel() 
   {
     super();
+    
+    // Border Layout To add menu bar
+    setLayout(new BorderLayout());
+    
+    // Create the Menu Bar
+    JMenuBar menuBar = new JMenuBar();
+    
+    // Create the New button
+    ImageIcon imageicon = new ImageIcon();
+    JMenuItem item = new JMenuItem();
   }
 }
