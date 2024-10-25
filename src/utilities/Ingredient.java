@@ -56,7 +56,7 @@ public class Ingredient
     this.name = "beef";
     this.details = "ground";
     this.ingredientAmount = 1.0;
-    this.unitOfMeasurement = "pound";
+    this.unitOfMeasurement = "pounds";
   }
   
   /**

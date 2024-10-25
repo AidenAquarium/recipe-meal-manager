@@ -139,7 +139,9 @@ public class IngredientTest
     testIngredient = new Ingredient();
     
     assertEquals(testIngredient.getName(), "beef");
-    assertEquals(testIngredient.getName(), "ground");
+    assertEquals(testIngredient.getDetails(), "ground");
+    assertEquals(testIngredient.getIngredientAmount(), 1.0);  
+    assertEquals(testIngredient.getUnitOfMeasurement(), "pounds");
 
   }
 }
