@@ -33,12 +33,30 @@ public class Ingredient
         || unitOfMeasurement == null || unitOfMeasurement.strip().length() == 0) 
     {
       throw new IllegalArgumentException();
-    }
+    } 
     
     this.name = name;
     this.details = details;
     this.ingredientAmount = ingredientAmount;
     this.unitOfMeasurement = unitOfMeasurement;
+  }
+  
+  /**
+   * Default Ctor for testing.
+   * 
+   * Creates an Ingredient with the values:
+   * 
+   * Name: beef
+   * Details: ground
+   * IngredientAmount: 1.0
+   * Unit of Measurement: pound
+   */
+  public Ingredient() 
+  {
+    this.name = "beef";
+    this.details = "ground";
+    this.ingredientAmount = 1.0;
+    this.unitOfMeasurement = "pound";
   }
   
   /**
