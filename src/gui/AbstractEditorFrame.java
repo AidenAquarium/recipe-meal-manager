@@ -33,8 +33,10 @@ public abstract class AbstractEditorFrame extends JFrame implements Editor
   {
     super();
     
-    setPreferredSize(new Dimension(500, 300)); // Set the size of the frame    
-    
+    setPreferredSize(new Dimension(600, 400)); // Set the size of the frame    
+    JFrame testFrame = new JFrame();
+    testFrame.setTitle("");
+    setTitle("KiLowBites Base Editor");
     
     // Create the elements in the Frame
     Container allContainer = new Container(); // Container that holds all the GUI items
@@ -131,30 +133,17 @@ public abstract class AbstractEditorFrame extends JFrame implements Editor
   }
 
   @Override
-  public void reset()
-  {
-    // TODO Auto-generated method stub
-    
-  }
+  public abstract void reset();
 
   @Override
-  public void saveAsDialog()
-  {
-    // TODO Auto-generated method stub
-    
-  }
+  public abstract void saveAsDialog();
 
   @Override
-  public void save()
-  {
-    // TODO Auto-generated method stub
-    
-  }
+  public abstract void save();
 
   @Override
   public void close()
   {
-    // TODO Auto-generated method stub
-    
+    System.exit(0);
   }
 }
