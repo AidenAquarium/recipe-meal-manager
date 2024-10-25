@@ -28,6 +28,7 @@ public abstract class AbstractEditorFrame extends JFrame implements Editor
   {
     super();
     
+    setPreferredSize(new Dimension(400, 500));
     // Container that holds all the GUI items
     Container allContainer = new Container();
     allContainer.setLayout(new BoxLayout(allContainer, BoxLayout.X_AXIS));
@@ -58,12 +59,14 @@ public abstract class AbstractEditorFrame extends JFrame implements Editor
     JButton button = createButton(imageIcon); // Creating button
     buttonContainer.add(button);
     
+    
     // Create the file open button
     iconURL = getClass().getResource("/icons/file_open_24dp_434343.png");
     imageIcon = new ImageIcon(iconURL);
     
     button = createButton(imageIcon);
     buttonContainer.add(button);
+    
     
     // Create the save button
     iconURL = getClass().getResource("/icons/save_24dp_434343.png");
@@ -72,6 +75,7 @@ public abstract class AbstractEditorFrame extends JFrame implements Editor
     button = createButton(imageIcon);
     buttonContainer.add(button);
     
+    
     // Create the save as button
     iconURL = getClass().getResource("/icons/close_24dp_434343.png");
     imageIcon = new ImageIcon(iconURL);
@@ -79,12 +83,14 @@ public abstract class AbstractEditorFrame extends JFrame implements Editor
     button = createButton(imageIcon);
     buttonContainer.add(button);
     
+    
     // Create the close button
     iconURL = getClass().getResource("/icons/save_as_24dp_434343.png");
     imageIcon = new ImageIcon(iconURL);
     
     button = createButton(imageIcon);
     buttonContainer.add(button);
+    
     
     basePanel.add(buttonContainer);
     return basePanel;
