@@ -105,5 +105,13 @@ public class Ingredient
     return unitOfMeasurement;
   }
 
-  
+  /**
+   * Returns the Ingredient Name.
+   * 
+   * @return String
+   */
+  public String toString()
+  {
+    return getName();
+  }
 }

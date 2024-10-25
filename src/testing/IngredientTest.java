@@ -91,12 +91,13 @@ public class IngredientTest
   }
   
   /**
-   * Testing method for getName.
+   * Testing method for getName and toString.
    */
   @Test
   public void testGetName()
   {
     assertEquals(ingredientName, testIngredient.getName());
+    assertEquals(ingredientName, testIngredient.toString());
   }
   
   /**
