@@ -1,5 +1,6 @@
 package gui;
 
+import java.awt.Color;
 import java.awt.Container;
 import java.awt.Dimension;
 import java.net.URL;
@@ -48,18 +49,31 @@ public abstract class AbstractEditorFrame extends JFrame implements Editor
     // Create the add button
     URL iconURL = getClass().getResource("/icons/add_24dp_E8EAED.png");
     ImageIcon imageIcon = new ImageIcon(iconURL);
-    JButton button = new JButton(imageIcon);
-    button.setMaximumSize(new Dimension(50, 50));
+    JButton button = createButton(imageIcon);
     buttonContainer.add(button);
     
     // Create the file open button
     iconURL = getClass().getResource("/icons/file_open_24dp_E8EAED.png");
     imageIcon = new ImageIcon(iconURL);
-    button = new JButton(imageIcon);
+    button = createButton(imageIcon);
     buttonContainer.add(button);
     
     basePanel.add(buttonContainer);
     return basePanel;
+  }
+  
+  /**
+   * Creates a button.
+   * 
+   * @param icon Icon to be put into button
+   * @return JButton Button with icon
+   */
+  public JButton createButton(final ImageIcon icon) 
+  {
+    JButton button = new JButton(icon);
+    button.setBackground(Color.GRAY);
+    button.setMaximumSize(new Dimension(50, 50));
+    return button;
   }
 
   @Override
