@@ -11,7 +11,7 @@ public class Ingredient
   private String name;
   private String details;
   private Double ingredientAmount;
-  private String unitOfMeasurement;
+  private Unit unitOfMeasurement;
   
   /**
    * Constructor for ingredient objects.
@@ -24,13 +24,13 @@ public class Ingredient
    * @throws IllegalArgumentException Throws if any argument is null or empty.
    */
   public Ingredient(final String name, final String details, 
-      final Double ingredientAmount, final String unitOfMeasurement) throws IllegalArgumentException
+      final Double ingredientAmount, final Unit unitOfMeasurement) throws IllegalArgumentException
   {
     // If any of the arguments are empty or null, Throw an IllegalArguementException
     if (name == null || name.strip().length() == 0
         || details == null || details.strip().length() == 0
         || ingredientAmount == null || ingredientAmount == 0.0
-        || unitOfMeasurement == null || unitOfMeasurement.strip().length() == 0) 
+        || unitOfMeasurement == null) 
     {
       throw new IllegalArgumentException();
     } 
@@ -49,14 +49,14 @@ public class Ingredient
    * Name: beef
    * Details: ground
    * IngredientAmount: 1.0
-   * Unit of Measurement: pound
+   * Unit of Measurement: Unit.POUND
    */
   public Ingredient() 
   {
     this.name = "beef";
     this.details = "ground";
     this.ingredientAmount = 1.0;
-    this.unitOfMeasurement = "pounds";
+    this.unitOfMeasurement = Unit.POUND;
   }
   
   /**
@@ -100,7 +100,7 @@ public class Ingredient
    * 
    * @return The unit of measurement used in the ingredient.
    */
-  public String getUnitOfMeasurement()
+  public Unit getUnitOfMeasurement()
   {
     return unitOfMeasurement;
   }

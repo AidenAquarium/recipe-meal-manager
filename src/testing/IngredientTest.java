@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Test;
 
 
 import utilities.Ingredient;
+import utilities.Unit;
 /**
  * Ingredient Testing Class.
  * 
@@ -17,7 +18,7 @@ public class IngredientTest
   String ingredientName = "cinnamon";
   String ingredientDetails = "ground";
   Double ingredientAmount = 0.25;
-  String ingredientAmountType = "teaspoons";
+  Unit ingredientAmountType = Unit.TEASPOONS;
   String emptyStr = "";
   
   Ingredient testIngredient = new Ingredient(ingredientName, ingredientDetails,
@@ -77,11 +78,6 @@ public class IngredientTest
         IllegalArgumentException.class,
         () -> testIngredient = new Ingredient(ingredientName, ingredientDetails,
             ingredientAmount, null));
-    
-    assertThrows(
-        IllegalArgumentException.class,
-        () -> testIngredient = new Ingredient(ingredientName, ingredientDetails,
-            ingredientAmount, emptyStr));
   }
   
   /**
@@ -139,9 +135,9 @@ public class IngredientTest
     testIngredient = new Ingredient();
     
     assertEquals(testIngredient.getName(), "beef");
-    assertEquals(testIngredient.getDetails(), "ground");
+    assertEquals(testIngredient.getDetails(), ingredientDetails);
     assertEquals(testIngredient.getIngredientAmount(), 1.0);  
-    assertEquals(testIngredient.getUnitOfMeasurement(), "pounds");
+    assertEquals(testIngredient.getUnitOfMeasurement(), Unit.POUND);
 
   }
 }
