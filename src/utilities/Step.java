@@ -1,34 +1,27 @@
 package utilities;
 
-import java.util.ArrayList;
-import java.util.List;
-
 public class Step {
-	private List<Ingredient> ingredients;
-	private List<Utensil> utensils;
+	private Ingredient ingredient;
+	private Utensil utensil;
 	private String action;
 	private String details;
 	private int position;
 
-	public Step() {
-		this(new ArrayList<Ingredient>(), new ArrayList<Utensil>(), "", "", 0);
-	}
-
-	public Step(final List<Ingredient> ingredients, final List<Utensil> utensils, final String action,
-			final String details, final int position) {
-		this.ingredients = ingredients;
-		this.utensils = utensils;
+	public Step(final Ingredient ingredient, final 
+				Utensil utensil, final String action, final String details, final int position) {
+		this.ingredient = ingredient;
+		this.utensil = utensil;
 		this.action = action;
 		this.details = details;
 		this.position = position;
 	}
 
-	public List<Ingredient> getIngredients() {
-		return ingredients;
+	public Ingredient getIngredients() {
+		return ingredient;
 	}
 
-	public List<Utensil> getUtensils() {
-		return utensils;
+	public Utensil getUtensils() {
+		return utensil;
 	}
 
 	public String getAction() {
@@ -54,5 +47,13 @@ public class Step {
 	public int compareTo(final Step other) {
 		return ((Step) other).position - position;
 	}
+	
+	
+	public String toString() {
+		return action + " " + ingredient.toString()
+					+ " " + utensil.toString() + " " + details;
+	}
+	
+	
 
 }

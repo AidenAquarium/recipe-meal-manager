@@ -6,6 +6,7 @@ import java.util.List;
 /**
  * A representation of the utensils, ingredients, and steps used to prepare a particular dish.
  */
+//TODO make this implement Editor (the base functionality, likely will be created as an interface) once that is created
 public class Recipe {
 	private String name;
 	private int numServes;
@@ -50,6 +51,8 @@ public class Recipe {
 	
 	//TODO decide how to sort the steps and how adding/removing them
 	// will work while keeping them in chronological order
+	// When we click add in the GUI, should we assume that that is the last step?
+	// Or can the user choose where it gets inserted in the steps, or click-drag it to a position?
 	
 	public List<Ingredient> getIngredients()
 	{
