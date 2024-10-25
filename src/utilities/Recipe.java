@@ -6,76 +6,138 @@ import java.util.List;
 /**
  * A representation of the utensils, ingredients, and steps used to prepare a particular dish.
  */
-//TODO make this implement Editor (the base functionality, likely will be created as an interface) once that is created
-public class Recipe {
-	private String name;
-	private int numServes;
-	private List<Step> steps;
-	private List<Ingredient> ingredients;
-	private List<Utensil> utensils;
-	
-	public Recipe()
-	{
-		this("", 0, new ArrayList<Step>(), new ArrayList<Ingredient>(), new ArrayList<Utensil>());
-	}
-	
-	public Recipe(String name, int numServes, List<Step> steps,
-			List<Ingredient> ingredients, List<Utensil> utensils)
-	{
-		this.name = name;
-		this.numServes = numServes;
-		this.steps = steps;
-		this.ingredients = ingredients;
-		this.utensils = utensils;
-	}
-	
-	public String getName()
-	{
-		return name;
-	}
-	
-	public void setName(String name)
-	{
-		this.name = name;
-	}
-	
-	public int getNumServes()
-	{
-		return numServes;
-	}
-	
-	public void setNumServes(int numServes)
-	{
-		this.numServes = numServes;
-	}
-	
-	//TODO decide how to sort the steps and how adding/removing them
-	// will work while keeping them in chronological order
-	// When we click add in the GUI, should we assume that that is the last step?
-	// Or can the user choose where it gets inserted in the steps, or click-drag it to a position?
-	
-	public List<Ingredient> getIngredients()
-	{
-		ingredients.sort(null); // This should sort ingredients to be in alphabetical order
-		return ingredients;
-	}
-	
-	public void addIngredient(Ingredient ingredient)
-	{
-		ingredients.add(ingredient);
-	}
-	
-	public List<Utensil> getUtensils()
-	{
-		return utensils;
-	}
-	
-	public void addUtensil(Utensil utensil)
-	{
-		utensils.add(utensil);
-	}
-	
-	
-	
-	
+// TODO make this implement Editor (the base functionality, likely will be created as an interface)
+// once that is created
+public class Recipe
+{
+  
+  private String name;
+  private int numServes;
+  private List<Step> steps;
+  private List<Ingredient> ingredients;
+  private List<Utensil> utensils;
+
+  /**
+   * Creates a Recipe with empty attributes that serves 0 people.
+   */
+  public Recipe()
+  {
+    this("", 0, new ArrayList<Step>(), new ArrayList<Ingredient>(), new ArrayList<Utensil>());
+  }
+
+  /**
+   * Creates a Recipe with specified values.
+   * @param name  the name of the Recipe
+   * @param numServes  the number of people the Recipe serves
+   * @param steps  the List of Steps performed in the recipe
+   * @param ingredients  the List of Ingredients used in the recipe
+   * @param utensils  the List of Utensils used in the recipe
+   */
+  public Recipe(final String name, final int numServes, final List<Step> steps,
+      final List<Ingredient> ingredients, final List<Utensil> utensils)
+  {
+    this.name = name;
+    this.numServes = numServes;
+    this.steps = steps;
+    this.ingredients = ingredients;
+    this.utensils = utensils;
+  }
+
+  /**
+   * @return  the name of this Recipe.
+   */
+  public String getName()
+  {
+    return name;
+  }
+
+  /**
+   * Sets the name for this Recipe.
+   * @param name  the new name for the Recipe.
+   */
+  public void setName(String name)
+  {
+    this.name = name;
+  }
+
+  /**
+   * @return  the number of people served by this Recipe.
+   */
+  public int getNumServes()
+  {
+    return numServes;
+  }
+
+  /**
+   * Sets the number of people served by this Recipe.
+   * @param numServes  the new number of people served by this Recipe.
+   */
+  public void setNumServes(int numServes)
+  {
+    this.numServes = numServes;
+  }
+
+  /**
+   * @return  the list of Step objects performed in this Recipe, sorted by their position values.
+   */
+  public List<Step> getSteps()
+  {
+    // Insertion sort the steps list by their position and then return
+    for (int i = 1; i < steps.size(); i++)
+    {
+      Step cur = steps.get(i);
+      int j = i;
+      for (; (j > 0) && (cur.compareTo(steps.get(j - 1)) < 0); j--)
+      {
+        steps.set(j, steps.get(j - 1));
+      }
+      steps.set(j, cur);
+    }
+    return steps;
+  }
+
+  /**
+   * Adds a new Step to this Recipe.
+   * @param step  the new step to add
+   */
+  public void addStep(final Step step)
+  {
+    steps.add(step);
+  }
+
+  /**
+   * @return  the list of Ingredient objects used in this Recipe.
+   */
+  public List<Ingredient> getIngredients()
+  {
+    ingredients.sort(null); // This should sort ingredients to be in alphabetical order
+    return ingredients;
+  }
+
+  /**
+   * Adds a new Ingredient to this Recipe.
+   * @param ingredient  the new Ingredient to add
+   */
+  public void addIngredient(Ingredient ingredient)
+  {
+    ingredients.add(ingredient);
+  }
+
+  /**
+   * @return  the List of Utensils used in this Recipe.
+   */
+  public List<Utensil> getUtensils()
+  {
+    return utensils;
+  }
+
+  /**
+   * Adds a Utensil object to the list of Utensils used in this Recipe.
+   * @param utensil  the new Utensil to add
+   */
+  public void addUtensil(Utensil utensil)
+  {
+    utensils.add(utensil);
+  }
+
 }
