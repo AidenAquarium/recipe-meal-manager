@@ -52,14 +52,37 @@ public abstract class AbstractEditorFrame extends JFrame implements Editor
     buttonContainer.setLayout(new BoxLayout(buttonContainer, BoxLayout.X_AXIS));
     
     // Create the add button
-    URL iconURL = getClass().getResource("/icons/add_24dp_434343.png");
+    URL iconURL = getClass().getResource("/icons/add_24dp_434343.png"); // Creating icon
     ImageIcon imageIcon = new ImageIcon(iconURL);
-    JButton button = createButton(imageIcon);
+    
+    JButton button = createButton(imageIcon); // Creating button
     buttonContainer.add(button);
     
     // Create the file open button
     iconURL = getClass().getResource("/icons/file_open_24dp_434343.png");
     imageIcon = new ImageIcon(iconURL);
+    
+    button = createButton(imageIcon);
+    buttonContainer.add(button);
+    
+    // Create the save button
+    iconURL = getClass().getResource("/icons/save_24dp_434343.png");
+    imageIcon = new ImageIcon(iconURL);
+    
+    button = createButton(imageIcon);
+    buttonContainer.add(button);
+    
+    // Create the save as button
+    iconURL = getClass().getResource("/icons/close_24dp_434343.png");
+    imageIcon = new ImageIcon(iconURL);
+    
+    button = createButton(imageIcon);
+    buttonContainer.add(button);
+    
+    // Create the close button
+    iconURL = getClass().getResource("/icons/save_as_24dp_434343.png");
+    imageIcon = new ImageIcon(iconURL);
+    
     button = createButton(imageIcon);
     buttonContainer.add(button);
     
