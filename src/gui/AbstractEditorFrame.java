@@ -26,6 +26,8 @@ public abstract class AbstractEditorFrame extends JFrame implements Editor
 {
   private static final long serialVersionUID = 1L;
   
+  Container allContainer;
+  
   /**
    * Default Ctor for EditorPanel.
    */
@@ -39,7 +41,7 @@ public abstract class AbstractEditorFrame extends JFrame implements Editor
     setTitle("KiLowBites Base Editor");
     
     // Create the elements in the Frame
-    Container allContainer = new Container(); // Container that holds all the GUI items
+    allContainer = new Container(); // Container that holds all the GUI items
     allContainer.setLayout(new BorderLayout());
     
     // Create the Container that holds the menuContainer

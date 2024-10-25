@@ -1,5 +1,7 @@
 package gui;
 
+import java.awt.Container;
+
 /**
  * MealEditorWindow Class.
  * 
@@ -13,6 +15,46 @@ public class MealEditorFrame extends AbstractEditorFrame
    */
   public MealEditorFrame() 
   {
-    super();
+    super(); // Call "Base Functionality"
+    
+    // Create name container
+    Container nameContainer = createNameContainer();
+    
+    // Create recipe container
+    
+  }
+
+  /**
+   * Creates the name container in the meal editor.
+   * 
+   * @return name container
+   */
+  private Container createNameContainer() 
+  {
+    Container nameContainer = new Container();
+    
+    
+    return nameContainer;
+  }
+  
+  @Override
+  public void reset()
+  {
+    // TODO Auto-generated method stub
+    
+  }
+
+  @Override
+  public void saveAsDialog()
+  {
+    // TODO Auto-generated method stub
+    
+  }
+
+  @Override
+  public void save()
+  {
+    // TODO Auto-generated method stub
+    
   }
 }
