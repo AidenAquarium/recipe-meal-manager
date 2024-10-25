@@ -7,8 +7,8 @@ import java.net.URL;
 import javax.swing.BoxLayout;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
+import javax.swing.JFrame;
 import javax.swing.JPanel;
-import javax.swing.JWindow;
 
 /**
  * EditorPanel Base Functionality.
@@ -16,18 +16,25 @@ import javax.swing.JWindow;
  * @author Aiden Aquino
  * @version 10/24/2024
  */
-public abstract class AbstractEditorPanel extends JWindow implements Editor
+public abstract class AbstractEditorFrame extends JFrame implements Editor
 {
   private static final long serialVersionUID = 1L;
   
   /**
    * Default Ctor for EditorPanel.
    */
-  public AbstractEditorPanel() 
+  public AbstractEditorFrame() 
   {
     super();
     
     // Border Layout To add menu icons
+    JPanel menuPanel = makeBaseFunctionality();
+    
+  }
+  
+  private JPanel makeBaseFunctionality() 
+  {
+    JPanel basePanel = new JPanel();
     setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
     
     Container buttonContainer = new Container(); // Container to hold buttons
@@ -47,6 +54,7 @@ public abstract class AbstractEditorPanel extends JWindow implements Editor
     buttonContainer.add(button);
     
     add(buttonContainer);
+    return;
   }
 
   @Override
