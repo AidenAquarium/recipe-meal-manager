@@ -45,7 +45,7 @@ public class Step {
 	// versa
 	// that also means if this comes back as 0 we have a problem
 	public int compareTo(final Step other) {
-		return ((Step) other).position - position;
+		return position - ((Step) other).position;
 	}
 	
 	
