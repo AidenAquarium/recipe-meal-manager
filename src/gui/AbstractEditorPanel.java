@@ -8,6 +8,7 @@ import javax.swing.BoxLayout;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JPanel;
+import javax.swing.JWindow;
 
 /**
  * EditorPanel Base Functionality.
@@ -15,14 +16,14 @@ import javax.swing.JPanel;
  * @author Aiden Aquino
  * @version 10/24/2024
  */
-public class EditorPanel extends JPanel
+public abstract class AbstractEditorPanel extends JWindow implements Editor
 {
   private static final long serialVersionUID = 1L;
   
   /**
    * Default Ctor for EditorPanel.
    */
-  public EditorPanel() 
+  public AbstractEditorPanel() 
   {
     super();
     
@@ -46,9 +47,33 @@ public class EditorPanel extends JPanel
     buttonContainer.add(button);
     
     add(buttonContainer);
+  }
+
+  @Override
+  public void reset()
+  {
+    // TODO Auto-generated method stub
     
+  }
+
+  @Override
+  public void saveAsDialog()
+  {
+    // TODO Auto-generated method stub
     
+  }
+
+  @Override
+  public void save()
+  {
+    // TODO Auto-generated method stub
     
+  }
+
+  @Override
+  public void close()
+  {
+    // TODO Auto-generated method stub
     
   }
 }
