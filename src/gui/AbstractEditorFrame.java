@@ -33,15 +33,20 @@ public abstract class AbstractEditorFrame extends JFrame implements Editor
     allContainer.setLayout(new BoxLayout(allContainer, BoxLayout.X_AXIS));
     
     // Border Layout To add menu icons
-    JPanel menuPanel = makeBaseFunctionality();
+    JPanel menuPanel = createMenuBar();
     allContainer.add(menuPanel);
     
     add(menuPanel);
   }
   
-  private JPanel makeBaseFunctionality() 
+  /**
+   * Makes the menu bar to be added to the editor.
+   * 
+   * @return A panel with the icon menu
+   */
+  private JPanel createMenuBar() 
   {
-    JPanel basePanel = new JPanel();
+    JPanel basePanel = new JPanel(); // Panel that holds menu bar
     
     Container buttonContainer = new Container(); // Container to hold buttons
     buttonContainer.setLayout(new BoxLayout(buttonContainer, BoxLayout.X_AXIS));
