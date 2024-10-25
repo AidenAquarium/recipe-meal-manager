@@ -85,7 +85,7 @@ public class IngredientTest
   }
   
   /**
-   * 
+   * Testing method for regular.
    */
   @Test
   public void testCtorRegular()
@@ -128,5 +128,18 @@ public class IngredientTest
   public void testGetUnitOfMeasurement() 
   {
     assertEquals(ingredientAmountType, testIngredient.getUnitOfMeasurement());
+  }
+  
+  /**
+   * Default Ctor test.
+   */
+  @Test
+  public void testCtorDefault() 
+  {
+    testIngredient = new Ingredient();
+    
+    assertEquals(testIngredient.getName(), "beef");
+    assertEquals(testIngredient.getName(), "ground");
+
   }
 }
