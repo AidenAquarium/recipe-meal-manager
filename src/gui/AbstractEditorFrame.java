@@ -47,13 +47,13 @@ public abstract class AbstractEditorFrame extends JFrame implements Editor
     buttonContainer.setLayout(new BoxLayout(buttonContainer, BoxLayout.X_AXIS));
     
     // Create the add button
-    URL iconURL = getClass().getResource("/icons/add_24dp_E8EAED.png");
+    URL iconURL = getClass().getResource("/icons/add_24dp_434343.png");
     ImageIcon imageIcon = new ImageIcon(iconURL);
     JButton button = createButton(imageIcon);
     buttonContainer.add(button);
     
     // Create the file open button
-    iconURL = getClass().getResource("/icons/file_open_24dp_E8EAED.png");
+    iconURL = getClass().getResource("/icons/file_open_24dp_434343.png");
     imageIcon = new ImageIcon(iconURL);
     button = createButton(imageIcon);
     buttonContainer.add(button);
@@ -71,8 +71,9 @@ public abstract class AbstractEditorFrame extends JFrame implements Editor
   public JButton createButton(final ImageIcon icon) 
   {
     JButton button = new JButton(icon);
-    button.setBackground(Color.GRAY);
-    button.setMaximumSize(new Dimension(50, 50));
+    button.setBackground(Color.WHITE);
+    button.setMaximumSize(new Dimension(icon.getIconWidth() + 5,
+          icon.getIconHeight() + 5));
     return button;
   }
 
