@@ -95,6 +95,14 @@ public class ProcessViewer extends JFrame implements Viewer {
 		add(topPanel, BorderLayout.NORTH);
 		add(stepsScrollPane, BorderLayout.CENTER);
 	}
+	
+	private JScrollPane createScrollPane(JTextArea textArea, String title) {
+		JScrollPane scrollPane = new JScrollPane(textArea);
+		scrollPane.setBorder(BorderFactory.createTitledBorder(BorderFactory.createLineBorder(Color.BLACK), title,
+				TitledBorder.LEFT, TitledBorder.TOP));
+
+		return scrollPane;
+	}
 
 	/**
 	 * Method for creating and returning an Icon panel that handles the importing of
@@ -145,13 +153,7 @@ public class ProcessViewer extends JFrame implements Viewer {
 //		return button;
 //	}
 
-	private JScrollPane createScrollPane(JTextArea textArea, String title) {
-		JScrollPane scrollPane = new JScrollPane(textArea);
-		scrollPane.setBorder(BorderFactory.createTitledBorder(BorderFactory.createLineBorder(Color.BLACK), title,
-				TitledBorder.LEFT, TitledBorder.TOP));
 
-		return scrollPane;
-	}
 
 	/**
 	 * Method for handling when the print button is clicked. TODO: Handle formatting
@@ -189,23 +191,5 @@ public class ProcessViewer extends JFrame implements Viewer {
 //			}
 //		}
 //	}
-	
-	public static void main(String[] args) {
-		Ingredient ing = new Ingredient("Test", "Test2", 1.0, Unit.CUP);
-		Utensil ut = new Utensil("Spoon");
-		Step step = new Step(ing, ut, "Something", "Some details", 2);
-		Step step1 = new Step(ing, ut, "Something2", "Some details2", 1);
-		
-		List<Step> steps = new ArrayList<Step>();
-		steps.add(step);
-		steps.add(step1);
-		
-		List<Utensil> uts = new ArrayList<Utensil>();
-		uts.add(ut);
-		uts.add(ut);
-		uts.add(ut);
-		Recipe recipe = new Recipe("Test", 1, steps, null, uts);
-		
-		SwingUtilities.invokeLater((Runnable) new ProcessViewer(recipe));
-	}
+
 }
