@@ -8,7 +8,7 @@ import java.util.List;
  */
 // TODO make this implement Editor (the base functionality, likely will be created as an interface)
 // once that is created
-public class Recipe
+public class Recipe implements Cuisine
 {
   
   private String name;
@@ -68,6 +68,14 @@ public class Recipe
     return numServes;
   }
 
+  /**
+   * Sets the number of people served by this Recipe.
+   */
+  public void setNumServes()
+  {
+    this.numServes = 0;
+  }
+  
   /**
    * Sets the number of people served by this Recipe.
    * @param numServes  the new number of people served by this Recipe.
