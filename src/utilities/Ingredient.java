@@ -28,7 +28,6 @@ public class Ingredient
   {
     // If any of the arguments are empty or null, Throw an IllegalArguementException
     if (name == null || name.strip().length() == 0
-        || details == null || details.strip().length() == 0
         || ingredientAmount == null || ingredientAmount == 0.0
         || unitOfMeasurement == null) 
     {

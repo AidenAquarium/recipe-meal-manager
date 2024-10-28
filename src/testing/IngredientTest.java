@@ -49,18 +49,6 @@ public class IngredientTest
             ingredientAmount, ingredientAmountType));
     
     
-    // IngredientDetails
-    assertThrows(
-        IllegalArgumentException.class,
-        () -> testIngredient = new Ingredient(ingredientName, null,
-            ingredientAmount, ingredientAmountType));
-   
-    assertThrows(
-        IllegalArgumentException.class,
-        () -> testIngredient = new Ingredient(ingredientName, emptyStr,
-            ingredientAmount, ingredientAmountType));
-    
-    
     // IngredientAmount
     assertThrows(
         IllegalArgumentException.class,
