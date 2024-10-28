@@ -26,12 +26,29 @@ public class Meal implements Cuisine
    * Adding cuisine for the meal.
    * 
    * @param cuisine
-   *          the name of the meal
+   *          the name of the meal that is getting added
    */
   public void addCuisine(final Cuisine cuisine)
   {
     cuisines.add(cuisine);
     setNumServes();// updates the numServes automatically
+  }
+
+  /**
+   * Removing cuisine for the meal.
+   * 
+   * @param cuisine
+   *          the name of the meal that is getting removed
+   */
+  public void removeCuisine(final Cuisine cuisine)
+  {
+    for (int i = 0; i < cuisines.size(); i++)
+    {
+      if (cuisines.get(i).equals(cuisine))
+      {
+        cuisines.remove(i);
+      }
+    }
   }
 
   @Override
