@@ -7,6 +7,15 @@ public class Step {
 	private String details;
 	private int position;
 
+	public Step() {
+	  this.ingredient = new Ingredient();
+	  this.utensil = new Utensil("NaU");
+	  this.action = "No Action";
+	  this.details = "No details";
+	  this.position = 0;
+	}
+	
+	
 	public Step(final Ingredient ingredient, final 
 				Utensil utensil, final String action, final String details, final int position) {
 		this.ingredient = ingredient;
