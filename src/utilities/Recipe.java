@@ -55,7 +55,7 @@ public class Recipe
    * Sets the name for this Recipe.
    * @param name  the new name for the Recipe.
    */
-  public void setName(String name)
+  public void setName(final String name)
   {
     this.name = name;
   }
@@ -72,7 +72,7 @@ public class Recipe
    * Sets the number of people served by this Recipe.
    * @param numServes  the new number of people served by this Recipe.
    */
-  public void setNumServes(int numServes)
+  public void setNumServes(final int numServes)
   {
     this.numServes = numServes;
   }
@@ -104,6 +104,15 @@ public class Recipe
   {
     steps.add(step);
   }
+  
+  /**
+   * Removes a Step from this Recipe.
+   * @param step  the step to be removed
+   */
+  public void removeStep(final Step step)
+  {
+    steps.remove(step);
+  }
 
   /**
    * @return  the list of Ingredient objects used in this Recipe.
@@ -118,9 +127,18 @@ public class Recipe
    * Adds a new Ingredient to this Recipe.
    * @param ingredient  the new Ingredient to add
    */
-  public void addIngredient(Ingredient ingredient)
+  public void addIngredient(final Ingredient ingredient)
   {
     ingredients.add(ingredient);
+  }
+  
+  /**
+   * Removes an Ingredient from this Recipe.
+   * @param ingredient  the Ingredient to be removed
+   */
+  public void removeIngredient(final Ingredient ingredient)
+  {
+    ingredients.remove(ingredient);
   }
 
   /**
@@ -135,7 +153,16 @@ public class Recipe
    * Adds a Utensil object to the list of Utensils used in this Recipe.
    * @param utensil  the new Utensil to add
    */
-  public void addUtensil(Utensil utensil)
+  public void addUtensil(final Utensil utensil)
+  {
+    utensils.add(utensil);
+  }
+  
+  /**
+   * Removes a Utensil from this Recipe.
+   * @param utensil  the Utensil to be removed
+   */
+  public void removeUtensil(final Utensil utensil)
   {
     utensils.add(utensil);
   }
