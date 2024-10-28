@@ -3,9 +3,6 @@ package testing;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
-import java.util.ArrayList;
-import java.util.List;
-
 import utilities.*;
 
 public class StepTest
@@ -97,5 +94,14 @@ public class StepTest
     assertEquals(0, step1.compareTo(step3));
     // Compare when this step should come after
     assertTrue(step2.compareTo(step1) > 0);
+  }
+  
+  public void testToString() {
+    String resultCustom = "Mix beef test Mix all ingredients";
+    String resultDefault = "No Action beef test No Details";
+    assertEquals(customStep.toString(), resultCustom);
+    assertEquals(defaultStep.toString(), resultDefault);
+
+    
   }
 }

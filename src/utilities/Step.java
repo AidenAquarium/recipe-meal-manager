@@ -11,7 +11,7 @@ public class Step {
 	  this.ingredient = new Ingredient();
 	  this.utensil = new Utensil("NaU");
 	  this.action = "No Action";
-	  this.details = "No details";
+	  this.details = "No Details";
 	  this.position = 0;
 	}
 	

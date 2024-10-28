@@ -46,7 +46,7 @@ public class UnitConversionTest
   public void testMillilitersToGrams()
   {
     double result = unitConversion.convert(Unit.MILLILITERS, 1.0, Unit.GRAM);
-    assertEquals(5.76, result);
+    assertEquals(5.76, result, 0.01);
   }
 
   @Test
