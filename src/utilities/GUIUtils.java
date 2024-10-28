@@ -22,5 +22,18 @@ public class GUIUtils {
 
 		return button;
 	}
+	
+	public static void saveRecipe() {
+		// TODO
+	}
+	
+	public static void saveMeal() {
+		// TODO: 
+	}
+	
+	public static Recipe readRecipe() {
+		return null;
+	}
+	
 
 }
