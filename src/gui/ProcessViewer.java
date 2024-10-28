@@ -3,7 +3,15 @@ package gui;
 import javax.swing.*;
 import javax.swing.border.TitledBorder;
 
+import utilities.Ingredient;
+import utilities.Recipe;
+import utilities.Step;
+import utilities.Unit;
+import utilities.Utensil;
+
 import java.awt.*;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * Class for handling a Process Viewer, it will present the utensils needed and
@@ -15,19 +23,25 @@ import java.awt.*;
 public class ProcessViewer extends JFrame implements Viewer {
 
 	private static final long serialVersionUID = 1L;
-
+	
+	private Recipe recipe;
+	
 	private JPanel topPanel;
 	// private JPanel iconPanel;
 	private JTextArea utensilsTextArea;
 	private JScrollPane utensilsScrollPane;
 	private JTextArea stepsTextArea;
 	private JScrollPane stepsScrollPane;
+	
+	private String utensilText;
+	private String stepsText;
 
 	/**
 	 * Default Constructor - For now just creates and empty window.
 	 */
-	public ProcessViewer() {
-		initializeFrame("Meal/ Recipe"); // TODO: Use the passed in Recipe/ Meal's name
+	public ProcessViewer(Recipe recipe) {
+		this.recipe = recipe;
+		initializeFrame(recipe.getName());
 		initializeComponents();
 		layoutComponents();
 		setVisible(true);
@@ -52,10 +66,23 @@ public class ProcessViewer extends JFrame implements Viewer {
 		// iconPanel = createIconPanel();
 
 		utensilsTextArea = new JTextArea(3, 30);
+		utensilsTextArea.setEditable(false);
 		utensilsScrollPane = createScrollPane(utensilsTextArea, "Utensils");
+		utensilText = "";
+		stepsScrollPane = createScrollPane(stepsTextArea, "Steps");
+		for (Utensil ut : recipe.getUtensils()) {
+			utensilText = utensilText + ut.toString() + "\n";
+		}
+		utensilsTextArea.setText(utensilText);
 
 		stepsTextArea = new JTextArea(6, 30);
+		stepsTextArea.setEditable(false);
+		stepsText = "";
 		stepsScrollPane = createScrollPane(stepsTextArea, "Steps");
+		for (Step step : recipe.getSteps()) {
+			stepsText = stepsText + step.toString() + "\n";
+		}
+		stepsTextArea.setText(stepsText);
 	}
 
 	/**
@@ -162,4 +189,23 @@ public class ProcessViewer extends JFrame implements Viewer {
 //			}
 //		}
 //	}
+	
+	public static void main(String[] args) {
+		Ingredient ing = new Ingredient("Test", "Test2", 1.0, Unit.CUP);
+		Utensil ut = new Utensil("Spoon");
+		Step step = new Step(ing, ut, "Something", "Some details", 2);
+		Step step1 = new Step(ing, ut, "Something2", "Some details2", 1);
+		
+		List<Step> steps = new ArrayList<Step>();
+		steps.add(step);
+		steps.add(step1);
+		
+		List<Utensil> uts = new ArrayList<Utensil>();
+		uts.add(ut);
+		uts.add(ut);
+		uts.add(ut);
+		Recipe recipe = new Recipe("Test", 1, steps, null, uts);
+		
+		SwingUtilities.invokeLater((Runnable) new ProcessViewer(recipe));
+	}
 }
