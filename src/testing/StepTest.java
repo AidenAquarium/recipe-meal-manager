@@ -101,7 +101,5 @@ public class StepTest
     String resultDefault = "No Action beef test No Details";
     assertEquals(customStep.toString(), resultCustom);
     assertEquals(defaultStep.toString(), resultDefault);
-
-    
   }
 }
