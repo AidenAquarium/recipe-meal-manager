@@ -49,10 +49,9 @@ public class Step {
 		this.position = newPosition;
 	}
 
-	// others position - position
-	// meaning if other needs to be done first the result is positive and then vice
-	// versa
-	// that also means if this comes back as 0 we have a problem
+ //position - other.position
+ // if this Step has a lower position (which means it must be performed first) this method will return negative
+ // this is so that Steps can be compared such that a Step with position 1 will be "less" than a Step with position 2
 	public int compareTo(final Step other) {
 		return position - ((Step) other).position;
 	}

@@ -3,11 +3,16 @@ package utilities;
 import java.util.ArrayList;
 import java.util.List;
 
+//TODO List
+// add deleter methods
+// finish the testing file
+
 /**
  * A representation of the utensils, ingredients, and steps used to prepare a particular dish.
+ *
+ * @author Sheldon Phillips
+ * @version Sprint 1
  */
-// TODO make this implement Editor (the base functionality, likely will be created as an interface)
-// once that is created
 public class Recipe implements Cuisine
 {
   
