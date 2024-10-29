@@ -1,67 +1,189 @@
 package utilities;
 
-public class Step {
-	private Ingredient ingredient;
-	private Utensil utensil;
-	private String action;
-	private String details;
-	private int position;
+import java.util.List;
+import java.util.ArrayList;
 
-	public Step() {
-	  this.ingredient = new Ingredient();
-	  this.utensil = new Utensil("NaU");
-	  this.action = "No Action";
-	  this.details = "No Details";
-	  this.position = 0;
-	}
-	
-	
-	public Step(final Ingredient ingredient, final 
-				Utensil utensil, final String action, final String details, final int position) {
-		this.ingredient = ingredient;
-		this.utensil = utensil;
-		this.action = action;
-		this.details = details;
-		this.position = position;
-	}
+/**
+ * Steps Class.
+ * 
+ * @author Griffin Mahoney
+ * @version Sprint 1
+ */
+public class Step
+{
+  private List<Ingredient> ingredient;
+  private Utensil utensil;
+  private Utensil ingredientUntensil = null;
+  private String action;
+  private String details;
+  private int position;
 
-	public Ingredient getIngredients() {
-		return ingredient;
-	}
+  /**
+   * Default Constructor for Step objects.
+   */
+  public Step()
+  {
+    this.ingredient = new ArrayList<>();
+    this.ingredient.add(new Ingredient());
+    this.utensil = new Utensil("NaU");
+    this.action = "No Action";
+    this.details = "No Details";
+    this.position = 0;
+  }
 
-	public Utensil getUtensils() {
-		return utensil;
-	}
+  /**
+   * Constructor for Step objects.
+   * 
+   * @param ingredient
+   *          Name of the ingredient used
+   * @param details
+   *          Details of the step
+   * @param usedUtensil
+   *          the utensil used in the step
+   * @param action
+   *          the action performed
+   * @param position
+   *          the position of the step in time to others
+   * 
+   * @throws IllegalArgumentException
+   *           Throws if any argument is null or empty.
+   */
+  public Step(final Ingredient ingredient, final Utensil usedUtensil, final String action,
+      final String details, final int position)
+  {
+    this.ingredient = new ArrayList<>();
+    this.ingredient.add(ingredient);
+    this.utensil = usedUtensil;
+    this.action = action;
+    this.details = details;
+    this.position = position;
+  }
 
-	public String getAction() {
-		return action;
-	}
+  /**
+   * Constructor for Step objects.
+   * 
+   * @param ingredientUtensil
+   *          Name of the ingredient used
+   * @param details
+   *          Details of the step
+   * @param usedUtensil
+   *          the utensil used in the step
+   * @param action
+   *          the action performed
+   * @param position
+   *          the position of the step in time to others
+   * 
+   * @throws IllegalArgumentException
+   *           Throws if any argument is null or empty.
+   */
+  public Step(final Utensil ingredientUtensil, final Utensil usedUtensil, final String action,
+      final String details, final int position)
+  {
+    this.ingredient = ingredientUtensil.getIngredients();
+    this.ingredientUntensil = ingredientUtensil;
+    this.utensil = usedUtensil;
+    this.action = action;
+    this.details = details;
+    this.position = position;
+  }
 
-	public String getDetails() {
-		return details;
-	}
+  /**
+   * The getter for the ingredients.
+   * 
+   * @return the ingredients of the step
+   */
+  public List<Ingredient> getIngredients()
+  {
+    return ingredient;
+  }
 
-	public int getPosition() {
-		return position;
-	}
+  /**
+   * The getter for the Utensil.
+   * 
+   * @return the Utensil of the step
+   */
+  public Utensil getUtensils()
+  {
+    return utensil;
+  }
 
-	public void setPostion(final int newPosition) {
-		this.position = newPosition;
-	}
+  /**
+   * The getter for the action.
+   * 
+   * @return the action of the step
+   */
+  public String getAction()
+  {
+    return action;
+  }
 
- //position - other.position
- // if this Step has a lower position (which means it must be performed first) this method will return negative
- // this is so that Steps can be compared such that a Step with position 1 will be "less" than a Step with position 2
-	public int compareTo(final Step other) {
-		return position - ((Step) other).position;
-	}
-	
-	
-	public String toString() {
-		return action + " " + ingredient.toString()
-					+ " " + utensil.toString() + " " + details;
-	}
-	
-	
+  /**
+   * The getter for the details.
+   * 
+   * @return the details of the step
+   */
+  public String getDetails()
+  {
+    return details;
+  }
+
+  /**
+   * The getter for the position.
+   * 
+   * @return the position of the step
+   */
+  public int getPosition()
+  {
+    return position;
+  }
+
+  /**
+   * Constructor for Step objects.
+   * 
+   * @param newPosition
+   *          the new position the step is getting set to
+   */
+  public void setPostion(final int newPosition)
+  {
+    this.position = newPosition;
+  }
+
+  /**
+   * Constructor for Step objects.
+   * 
+   * @param other
+   *          the other step
+   * 
+   * @return the difference of positions of the step
+   */
+  public int compareTo(final Step other)
+  {
+    return position - ((Step) other).position;
+  }
+  // position - other.position
+  // if this Step has a lower position (which means it must be performed first) this method will
+  // return negative
+  // this is so that Steps can be compared such that a Step with position 1 will be "less" than a
+  // Step with position 2
+
+  /**
+   * The toString for Step objects.
+   * 
+   * @return the string of the step
+   */
+  public String toString()
+  {
+    String ingredientString = "";
+    if (ingredientUntensil != null)
+    {
+      ingredientString = ingredientUntensil.toString().toUpperCase();
+    }
+    else
+    {
+      ingredientString = ingredient.get(0).toString();
+    }
+    String space = " ";
+    return action + space + ingredientString + space + utensil.toString() + space + details;
+  }
 
 }

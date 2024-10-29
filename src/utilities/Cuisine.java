@@ -1,5 +1,11 @@
 package utilities;
 
+/**
+ * Ingredient Class.
+ * 
+ * @author Griffin Mahoney
+ * @version Sprint 1
+ */
 public interface Cuisine
 {
 
@@ -14,8 +20,4 @@ public interface Cuisine
    */
   public int getNumServes();
 
-  /**
-   * Sets the number of people served by this Cuisine.
-   */
-  public void setNumServes();
 }

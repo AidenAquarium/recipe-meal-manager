@@ -1,15 +1,82 @@
 package utilities;
 
-public class Utensil {
+import java.util.List;
+import java.util.ArrayList;
 
-	private String name;
-	
-	public Utensil(String name) {
-		this.name = name;
-	}
-	
-	public String toString() {
-		return name;
-	}
-	
+/**
+ * Utensil Class.
+ * 
+ * @author Griffin Mahoney
+ * @version Sprint 1
+ */
+public class Utensil
+{
+
+  private String name;
+  private List<Ingredient> ingredients;
+
+  /**
+   * Constructor for utensil objects.
+   * 
+   * @param name
+   *          Name of the utensil
+   */
+  public Utensil(final String name)
+  {
+    this.name = name;
+    this.ingredients = new ArrayList<>();
+  }
+
+  /**
+   * The toString for utensil objects.
+   * 
+   * @return the string of the utensil
+   */
+  public String toString()
+  {
+    return name;
+  }
+
+  /**
+   * The toString for utensil objects.
+   * 
+   * @param ingredient
+   *          the ingredient in the utensil
+   */
+  public void addIngredient(final Ingredient ingredient)
+  {
+    this.ingredients.add(ingredient);
+  }
+
+  /**
+   * The toString for utensil objects.
+   * 
+   * @param ingredient
+   *          the ingredient in the utensil
+   * 
+   * @return if it was removed or not
+   */
+  public boolean removeIngredient(final Ingredient ingredient)
+  {
+    for (int i = 0; i < ingredients.size(); i++)
+    {
+      if (ingredients.get(i).equals(ingredient))
+      {
+        ingredients.remove(i);
+        return true;
+      }
+    }
+    return false;
+  }
+
+  /**
+   * The getter for the ingredients list.
+   * 
+   * @return ingredient the ingredient in the utensil
+   */
+  public List<Ingredient> getIngredients()
+  {
+    return ingredients;
+  }
+
 }
