@@ -19,5 +19,4 @@ public interface Cuisine
    * @return  the number of people served by this Cuisine.
    */
   public int getNumServes();
-
 }

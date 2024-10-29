@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 //TODO List
-// add deleter methods
 // finish the testing file
 
 /**
@@ -71,14 +70,6 @@ public class Recipe implements Cuisine
   public int getNumServes()
   {
     return numServes;
-  }
-
-  /**
-   * Sets the number of people served by this Recipe.
-   */
-  public void setNumServes()
-  {
-    this.numServes = 0;
   }
   
   /**
@@ -178,6 +169,19 @@ public class Recipe implements Cuisine
   public void removeUtensil(final Utensil utensil)
   {
     utensils.add(utensil);
+  }
+  
+  public boolean equals(Object other)
+  {
+    if (!(other instanceof Recipe))
+    {
+      return false;
+    }
+    
+    Recipe recipeOther = (Recipe) other;
+    return name.equals(recipeOther.name) && numServes == recipeOther.numServes
+        && steps.equals(recipeOther.steps) && ingredients.equals(recipeOther.ingredients)
+        && utensils.equals(recipeOther.utensils);
   }
 
 }

@@ -40,6 +40,9 @@ class RecipeTest
   Step step2 = new Step (ingredient3, utensil3, "put", "", 2);
   
   
+  Recipe r1 = new Recipe();
+  Recipe r2 = new Recipe("Casserole", 4, stepList1, ingredientList1, utensilList1);
+  
   @BeforeEach
   void setup()
   {
@@ -50,12 +53,37 @@ class RecipeTest
   @Test
   void testConstructor()
   {
-    Recipe r1 = new Recipe();
     assertEquals("", r1.getName());
     assertEquals(0, r1.getNumServes());
     assertEquals(stepListEmpty, r1.getSteps());
-    assertEquals(new ArrayList<Utensil>(), r1.getUtensils());
-    assertEquals(new ArrayList<Ingredient>(), r1.getIngredients());
+    assertEquals(utensilListEmpty, r1.getUtensils());
+    assertEquals(ingredientListEmpty, r1.getIngredients());
+  }
+  
+  @Test
+  void testName()
+  {
+    assertEquals("Casserole", r2.getName());
+    r2.setName("Fried Chicken");
+    assertEquals("Fried Chicken", r2.getName());
+  }
+  
+  @Test
+  void testSteps()
+  {
+    
+  }
+  
+  @Test
+  void testIngredients()
+  {
+    
+  }
+  
+  @Test
+  void testUtensils()
+  {
+    
   }
 
 }
