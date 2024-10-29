@@ -14,9 +14,4 @@ public interface Cuisine
    */
   public int getNumServes();
 
-  /**
-   * Sets the number of people served by this Cuisine.
-   * @param numServes  the new number of people served by this Cuisine.
-   */
-  public void setNumServes();
 }

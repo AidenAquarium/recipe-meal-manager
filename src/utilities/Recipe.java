@@ -4,8 +4,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 //TODO List
-// add deleter methods
-// add equals method
 // finish the testing file
 
 /**
@@ -72,14 +70,6 @@ public class Recipe implements Cuisine
   public int getNumServes()
   {
     return numServes;
-  }
-
-  /**
-   * Sets the number of people served by this Recipe.
-   */
-  public void setNumServes()
-  {
-    this.numServes = 0;
   }
   
   /**
