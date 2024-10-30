@@ -37,6 +37,18 @@ public class Meal implements Cuisine
   {
     return name;
   }
+  
+  /**
+   * The getter for the cuisines.
+   * 
+   * @return the list of the cuisines in the meal
+   */
+  public List<Cuisine> getCuisines()
+  {
+    return cuisines;
+  }
+  
+  
 
   /**
    * Adding cuisine for the meal.
@@ -64,6 +76,7 @@ public class Meal implements Cuisine
       if (cuisines.get(i).equals(cuisine))
       {
         cuisines.remove(i);
+        updateNumServes();
         return true;
       }
     }
@@ -93,6 +106,16 @@ public class Meal implements Cuisine
       count += cuisine.getNumServes();
     }
     numServes = count;
+  }
+
+  /**
+   * The toString for Meal objects.
+   * 
+   * @return the string of the meal
+   */
+  public String toString()
+  {
+    return name;
   }
 
 }
