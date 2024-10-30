@@ -3,6 +3,12 @@ package utilities;
 import java.util.List;
 import java.util.ArrayList;
 
+/**
+ * Meal Class.
+ * 
+ * @author Griffin Mahoney
+ * @version Sprint 1
+ */
 public class Meal implements Cuisine
 {
   private String name;
@@ -23,15 +29,45 @@ public class Meal implements Cuisine
   }
 
   /**
+   * The getter for the name.
+   * 
+   * @return the name of the meal
+   */
+  public String getName()
+  {
+    return name;
+  }
+
+  /**
    * Adding cuisine for the meal.
    * 
    * @param cuisine
-   *          the name of the meal
+   *          the name of the meal that is getting added
    */
   public void addCuisine(final Cuisine cuisine)
   {
     cuisines.add(cuisine);
-    setNumServes();// updates the numServes automatically
+    updateNumServes();// updates the numServes automatically
+  }
+
+  /**
+   * Removing cuisine for the meal.
+   * 
+   * @param cuisine
+   *          the name of the meal that is getting removed
+   * @return if the cuisine was removed
+   */
+  public boolean removeCuisine(final Cuisine cuisine)
+  {
+    for (int i = 0; i < cuisines.size(); i++)
+    {
+      if (cuisines.get(i).equals(cuisine))
+      {
+        cuisines.remove(i);
+        return true;
+      }
+    }
+    return false;
   }
 
   @Override
@@ -46,8 +82,10 @@ public class Meal implements Cuisine
     return numServes;
   }
 
-  
-  public void setNumServes()
+  /**
+   * Updates the numServes by going through all the recipes.
+   */
+  private void updateNumServes()
   {
     int count = 0;
     for (Cuisine cuisine : cuisines)
