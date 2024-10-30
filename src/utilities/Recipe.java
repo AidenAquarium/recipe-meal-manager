@@ -13,7 +13,7 @@ import java.util.List;
  * @author Sheldon Phillips
  * @version Sprint 1
  */
-public class Recipe implements Cuisine, Serializable
+public class Recipe implements Cuisine, Serializable, Comparable
 {  
   /**
    * 
@@ -198,21 +198,28 @@ public class Recipe implements Cuisine, Serializable
   }
 
   /**
-   * Equals method of the Recipe.
+   * compareTo method for Recipe Objects.
    * 
-   * @return if the other object is equals to this recipe
+   * @return
+   * -1 if other is not a Recipe
+   * 0 if other is a Recipe and this and other are equal
+   * 1 if other is a recipe and this and other are NOT equal
    */
-  public boolean equals(final Object other)
+  public int compareTo(final Object other)
   {
     if (!(other instanceof Recipe))
     {
-      return false;
+      return -1;
     }
 
     Recipe recipeOther = (Recipe) other;
-    return name.equals(recipeOther.name) && numServes == recipeOther.numServes
+    if (name.equals(recipeOther.name) && numServes == recipeOther.numServes
         && steps.equals(recipeOther.steps) && ingredients.equals(recipeOther.ingredients)
-        && utensils.equals(recipeOther.utensils);
+        && utensils.equals(recipeOther.utensils))
+    {
+      return 0;
+    }
+    return 1;
   }
 
 }
