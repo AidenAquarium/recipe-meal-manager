@@ -4,8 +4,6 @@ import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
-//TODO List
-// finish the testing file
 
 /**
  * A representation of the utensils, ingredients, and steps used to prepare a particular dish.
