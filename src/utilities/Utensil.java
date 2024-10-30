@@ -1,6 +1,7 @@
 package utilities;
 
 import java.util.List;
+import java.io.Serializable;
 import java.util.ArrayList;
 
 /**
@@ -9,9 +10,9 @@ import java.util.ArrayList;
  * @author Griffin Mahoney
  * @version Sprint 1
  */
-public class Utensil
+public class Utensil implements Serializable
 {
-
+  private static final long serialVersionUID = 1L;
   private String name;
   private String details;
   private List<Ingredient> ingredients;
