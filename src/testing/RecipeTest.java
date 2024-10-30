@@ -149,7 +149,6 @@ class RecipeTest
   @Test
   void testCompareTo()
   {
-    assertEquals(-1, r1.compareTo(ingredient1));
     assertEquals(0, r2.compareTo(r2));
     Recipe rDiff1 = new Recipe("Casserole", 4, stepList1, ingredientListEmpty, utensilList1);
     Recipe rDiff2 = new Recipe("Casserole", 4, stepList1, ingredientList1, utensilListEmpty);
