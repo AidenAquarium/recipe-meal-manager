@@ -118,4 +118,13 @@ public class StepTest
     assertEquals(utensilIngredientStep.toString(), resultUtensil);
     
   }
+  
+  @Test
+  public void testUtensilRemove() {
+   Ingredient testIngredient = new Ingredient("cinnamon", "ground",
+        0.25, Unit.TEASPOONS);
+    utensil.addIngredient(testIngredient);
+    assertTrue(utensil.removeIngredient(testIngredient));
+    assertFalse(utensil.removeIngredient(testIngredient));
+  }
 }

@@ -14,8 +14,7 @@ import java.util.List;
  * @version Sprint 1
  */
 public class Recipe implements Cuisine, Serializable
-{
-  
+{  
   /**
    * 
    */
@@ -36,11 +35,17 @@ public class Recipe implements Cuisine, Serializable
 
   /**
    * Creates a Recipe with specified values.
-   * @param name  the name of the Recipe
-   * @param numServes  the number of people the Recipe serves
-   * @param steps  the List of Steps performed in the recipe
-   * @param ingredients  the List of Ingredients used in the recipe
-   * @param utensils  the List of Utensils used in the recipe
+   * 
+   * @param name
+   *          the name of the Recipe
+   * @param numServes
+   *          the number of people the Recipe serves
+   * @param steps
+   *          the List of Steps performed in the recipe
+   * @param ingredients
+   *          the List of Ingredients used in the recipe
+   * @param utensils
+   *          the List of Utensils used in the recipe
    */
   public Recipe(final String name, final int numServes, final List<Step> steps,
       final List<Ingredient> ingredients, final List<Utensil> utensils)
@@ -53,7 +58,7 @@ public class Recipe implements Cuisine, Serializable
   }
 
   /**
-   * @return  the name of this Recipe.
+   * @return the name of this Recipe.
    */
   public String getName()
   {
@@ -62,7 +67,9 @@ public class Recipe implements Cuisine, Serializable
 
   /**
    * Sets the name for this Recipe.
-   * @param name  the new name for the Recipe.
+   * 
+   * @param name
+   *          the new name for the Recipe.
    */
   public void setName(final String name)
   {
@@ -70,16 +77,18 @@ public class Recipe implements Cuisine, Serializable
   }
 
   /**
-   * @return  the number of people served by this Recipe.
+   * @return the number of people served by this Recipe.
    */
   public int getNumServes()
   {
     return numServes;
   }
-  
+
   /**
    * Sets the number of people served by this Recipe.
-   * @param numServes  the new number of people served by this Recipe.
+   * 
+   * @param numServes
+   *          the new number of people served by this Recipe.
    */
   public void setNumServes(final int numServes)
   {
@@ -87,7 +96,7 @@ public class Recipe implements Cuisine, Serializable
   }
 
   /**
-   * @return  the list of Step objects performed in this Recipe, sorted by their position values.
+   * @return the list of Step objects performed in this Recipe, sorted by their position values.
    */
   public List<Step> getSteps()
   {
@@ -107,16 +116,20 @@ public class Recipe implements Cuisine, Serializable
 
   /**
    * Adds a new Step to this Recipe.
-   * @param step  the new step to add
+   * 
+   * @param step
+   *          the new step to add
    */
   public void addStep(final Step step)
   {
     steps.add(step);
   }
-  
+
   /**
    * Removes a Step from this Recipe.
-   * @param step  the step to be removed
+   * 
+   * @param step
+   *          the step to be removed
    */
   public void removeStep(final Step step)
   {
@@ -124,7 +137,7 @@ public class Recipe implements Cuisine, Serializable
   }
 
   /**
-   * @return  the list of Ingredient objects used in this Recipe.
+   * @return the list of Ingredient objects used in this Recipe.
    */
   public List<Ingredient> getIngredients()
   {
@@ -134,16 +147,20 @@ public class Recipe implements Cuisine, Serializable
 
   /**
    * Adds a new Ingredient to this Recipe.
-   * @param ingredient  the new Ingredient to add
+   * 
+   * @param ingredient
+   *          the new Ingredient to add
    */
   public void addIngredient(final Ingredient ingredient)
   {
     ingredients.add(ingredient);
   }
-  
+
   /**
    * Removes an Ingredient from this Recipe.
-   * @param ingredient  the Ingredient to be removed
+   * 
+   * @param ingredient
+   *          the Ingredient to be removed
    */
   public void removeIngredient(final Ingredient ingredient)
   {
@@ -151,7 +168,7 @@ public class Recipe implements Cuisine, Serializable
   }
 
   /**
-   * @return  the List of Utensils used in this Recipe.
+   * @return the List of Utensils used in this Recipe.
    */
   public List<Utensil> getUtensils()
   {
@@ -160,29 +177,38 @@ public class Recipe implements Cuisine, Serializable
 
   /**
    * Adds a Utensil object to the list of Utensils used in this Recipe.
-   * @param utensil  the new Utensil to add
+   * 
+   * @param utensil
+   *          the new Utensil to add
    */
   public void addUtensil(final Utensil utensil)
   {
     utensils.add(utensil);
   }
-  
+
   /**
    * Removes a Utensil from this Recipe.
-   * @param utensil  the Utensil to be removed
+   * 
+   * @param utensil
+   *          the Utensil to be removed
    */
   public void removeUtensil(final Utensil utensil)
   {
     utensils.remove(utensil);
   }
-  
+
+  /**
+   * Equals method of the Recipe.
+   * 
+   * @return if the other object is equals to this recipe
+   */
   public boolean equals(Object other)
   {
     if (!(other instanceof Recipe))
     {
       return false;
     }
-    
+
     Recipe recipeOther = (Recipe) other;
     return name.equals(recipeOther.name) && numServes == recipeOther.numServes
         && steps.equals(recipeOther.steps) && ingredients.equals(recipeOther.ingredients)

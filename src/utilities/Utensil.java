@@ -13,8 +13,10 @@ public class Utensil
 {
 
   private String name;
+  private String details;
   private List<Ingredient> ingredients;
 
+  
   /**
    * Constructor for utensil objects.
    * 
@@ -24,7 +26,52 @@ public class Utensil
   public Utensil(final String name)
   {
     this.name = name;
+    this.details = "";
     this.ingredients = new ArrayList<>();
+  }
+  /**
+   * Constructor for utensil objects.
+   * 
+   * @param name
+   *          Name of the utensil
+   * @param details
+   *          the details of the utensil
+   */
+  public Utensil(final String name, final String details)
+  {
+    this.name = name;
+    this.details = details;
+    this.ingredients = new ArrayList<>();
+  }
+  
+  /**
+   * The getter for the ingredients list.
+   * 
+   * @return ingredient the ingredient in the utensil
+   */
+  public List<Ingredient> getIngredients()
+  {
+    return ingredients;
+  }
+  
+  /**
+   * The getter for the name.
+   * 
+   * @return name of the utensil
+   */
+  public String getName()
+  {
+    return name;
+  }
+  
+  /**
+   * The getter for the ingredients list.
+   * 
+   * @return details of the utensil
+   */
+  public String getDetails()
+  {
+    return details;
   }
 
   /**
@@ -67,16 +114,6 @@ public class Utensil
       }
     }
     return false;
-  }
-
-  /**
-   * The getter for the ingredients list.
-   * 
-   * @return ingredient the ingredient in the utensil
-   */
-  public List<Ingredient> getIngredients()
-  {
-    return ingredients;
   }
 
 }

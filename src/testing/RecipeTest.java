@@ -19,6 +19,8 @@ class RecipeTest
 {
   List<Step> stepListEmpty = new ArrayList<Step>();
   List<Step> stepList1 = new ArrayList<Step>();
+  List<Step> stepListOutOfOrder = new ArrayList<Step>();
+
   
   List<Utensil> utensilListEmpty = new ArrayList<Utensil>();
   List<Utensil> utensilList1 = new ArrayList<Utensil>();
@@ -29,25 +31,45 @@ class RecipeTest
   Utensil utensil1 = new Utensil("spoon");
   Utensil utensil2 = new Utensil("spatula");
   Utensil utensil3 = new Utensil("small bowl");
-  Utensil utensil4 = new Utensil("spoon");
-  Utensil utensil5 = new Utensil("spoon");
+  Utensil utensil4 = new Utensil("grinder");
+  Utensil utensil5 = new Utensil("ladle");
+  Utensil utensil6 = new Utensil("colander");
   
   Ingredient ingredient1 = new Ingredient();
   Ingredient ingredient2 = new Ingredient("cinnamon", "ground", 0.25, Unit.TEASPOONS);
   Ingredient ingredient3 = new Ingredient("milk", "", 1.0, Unit.CUP);
+  Ingredient ingredient4 = new Ingredient("butter", "melted", 8.0, Unit.TABLESPOONS);
   
   Step step1 = new Step(ingredient1, utensil1, "saute", "tender but not brown", 1);
   Step step2 = new Step (ingredient3, utensil3, "put", "", 2);
+  Step step3 = new Step(ingredient2, utensil4, "grind", "until fine", 3);
   
   
   Recipe r1 = new Recipe();
   Recipe r2 = new Recipe("Casserole", 4, stepList1, ingredientList1, utensilList1);
+  Recipe r3 = new Recipe("Pot Pie", 6, stepListOutOfOrder, ingredientList1, utensilList1);
   
   @BeforeEach
   void setup()
   {
     stepList1.add(step1);
     stepList1.add(step2);
+    stepList1.add(step3);
+    
+    stepListOutOfOrder.add(step2);
+    stepListOutOfOrder.add(step3);
+    stepListOutOfOrder.add(step1);
+    
+    ingredientList1.add(ingredient3);
+    ingredientList1.add(ingredient2);
+    ingredientList1.add(ingredient1);
+    
+    utensilList1.add(utensil1);
+    utensilList1.add(utensil2);
+    utensilList1.add(utensil3);
+    utensilList1.add(utensil4);
+    utensilList1.add(utensil5);
+
   }
 
   @Test
@@ -69,19 +91,52 @@ class RecipeTest
   }
   
   @Test
+  void testPeopleServes()
+  {
+    assertEquals(4, r2.getNumServes());
+    r2.setNumServes(5);
+    assertEquals(5, r2.getNumServes());
+  }
+  
+  @Test
   void testSteps()
   {
-    
+    // Steps must be in order according to their position value
   }
   
   @Test
   void testIngredients()
   {
+    // Ingredients must be in alphabetical order
+    List<Ingredient> ingreds1 = r2.getIngredients();
+    assertEquals(ingredient1, ingreds1.get(0));
+    assertEquals(ingredient2, ingreds1.get(1));
+    assertEquals(ingredient3, ingreds1.get(2));
     
+    List<Ingredient> ingreds2 = r3.getIngredients();
+    assertEquals(ingredient1, ingreds2.get(0));
+    assertEquals(ingredient2, ingreds2.get(1));
+    assertEquals(ingredient3, ingreds2.get(2));
+
+    r3.addIngredient(ingredient4);
+    ingreds2 = r3.getIngredients();
+    assertEquals(ingredient4, ingreds2.get(1));
+    r3.removeIngredient(ingredient1);
+    assertEquals(ingredient4, ingreds2.get(0));
   }
   
   @Test
   void testUtensils()
+  {
+    r2.addUtensil(utensil6);
+    assertEquals(utensil6, utensilList1.get(5));
+    
+    r2.removeUtensil(utensil1);
+    assertEquals(5, utensilList1.size());
+  }
+  
+  @Test
+  void testEquals()
   {
     
   }
