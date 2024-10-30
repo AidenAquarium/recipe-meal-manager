@@ -6,7 +6,7 @@ package utilities;
  * @author Aiden Aquino
  * @version 10/24/2024
  */
-public class Ingredient
+public class Ingredient implements Comparable
 {
   private String name;
   private String details;
@@ -112,5 +112,15 @@ public class Ingredient
   public String toString()
   {
     return getName();
+  }
+  
+  public int compareTo(Object other)
+  {
+    if (!(other instanceof Ingredient))
+    {
+      throw new IllegalArgumentException();
+    }
+    Ingredient ingredientOther = (Ingredient) other;
+    return name.compareTo(ingredientOther.name);
   }
 }
