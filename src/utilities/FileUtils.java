@@ -43,7 +43,7 @@ public class FileUtils
   }
   
   public static Cuisine read(String path) {
-    return null;
+    return new Recipe();
   }
 
   /**
