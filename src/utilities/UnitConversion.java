@@ -8,18 +8,49 @@ package utilities;
  */
 public class UnitConversion
 {
-  
+
   /**
    * The unit conversion method.
    *
-   *@param startUnit the original unit
-   *@param startAmount the amount in original unit
-   *@param endUnit the new unit getting converted to
+   * @param startUnit
+   *          the original unit
+   * @param startAmount
+   *          the amount in original unit
+   * @param endUnit
+   *          the new unit getting converted to
+   * @param ingredient
+   *          the ingredient that is getting converted *only used if weight to volume conversion or
+   *          vice versa
    *
-   *@return the amount of original unit in new unit
+   * @return the amount of original unit in new unit
    */
-  public double convert(final Unit startUnit, final double startAmount, final Unit endUnit)
+  public double convert(final Unit startUnit, final double startAmount, final Unit endUnit,
+      final Nutrition ingredient)
   {
-    return (startAmount * startUnit.getAmountofBase()) / endUnit.getAmountofBase();
+    if (startUnit.getBaseName() == endUnit.getBaseName())
+    {
+      return (startAmount * startUnit.getAmountofBase()) / endUnit.getAmountofBase();
+    }
+    if (startUnit.getBaseName() == 'p')
+    {
+      return convertDiffBasePFirst(startUnit, startAmount, endUnit, ingredient);
+    }
+    return convertDiffBaseDFirst(startUnit, startAmount, endUnit, ingredient);
+  }
+
+  private double convertDiffBasePFirst(final Unit startUnit, final double startAmount,
+      final Unit endUnit, final Nutrition ingredient)
+  {
+    double temp = convert(startUnit, startAmount, Unit.MILLILITERS, ingredient);
+    temp *= ingredient.getDensity();
+    return convert(Unit.GRAM, temp, endUnit, ingredient);
+  }
+
+  private double convertDiffBaseDFirst(final Unit startUnit, final double startAmount,
+      final Unit endUnit, final Nutrition ingredient)
+  {
+    double temp = convert(startUnit, startAmount, Unit.GRAM, ingredient);
+    temp /= ingredient.getDensity();
+    return convert(Unit.MILLILITERS, temp, endUnit, ingredient);
   }
 }
