@@ -1,5 +1,6 @@
 package utilities;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -12,9 +13,13 @@ import java.util.List;
  * @author Sheldon Phillips
  * @version Sprint 1
  */
-public class Recipe implements Cuisine
+public class Recipe implements Cuisine, Serializable
 {
   
+  /**
+   * 
+   */
+  private static final long serialVersionUID = 1L;
   private String name;
   private int numServes;
   private List<Step> steps;
@@ -168,7 +173,7 @@ public class Recipe implements Cuisine
    */
   public void removeUtensil(final Utensil utensil)
   {
-    utensils.add(utensil);
+    utensils.remove(utensil);
   }
   
   public boolean equals(Object other)
