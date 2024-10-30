@@ -1,16 +1,13 @@
 package utilities;
 
-import java.io.Serializable;
-
 /**
  * Ingredient Class.
  * 
  * @author Aiden Aquino
  * @version 10/24/2024
  */
-public class Ingredient implements Serializable
+public class Ingredient implements Comparable
 {
-  private static final long serialVersionUID = 1L;
   private String name;
   private String details;
   private Double ingredientAmount;
@@ -115,5 +112,15 @@ public class Ingredient implements Serializable
   public String toString()
   {
     return getName();
+  }
+  
+  public int compareTo(Object other)
+  {
+    if (!(other instanceof Ingredient))
+    {
+      throw new IllegalArgumentException();
+    }
+    Ingredient ingredientOther = (Ingredient) other;
+    return name.compareTo(ingredientOther.name);
   }
 }
