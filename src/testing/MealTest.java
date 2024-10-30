@@ -31,9 +31,9 @@ public class MealTest
   @Test
   public void testConstructor()
   {
-    assertEquals("Chicken Biryani", meal1.getName(), "The name should be set correctly");
-    assertEquals(0, meal1.getNumServes(), "Number of serves should initialize to zero");
-    assertTrue(meal1.getCuisines().isEmpty(), "Cuisines list should be empty initially");
+    assertEquals("Chicken Biryani", meal1.getName());
+    assertEquals(0, meal1.getNumServes());
+    assertTrue(meal1.getCuisines().isEmpty());
   }
 
   @Test
@@ -49,17 +49,13 @@ public class MealTest
   public void testAddCuisine()
   {
     meal1.addCuisine(meal2);
-    assertEquals(5, meal1.getNumServes(),
-        "Number of serves should increment with each added cuisine");
-    assertEquals(1, meal1.getCuisines().size(),
-        "Cuisines list should contain one item after addition");
-    assertTrue(meal1.getCuisines().contains(meal2),
-        "Cuisines list should contain the added cuisine");
+    assertEquals(5, meal1.getNumServes());
+    assertEquals(1, meal1.getCuisines().size());
+    assertTrue(meal1.getCuisines().contains(meal2));
 
     meal1.addCuisine(recipe1);
-    assertEquals(8, meal1.getNumServes(), "Number of serves should reflect total cuisines added");
-    assertEquals(2, meal1.getCuisines().size(),
-        "Cuisines list should contain two items after adding second cuisine");
+    assertEquals(8, meal1.getNumServes());
+    assertEquals(2, meal1.getCuisines().size());
   }
 
   @Test
@@ -67,25 +63,21 @@ public class MealTest
   {
     meal1.addCuisine(meal2);
     meal1.addCuisine(recipe2);
-    assertEquals(7, meal1.getNumServes(), "Adding two cuisines should increment serves to two");
+    assertEquals(7, meal1.getNumServes());
 
     assertTrue(meal1.removeCuisine(recipe2));
     assertFalse(meal1.removeCuisine(recipe2));
-    assertEquals(5, meal1.getNumServes(),
-        "Removing a cuisine should decrement the number of serves");
-    assertFalse(meal1.getCuisines().contains(recipe2),
-        "Removed cuisine should not be in the list");
+    assertEquals(5, meal1.getNumServes());
+    assertFalse(meal1.getCuisines().contains(recipe2));
 
     meal1.removeCuisine(meal2);
-    assertEquals(0, meal1.getNumServes(),
-        "Removing all cuisines should reset the number of serves to zero");
-    assertTrue(meal1.getCuisines().isEmpty(),
-        "Cuisines list should be empty after removing all items");
+    assertEquals(0, meal1.getNumServes());
+    assertTrue(meal1.getCuisines().isEmpty());
   }
 
   @Test
   public void testToString()
   {
-    assertEquals("Chicken Biryani", meal1.toString(), "toString should return the meal1's name");
+    assertEquals("Chicken Biryani", meal1.toString());
   }
 }
