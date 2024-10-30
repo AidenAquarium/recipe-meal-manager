@@ -1,6 +1,7 @@
 package utilities;
 
 import java.util.List;
+import java.io.Serializable;
 import java.util.ArrayList;
 
 /**
@@ -9,8 +10,9 @@ import java.util.ArrayList;
  * @author Griffin Mahoney
  * @version Sprint 1
  */
-public class Meal implements Cuisine
+public class Meal implements Cuisine, Serializable
 {
+  private static final long serialVersionUID = 1L;
   private String name;
   private List<Cuisine> cuisines;
   private int numServes;

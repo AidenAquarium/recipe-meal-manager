@@ -202,7 +202,7 @@ public class Recipe implements Cuisine, Serializable
    * 
    * @return if the other object is equals to this recipe
    */
-  public boolean equals(Object other)
+  public boolean equals(final Object other)
   {
     if (!(other instanceof Recipe))
     {

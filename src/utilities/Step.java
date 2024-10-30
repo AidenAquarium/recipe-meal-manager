@@ -12,7 +12,7 @@ import java.util.ArrayList;
 public class Step
 {
   private List<Ingredient> ingredient;
-  private Utensil utensil;
+  private Utensil destinationUtensil;
   private Utensil ingredientUntensil = null;
   private String action;
   private String details;
@@ -25,7 +25,7 @@ public class Step
   {
     this.ingredient = new ArrayList<>();
     this.ingredient.add(new Ingredient());
-    this.utensil = new Utensil("NaU");
+    this.destinationUtensil = new Utensil("NaU");
     this.action = "No Action";
     this.details = "No Details";
     this.position = 0;
@@ -38,7 +38,7 @@ public class Step
    *          Name of the ingredient used
    * @param details
    *          Details of the step
-   * @param usedUtensil
+   * @param destinationUtensil
    *          the utensil used in the step
    * @param action
    *          the action performed
@@ -48,12 +48,12 @@ public class Step
    * @throws IllegalArgumentException
    *           Throws if any argument is null or empty.
    */
-  public Step(final Ingredient ingredient, final Utensil usedUtensil, final String action,
+  public Step(final Ingredient ingredient, final Utensil destinationUtensil, final String action,
       final String details, final int position)
   {
     this.ingredient = new ArrayList<>();
     this.ingredient.add(ingredient);
-    this.utensil = usedUtensil;
+    this.destinationUtensil = destinationUtensil;
     this.action = action;
     this.details = details;
     this.position = position;
@@ -62,11 +62,11 @@ public class Step
   /**
    * Constructor for Step objects.
    * 
-   * @param ingredientUtensil
+   * @param sourceUtensil
    *          Name of the ingredient used
    * @param details
    *          Details of the step
-   * @param usedUtensil
+   * @param destinationUtensil
    *          the utensil used in the step
    * @param action
    *          the action performed
@@ -76,12 +76,12 @@ public class Step
    * @throws IllegalArgumentException
    *           Throws if any argument is null or empty.
    */
-  public Step(final Utensil ingredientUtensil, final Utensil usedUtensil, final String action,
+  public Step(final Utensil sourceUtensil, final Utensil destinationUtensil, final String action,
       final String details, final int position)
   {
-    this.ingredient = ingredientUtensil.getIngredients();
-    this.ingredientUntensil = ingredientUtensil;
-    this.utensil = usedUtensil;
+    this.ingredient = sourceUtensil.getIngredients();
+    this.ingredientUntensil = sourceUtensil;
+    this.destinationUtensil = destinationUtensil;
     this.action = action;
     this.details = details;
     this.position = position;
@@ -102,9 +102,9 @@ public class Step
    * 
    * @return the Utensil of the step
    */
-  public Utensil getUtensils()
+  public Utensil getUtensil()
   {
-    return utensil;
+    return destinationUtensil;
   }
 
   /**
@@ -183,7 +183,8 @@ public class Step
       ingredientString = ingredient.get(0).toString();
     }
     String space = " ";
-    return action + space + ingredientString + space + utensil.toString() + space + details;
+    return action + space + ingredientString
+          + space + destinationUtensil.toString() + space + details;
   }
 
 }
