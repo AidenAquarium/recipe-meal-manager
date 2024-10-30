@@ -1,5 +1,6 @@
 package utilities;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -12,9 +13,9 @@ import java.util.List;
  * @author Sheldon Phillips
  * @version Sprint 1
  */
-public class Recipe implements Cuisine
+public class Recipe implements Cuisine, Serializable
 {
-
+  private static final long serialVersionUID = 1L;
   private String name;
   private int numServes;
   private List<Step> steps;
@@ -198,7 +199,7 @@ public class Recipe implements Cuisine
    * 
    * @return if the other object is equals to this recipe
    */
-  public boolean equals(Object other)
+  public boolean equals(final Object other)
   {
     if (!(other instanceof Recipe))
     {

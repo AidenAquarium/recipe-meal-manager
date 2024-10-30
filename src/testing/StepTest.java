@@ -30,7 +30,7 @@ public class StepTest
   public void testDefaultConstructor()
   {
     assertNotNull(defaultStep.getIngredients());
-    assertNotNull(defaultStep.getUtensils());
+    assertNotNull(defaultStep.getUtensil());
     assertEquals("No Action", defaultStep.getAction());
     assertEquals("No Details", defaultStep.getDetails());
     assertEquals(0, defaultStep.getPosition());
@@ -40,7 +40,7 @@ public class StepTest
   public void testParameterizedIngredientConstructor()
   {
     assertEquals(ingredient, customStep.getIngredients().get(0));
-    assertEquals(utensil, customStep.getUtensils());
+    assertEquals(utensil, customStep.getUtensil());
     assertEquals("Mix", customStep.getAction());
     assertEquals("Mix all ingredients", customStep.getDetails());
     assertEquals(1, customStep.getPosition());
@@ -50,7 +50,7 @@ public class StepTest
   public void testParameterizedUtensilConstructor()
   {
     assertEquals(utensil.getIngredients(), utensilIngredientStep.getIngredients());
-    assertEquals(utensil, utensilIngredientStep.getUtensils());
+    assertEquals(utensil, utensilIngredientStep.getUtensil());
     assertEquals("Mix", utensilIngredientStep.getAction());
     assertEquals("Mix all ingredients", utensilIngredientStep.getDetails());
     assertEquals(1, utensilIngredientStep.getPosition());
@@ -65,7 +65,7 @@ public class StepTest
   @Test
   public void testGetUtensils()
   {
-    assertEquals(utensil, customStep.getUtensils());
+    assertEquals(utensil, customStep.getUtensil());
   }
 
   @Test
