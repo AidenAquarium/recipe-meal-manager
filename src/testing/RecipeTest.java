@@ -43,6 +43,7 @@ class RecipeTest
   Step step1 = new Step(ingredient1, utensil1, "saute", "tender but not brown", 1);
   Step step2 = new Step (ingredient3, utensil3, "put", "", 2);
   Step step3 = new Step(ingredient2, utensil4, "grind", "until fine", 3);
+  Step step4 = new Step (utensil3, utensil5, "slap", "until satisfied", 4);
   
   
   Recipe r1 = new Recipe();
@@ -102,6 +103,16 @@ class RecipeTest
   void testSteps()
   {
     // Steps must be in order according to their position value
+    List<Step> s1 = r3.getSteps();
+    assertEquals(step1, s1.get(0));
+    assertEquals(step2, s1.get(1));
+    assertEquals(step3, s1.get(2));
+    
+    r3.addStep(step4);
+    assertEquals(step4, r3.getSteps().get(3));
+    
+    r3.removeStep(step1);
+    assertEquals(step2, r3.getSteps().get(0));
   }
   
   @Test
@@ -136,9 +147,21 @@ class RecipeTest
   }
   
   @Test
-  void testEquals()
+  void testCompareTo()
   {
-    
+    assertEquals(-1, r1.compareTo(ingredient1));
+    assertEquals(0, r2.compareTo(r2));
+    Recipe rDiff1 = new Recipe("Casserole", 4, stepList1, ingredientListEmpty, utensilList1);
+    Recipe rDiff2 = new Recipe("Casserole", 4, stepList1, ingredientList1, utensilListEmpty);
+    Recipe rDiff3 = new Recipe("Not Casserole", 4, stepList1, ingredientList1, utensilList1);
+    Recipe rDiff4 = new Recipe("Casserole", 5, stepList1, ingredientList1, utensilList1);
+    Recipe rDiff5 = new Recipe("Casserole", 4, stepListOutOfOrder, ingredientList1, utensilList1);
+    assertEquals(1, r2.compareTo(rDiff1));
+    assertEquals(1, r2.compareTo(rDiff2));
+    assertEquals(1, r2.compareTo(rDiff3));
+    assertEquals(1, r2.compareTo(rDiff4));
+    assertEquals(1, r2.compareTo(rDiff5));
+    assertEquals(1, r1.compareTo(r2));
   }
 
 }
