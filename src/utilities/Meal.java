@@ -39,7 +39,7 @@ public class Meal implements Cuisine, Serializable
   {
     return name;
   }
-  
+
   /**
    * The getter for the cuisines.
    * 
@@ -49,8 +49,6 @@ public class Meal implements Cuisine, Serializable
   {
     return cuisines;
   }
-  
-  
 
   /**
    * Adding cuisine for the meal.
@@ -75,7 +73,7 @@ public class Meal implements Cuisine, Serializable
   {
     for (int i = 0; i < cuisines.size(); i++)
     {
-      if (cuisines.get(i).equals(cuisine))
+      if (cuisines.get(i).compareTo(cuisine) == 0)
       {
         cuisines.remove(i);
         updateNumServes();
@@ -118,6 +116,27 @@ public class Meal implements Cuisine, Serializable
   public String toString()
   {
     return name;
+  }
+
+  @Override
+  public int compareTo(final Cuisine o)
+  {
+    if (!(o instanceof Meal))
+    {
+      return -1;
+    }
+    Meal other = (Meal) o;
+    if (other.getName().equals(name))
+    {
+      if (other.getNumServes() == numServes)
+      {
+        if (other.cuisines.equals(cuisines))
+        {
+          return 0;
+        }
+      }
+    }
+    return 1;
   }
 
 }

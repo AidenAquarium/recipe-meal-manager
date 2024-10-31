@@ -85,7 +85,7 @@ public class IngredientTest
   public void testGetName()
   {
     assertEquals(ingredientName, testIngredient.getName());
-    assertEquals(ingredientName, testIngredient.toString());
+    assertEquals("0.25 teaspoons (ground) cinnamon", testIngredient.toString());
   }
   
   /**
