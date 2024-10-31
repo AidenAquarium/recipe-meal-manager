@@ -31,4 +31,9 @@ public interface Editor
    * Closes the editor.
    */
   public void close();
+  
+  /**
+   * Opens a file dialog to add in elements.
+   */
+  public void open();
 }

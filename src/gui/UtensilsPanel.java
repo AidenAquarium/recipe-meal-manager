@@ -1,0 +1,218 @@
+package gui;
+
+import java.awt.Color;
+import java.awt.Container;
+import java.awt.Dimension;
+import java.awt.FlowLayout;
+import java.awt.event.ActionEvent;
+import java.util.ArrayList;
+import java.util.Vector;
+
+import javax.swing.BorderFactory;
+import javax.swing.BoxLayout;
+import javax.swing.JButton;
+import javax.swing.JLabel;
+import javax.swing.JList;
+import javax.swing.JOptionPane;
+import javax.swing.JScrollPane;
+import javax.swing.JTextField;
+
+import utilities.Utensil;
+
+/**
+ * Utensils Panel used in EditorPanel.
+ * 
+ * @author Aiden Aquino
+ * @version 10/28/2024
+ */
+public class UtensilsPanel extends AbstractEditorPanel
+{
+  private static final long serialVersionUID = 1L;
+  
+  JTextField utensilsNameTextField; // Where the user inputs the utensil's name
+  JTextField utensilsDetailsTextField; // Where the user inputs the utensil's details
+  ArrayList<JTextField> textFields = new ArrayList<JTextField>();
+  
+  JButton utensilsAddButton;
+  JButton deleteButton;
+  
+  JScrollPane scrollPane;
+  
+  JList<String> itemsList;
+  Vector<String> items;
+  
+  private RecipeEditorFrame frame;
+  //Repeat Strings
+  private final String nameStr = "Name";
+  private final String detailsStr = "Details";
+  private final String addStr = "Add";
+  private final String deleteStr = "Delete";
+  
+  /**
+   * Constructs a UtensilsPanel.
+   * 
+   * @param frameDimensions The size of the frame its going to be added to
+   * @param recipeFrame Frame that the panel is on
+   */
+  public UtensilsPanel(final Dimension frameDimensions, final RecipeEditorFrame recipeFrame) 
+  {
+    this.frame = recipeFrame;
+    setBorder(BorderFactory.createTitledBorder(
+        BorderFactory.createLineBorder(Color.BLACK), "Utensils"));
+    setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
+    
+    // Name, Details, Add Button container
+    Container topContainer = new Container();
+    topContainer.setLayout(new FlowLayout(FlowLayout.LEFT));
+    add(topContainer);
+    
+    textFields = new ArrayList<JTextField>();
+    
+    /*
+     * Name
+     */
+    String colonStr = ": ";
+    JLabel utensilsNameLabel = new JLabel(nameStr + colonStr); // Name Label
+    utensilsNameTextField = new JTextField(); // Where user inputs recipe name label
+    utensilsNameTextField.setPreferredSize(new Dimension(frameDimensions.width / 4,
+          utensilsNameLabel.getPreferredSize().height));
+    textFields.add(utensilsNameTextField);
+    // Create the container with "Name: " and it's text field
+    Container nameContainer = formatTextInputContainer(utensilsNameLabel, utensilsNameTextField);
+    topContainer.add(nameContainer);
+    
+    /*
+     * Details
+     */
+    JLabel detailsLabel = new JLabel(detailsStr + colonStr); // Name Label
+    utensilsDetailsTextField = new JTextField(); // Field where user inputs recipe name label
+    utensilsDetailsTextField.setPreferredSize(new Dimension(frameDimensions.width / 4, 
+          utensilsNameLabel.getPreferredSize().height));
+    textFields.add(utensilsDetailsTextField);
+    
+    // Container that holds "Details: " and it's text field
+    Container detailsContainer = formatTextInputContainer(detailsLabel, utensilsDetailsTextField);
+    topContainer.add(detailsContainer);
+    
+    /*
+     * Add Button
+     */
+    utensilsAddButton = new JButton(addStr);
+    utensilsAddButton.setPreferredSize(new Dimension(frameDimensions.width / 10,
+          detailsLabel.getPreferredSize().height));
+    
+    utensilsAddButton.setActionCommand(addStr);
+    utensilsAddButton.addActionListener(this);
+    
+    formatButton(utensilsAddButton);
+    topContainer.add(utensilsAddButton);
+    
+    /*
+     * Scrollable elements panel + delete button
+     */
+    deleteButton = new JButton(deleteStr); // Delete Button
+    deleteButton.addActionListener(this);
+    deleteButton.setActionCommand(deleteStr);
+    
+    items = new Vector<String>();
+    itemsList = new JList<String>(items);
+    
+    
+    scrollPane = new JScrollPane(itemsList); // Placeholder Scrollable
+    scrollPane.setPreferredSize(new Dimension(frameDimensions.width 
+          - frameDimensions.width / 3, frameDimensions.height / 7));
+    
+    
+    add(createScrollDeleteContainer(scrollPane, deleteButton));
+  }
+  
+  @Override
+  public void reset()
+  {
+    for(JTextField currField : textFields) 
+    {
+      currField.setText(null);
+    }
+  }
+
+  @Override
+  public void export()
+  {
+    // TODO Auto-generated method stub
+    
+  }
+
+  @Override
+  public void actionPerformed(final ActionEvent e)
+  {
+    String command = e.getActionCommand();
+    if (command.equals(addStr)) 
+    {
+      String name = utensilsNameTextField.getText();
+      String details = utensilsDetailsTextField.getText();
+      
+      boolean testInvalid = testInvalid(name, details);
+      if (testInvalid)
+        return;
+      
+      addItem(name, details);
+    } else if (command.equals(deleteStr)) 
+    {
+      deleteItems();
+    }
+  }
+  
+  private void deleteItems()
+  {
+    int[] indices = itemsList.getSelectedIndices();
+    
+    if (indices.length == 0)
+    {
+      JOptionPane.showMessageDialog(this, "No Selected Items to Delete.");
+      return;
+    }
+    
+    for (int i = indices.length - 1; i >= 0; i--) 
+    {
+      frame.getStepsPanel().deleteUtensil(items.get(i));
+      items.remove(i);
+    }
+    
+    itemsList.setSelectedIndex(0);
+    itemsList.updateUI();
+  }
+  
+  private void addItem(final String name, final String details) 
+  {
+    String utensilString = details + " " + name;
+    
+    if (items.contains(utensilString)) 
+    {
+      JOptionPane.showMessageDialog(this, "Item already inserted.");
+      return;
+    }
+    
+    Utensil utensil = new Utensil(name, details);
+    frame.getStepsPanel().addUtensil(utensil);
+    reset();
+    items.add(utensilString);
+    itemsList.updateUI();
+  }
+
+  private boolean testInvalid(final String name, final String details) 
+  {
+    String invalid = "";
+    
+    if (name.length() == 0)
+    {
+      invalid += nameStr;
+    }
+    
+    if (invalid.length() != 0) 
+    {
+      JOptionPane.showMessageDialog(this, "Please Input a valid: " + invalid);
+      return invalid.length() != 0;
+    }
+    return invalid.length() != 0;
+  }
+}
