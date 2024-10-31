@@ -80,4 +80,26 @@ public class MealTest
   {
     assertEquals("Chicken Biryani", meal1.toString());
   }
+  
+  
+  @Test
+  void testCompareTo()
+  {
+    List<Step> stepList1 = new ArrayList<Step>();
+
+    Meal test1 = new Meal("test1");
+    Recipe rDiff1 = new Recipe("Casserole", 4, new ArrayList<>(), 
+          new ArrayList<>(), new ArrayList<>());
+    Meal test1Diff = new Meal("test1");
+    Meal test2 = new Meal("test2");
+    test1.addCuisine(rDiff1);
+    Recipe rDiff1Diff = new Recipe("Chicken", 4, new ArrayList<>(), 
+        new ArrayList<>(), new ArrayList<>());
+
+    assertEquals(1, test1.compareTo(test2));
+    assertEquals(1, test1.compareTo(test1Diff));
+    test1Diff.addCuisine(rDiff1Diff);
+    assertEquals(1, test1.compareTo(test1Diff));
+
+  }
 }

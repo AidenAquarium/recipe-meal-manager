@@ -20,8 +20,8 @@ public enum Unit
   DRAM(1, 'd'), // dram
   OUNCE(16, 'd'), // dram
   POUND(256, 'd'), // dram
-  GRAM(0.564383453405913, 'd'),// dram
-  INDIVIDUAL(-1, 'n');//should not be in unit conversion GUI!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+  GRAM(0.564383453405913, 'd'), // dram
+  INDIVIDUAL(-1, 'n');// should not be in unit conversion GUI!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
   private double amountOfBaseUnit;// this is the amount of base units in one unit Ex: 96 Pinches in
                                   // a Fluid Ounce
@@ -54,6 +54,36 @@ public enum Unit
   public double getBaseName()
   {
     return baseUnitName;
+  }
+
+  /**
+   * Sees if the unit is supported.
+   * 
+   * @param name
+   *          the name of the unit
+   * 
+   * @return the unit if the unit is supported
+   */
+  public static Unit contains(final String name)
+  {
+    for (Unit unit : Unit.values())
+    {
+      if (unit.name().equalsIgnoreCase(name))
+      {
+        return unit;
+      }
+    }
+    return null;
+  }
+
+  /**
+   * Returns the Unit Name.
+   * 
+   * @return String the unit string
+   */
+  public String toString()
+  {
+    return this.name();
   }
 
 }

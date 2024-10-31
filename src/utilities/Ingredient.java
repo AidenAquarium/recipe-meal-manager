@@ -3,61 +3,62 @@ package utilities;
 /**
  * Ingredient Class.
  * 
- * @author Aiden Aquino
+ * @author Aiden Aquino and Griffin Mahoney
  * @version 10/24/2024
  */
-public class Ingredient implements Comparable
+public class Ingredient implements Comparable<Ingredient>
 {
   private String name;
   private String details;
   private Double ingredientAmount;
   private Unit unitOfMeasurement;
-  
+
   /**
    * Constructor for ingredient objects.
    * 
-   * @param name Name of the ingredient
-   * @param details Details of the ingredient
-   * @param ingredientAmount Amount of ingredient
-   * @param unitOfMeasurement Unit used in the amount of ingredient
+   * @param name
+   *          Name of the ingredient
+   * @param details
+   *          Details of the ingredient
+   * @param ingredientAmount
+   *          Amount of ingredient
+   * @param unitOfMeasurement
+   *          Unit used in the amount of ingredient
    * 
-   * @throws IllegalArgumentException Throws if any argument is null or empty.
+   * @throws IllegalArgumentException
+   *           Throws if any argument is null or empty.
    */
-  public Ingredient(final String name, final String details, 
-      final Double ingredientAmount, final Unit unitOfMeasurement) throws IllegalArgumentException
+  public Ingredient(final String name, final String details, final Double ingredientAmount,
+      final Unit unitOfMeasurement) throws IllegalArgumentException
   {
     // If any of the arguments are empty or null, Throw an IllegalArguementException
-    if (name == null || name.strip().length() == 0
-        || ingredientAmount == null || ingredientAmount == 0.0
-        || unitOfMeasurement == null) 
+    if (name == null || name.strip().length() == 0 || ingredientAmount == null
+        || ingredientAmount == 0.0 || unitOfMeasurement == null)
     {
       throw new IllegalArgumentException();
-    } 
-    
+    }
+
     this.name = name;
     this.details = details;
     this.ingredientAmount = ingredientAmount;
     this.unitOfMeasurement = unitOfMeasurement;
   }
-  
+
   /**
    * Default Ctor for testing.
    * 
    * Creates an Ingredient with the values:
    * 
-   * Name: beef
-   * Details: ground
-   * IngredientAmount: 1.0
-   * Unit of Measurement: Unit.POUND
+   * Name: beef Details: ground IngredientAmount: 1.0 Unit of Measurement: Unit.POUND
    */
-  public Ingredient() 
+  public Ingredient()
   {
     this.name = "beef";
     this.details = "ground";
     this.ingredientAmount = 1.0;
     this.unitOfMeasurement = Unit.POUND;
   }
-  
+
   /**
    * Get the name of the ingredient.
    * 
@@ -67,7 +68,7 @@ public class Ingredient implements Comparable
   {
     return name;
   }
-  
+
   /**
    * Get the details of the ingredient.
    * 
@@ -79,7 +80,7 @@ public class Ingredient implements Comparable
   {
     return details;
   }
-  
+
   /**
    * Get the amount of the ingredient.
    * 
@@ -107,20 +108,32 @@ public class Ingredient implements Comparable
   /**
    * Returns the Ingredient Name.
    * 
-   * @return String
+   * @return String the ingredient string
    */
   public String toString()
   {
-    return getName();
-  }
-  
-  public int compareTo(Object other)
-  {
-    if (!(other instanceof Ingredient))
+    String space = " ";
+    String detailsString = "";
+    if (!details.equals(""))
     {
-      throw new IllegalArgumentException();
+      detailsString = "(" + details + ") ";
     }
-    Ingredient ingredientOther = (Ingredient) other;
+    return ingredientAmount + space
+        + unitOfMeasurement.toString().toLowerCase() + space + detailsString + name;
+  }
+
+  /**
+   * Constructor for Ingredient objects.
+   * 
+   * @param o
+   *          the other ingredient
+   * 
+   * @return the difference of the ingredients
+   */
+  @Override
+  public int compareTo(final Ingredient o)
+  {
+    Ingredient ingredientOther = (Ingredient) o;
     return name.compareTo(ingredientOther.name);
   }
 }

@@ -110,8 +110,8 @@ public class StepTest
   
   @Test
   public void testToString() {
-    String resultCustom = "Mix beef test Mix all ingredients";
-    String resultDefault = "No Action beef NaU No Details";
+    String resultCustom = "Mix 1.0 pound (ground) beef test Mix all ingredients";
+    String resultDefault = "No Action 1.0 pound (ground) beef NaU No Details";
     String resultUtensil = "Mix TEST test Mix all ingredients";
     assertEquals(customStep.toString(), resultCustom);
     assertEquals(defaultStep.toString(), resultDefault);
