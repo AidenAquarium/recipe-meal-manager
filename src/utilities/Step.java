@@ -29,7 +29,7 @@ public class Step implements Serializable
     this.ingredient.add(new Ingredient());
     this.destinationUtensil = new Utensil("NaU");
     this.action = "No Action";
-    this.details = "No Details";
+    this.details = "";
     this.position = 0;
   }
 
