@@ -4,17 +4,12 @@ import javax.swing.*;
 import javax.swing.border.TitledBorder;
 
 import utilities.Cuisine;
-import utilities.FileUtils;
-import utilities.Ingredient;
+import utilities.Meal;
 import utilities.Recipe;
 import utilities.Step;
-import utilities.Unit;
 import utilities.Utensil;
 
 import java.awt.*;
-import java.io.IOException;
-import java.util.ArrayList;
-import java.util.List;
 
 public class ProcessViewer extends JFrame implements Viewer
 {
@@ -38,7 +33,9 @@ public class ProcessViewer extends JFrame implements Viewer
     initializeFrame(cuisine.getName());
     if (cuisine instanceof Recipe)
     {
-      initializeComponents((Recipe) cuisine);
+      initializeComponentsRecipe((Recipe) cuisine);
+    } else if (cuisine instanceof Meal) {
+      initializeComponentsMeal((Meal) cuisine);
     }
     layoutComponents();
     setVisible(true);
@@ -52,7 +49,7 @@ public class ProcessViewer extends JFrame implements Viewer
     setLayout(new BorderLayout());
   }
 
-  private void initializeComponents(Recipe recipe)
+  private void initializeComponentsRecipe(Recipe recipe)
   {
     topPanel = new JPanel(new BorderLayout());
 
@@ -78,6 +75,40 @@ public class ProcessViewer extends JFrame implements Viewer
     stepsTextArea.setText(stepsText);
     stepsScrollPane = createScrollPane(stepsTextArea, "Steps");
   }
+  
+  private void initializeComponentsMeal(Meal meal)
+  {
+    topPanel = new JPanel(new BorderLayout());
+
+    // Initialize utensils area
+    utensilsTextArea = new JTextArea(3, 30);
+    utensilsTextArea.setEditable(false);
+    utensilText = "";
+    
+    // Initialize steps area
+    stepsTextArea = new JTextArea(6, 30);
+    stepsTextArea.setEditable(false);
+    stepsText = "";
+    
+    
+    for (Recipe recipe : meal.getCuisines()) {
+      for (Utensil ut : recipe.getUtensils())
+      {
+        utensilText += ut.toString() + "\n";
+      }
+      
+      for (Step step : recipe.getSteps())
+      {
+        stepsText += step.toString() + "\n";
+      }
+    }
+    utensilsTextArea.setText(utensilText);
+    utensilsScrollPane = createScrollPane(utensilsTextArea, "Utensils");
+
+
+    stepsTextArea.setText(stepsText);
+    stepsScrollPane = createScrollPane(stepsTextArea, "Steps");
+  }
 
   private void layoutComponents()
   {
@@ -95,39 +126,45 @@ public class ProcessViewer extends JFrame implements Viewer
     return scrollPane;
   }
 
-  public static void main(String[] args) throws IOException
-  {
-    List<Step> stepList1 = new ArrayList<>();
-    List<Utensil> utensilList1 = new ArrayList<>();
-    List<Ingredient> ingredientList1 = new ArrayList<>();
-
-    Utensil utensil1 = new Utensil("spoon");
-    Utensil utensil2 = new Utensil("spatula");
-    utensilList1.add(utensil1);
-    utensilList1.add(utensil2);
-
-    Ingredient ingredient1 = new Ingredient("cinnamon", "ground", 0.25, Unit.TEASPOONS);
-    Ingredient ingredient3 = new Ingredient("milk", "", 1.0, Unit.CUP);
-    ingredientList1.add(ingredient1);
-    ingredientList1.add(ingredient3);
-
-    Step step1 = new Step(ingredient1, utensil1, "saute", "tender but not brown", 1);
-    Step step2 = new Step(ingredient3, utensil2, "put", "", 2);
-    stepList1.add(step1);
-    stepList1.add(step2);
-
-    Recipe r2 = new Recipe("Casserole", 4, stepList1, ingredientList1, utensilList1);
-    FileUtils.saveRecipe(r2);
-    SwingUtilities.invokeLater(() -> {
-      try
-      {
-        new ProcessViewer(FileUtils.readRecipe("Casserole.rcp"));
-      }
-      catch (ClassNotFoundException | IOException e)
-      {
-        e.printStackTrace();
-      }
-    });
-
-  }
+//  public static void main(String[] args) throws IOException
+//  {
+//    List<Step> stepList1 = new ArrayList<>();
+//    List<Utensil> utensilList1 = new ArrayList<>();
+//    List<Ingredient> ingredientList1 = new ArrayList<>();
+//
+//    Utensil utensil1 = new Utensil("spoon");
+//    Utensil utensil2 = new Utensil("spatula");
+//    utensilList1.add(utensil1);
+//    utensilList1.add(utensil2);
+//
+//    Ingredient ingredient1 = new Ingredient("cinnamon", "ground", 0.25, Unit.TEASPOONS);
+//    Ingredient ingredient3 = new Ingredient("milk", "", 1.0, Unit.CUP);
+//    ingredientList1.add(ingredient1);
+//    ingredientList1.add(ingredient3);
+//
+//    Step step1 = new Step(ingredient1, utensil1, "saute", "tender but not brown", 1);
+//    Step step2 = new Step(ingredient3, utensil2, "put", "", 2);
+//    stepList1.add(step1);
+//    stepList1.add(step2);
+//
+//    Recipe r2 = new Recipe("Casserole", 4, stepList1, ingredientList1, utensilList1);
+//    
+//    Meal m1 = new Meal("Casserole");
+//    m1.addCuisine(r2);
+//    m1.addCuisine(r2);
+//    
+//    
+//    FileUtils.save("C:\\Users\\alkn4\\OneDrive\\Documents\\CS-345-Github\\Sprint1\\Casserole.mel", m1);
+//    SwingUtilities.invokeLater(() -> {
+//      try
+//      {
+//        new ProcessViewer(FileUtils.read("C:\\Users\\alkn4\\OneDrive\\Documents\\CS-345-Github\\Sprint1\\Casserole.mel"));
+//      }
+//      catch (ClassNotFoundException | IOException e)
+//      {
+//        e.printStackTrace();
+//      }
+//    });
+//
+//  }
 }

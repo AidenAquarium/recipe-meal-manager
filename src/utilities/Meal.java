@@ -14,7 +14,7 @@ public class Meal implements Cuisine, Serializable
 {
   private static final long serialVersionUID = 1L;
   private String name;
-  private List<Cuisine> cuisines;
+  private List<Recipe> cuisines;
   private int numServes;
 
   /**
@@ -45,7 +45,7 @@ public class Meal implements Cuisine, Serializable
    * 
    * @return the list of the cuisines in the meal
    */
-  public List<Cuisine> getCuisines()
+  public List<Recipe> getCuisines()
   {
     return cuisines;
   }
@@ -58,7 +58,7 @@ public class Meal implements Cuisine, Serializable
    */
   public void addCuisine(final Cuisine cuisine)
   {
-    cuisines.add(cuisine);
+    cuisines.add((Recipe)cuisine);
     updateNumServes();// updates the numServes automatically
   }
 
