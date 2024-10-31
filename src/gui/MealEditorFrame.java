@@ -56,6 +56,7 @@ public class MealEditorFrame extends AbstractEditorFrame
   {
     super(); // Call "Base Functionality"
     
+    setTitle("KiLowBites Meal Editor");
     items = new Vector<String>();
     itemsList = new JList<String>(items);
     

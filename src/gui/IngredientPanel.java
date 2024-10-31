@@ -67,6 +67,7 @@ public class IngredientPanel extends AbstractEditorPanel
    */
   public IngredientPanel(final Dimension frameDimension, final RecipeEditorFrame recipeFrame) 
   {
+    
     // Instantiating UI utilized lists
     items = new Vector<String>();    
     itemsList = new JList<String>(items);

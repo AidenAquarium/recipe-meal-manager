@@ -50,6 +50,8 @@ public class RecipeEditorFrame extends AbstractEditorFrame
   {
     super();
     
+    setTitle("KiLowBites Recipe Editor");
+
     // Formatting all of the center elements.
     setPreferredSize(new Dimension(650, 650));
     setMinimumSize(getPreferredSize());
