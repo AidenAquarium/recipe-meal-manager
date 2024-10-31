@@ -8,6 +8,7 @@ import java.awt.FlowLayout;
 import java.awt.GridLayout;
 import java.awt.Image;
 import java.awt.event.ActionListener;
+import java.awt.event.WindowEvent;
 import java.net.URL;
 
 import javax.swing.Box;
@@ -228,6 +229,6 @@ public abstract class AbstractEditorFrame extends JFrame implements Editor, Acti
   @Override
   public void close()
   {
-    System.exit(0);
+    dispatchEvent(new WindowEvent(this, WindowEvent.WINDOW_CLOSING));
   }
 }
