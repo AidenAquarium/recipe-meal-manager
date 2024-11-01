@@ -3,6 +3,8 @@ package gui;
 import java.awt.FileDialog;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 import java.io.File;
 import java.io.FilenameFilter;
 import java.io.IOException;
@@ -23,7 +25,7 @@ import utilities.FileUtils;
  */
 public class MainWindowController implements ActionListener
 {
-
+  ToolsFrame toolsFrame;
   private boolean exists = false;
 
   public void actionPerformed(ActionEvent e)
@@ -72,10 +74,15 @@ public class MainWindowController implements ActionListener
     // Get the selected file path
     String filePath = fileDialog.getDirectory() + File.separator + fileDialog.getFile();
     
+    if (fileDialog.getFile() == null || fileDialog.getDirectory() == null) {
+      return;
+    }
+    
     try {
           Cuisine c = FileUtils.read(filePath);
           @SuppressWarnings("unused")
           ProcessViewer processViewer = new ProcessViewer(c);
+          processViewer.requestFocus();
         } catch (ClassNotFoundException cnfe) {
           JOptionPane.showMessageDialog(null, "Couldn't find file");
         } catch (IOException io) {
@@ -83,37 +90,7 @@ public class MainWindowController implements ActionListener
          }
     
     
-    //***OLD CODE JUST KEEPING HERE FOR NOW!!!***
-    //  String path;
-      // create an object of JFileChooser class
-    //  JFileChooser j = new JFileChooser(FileSystemView.getFileSystemView().getHomeDirectory());
-
-      // restrict the user to select files of all types
-    //  j.setAcceptAllFileFilterUsed(false);
-
-      // set a title for the dialog
-    //  j.setDialogTitle("Select a .mel or .rcp file");
-      
-      // only allow files of .mel and .rcp extension
-    //  FileNameExtensionFilter restrict = new FileNameExtensionFilter("Only .mel or .rcp files", "mel", "rcp");
-    //  j.addChoosableFileFilter(restrict);
-      
-   // invoke the showsOpenDialog function to show the save dialog
-    //  int r = j.showOpenDialog(null);
-
-      // if the user selects a file
-   //   if (r == JFileChooser.APPROVE_OPTION) {
-          // set the label to the path of the selected file
-    //      path = j.getSelectedFile().getAbsolutePath();
-      //    try {
-       //     Cuisine c = FileUtils.read(path);
-       //     @SuppressWarnings("unused")
-       ///     ProcessViewer processViewer = new ProcessViewer(c);
-       //   } catch (ClassNotFoundException cnfe) {
-       //     JOptionPane.showMessageDialog(null, "Couldn't find file");
-       //   } catch (IOException io) {
-       //     JOptionPane.showMessageDialog(null, "Invalid file");
-       //   }
+    
     }
     else if (command.equals("CALCALC"))
     {
@@ -121,13 +98,8 @@ public class MainWindowController implements ActionListener
     }
     else if (command.equals("UNITSCONV"))
     {
-      if (!exists) {
-        ToolsFrame frame = new UnitConverterWindow();
-        frame.setVisible(true);
-        exists = true;
-      } else {
-        JOptionPane.showMessageDialog(null, "Only one unit converter can be open at a time");
-      }
+      toolsFrame = UnitConverterWindow.createInstance();
+      toolsFrame.setVisible(true);
     }
   }
 }

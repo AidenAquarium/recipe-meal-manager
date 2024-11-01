@@ -144,6 +144,17 @@ public class UnitConverterWindow extends ToolsFrame
   private Double fromAmount = null;
   private JLabel output;
   
+  private static UnitConverterWindow unitConverterWindow;
+  
+  public static UnitConverterWindow createInstance() {
+    if (unitConverterWindow == null) {
+      unitConverterWindow = new UnitConverterWindow();
+      return unitConverterWindow;
+    }
+    return unitConverterWindow;
+    
+  }
+  
   /**
    * Constructor that creates the Unit Converter panel.
    */
@@ -273,12 +284,24 @@ public class UnitConverterWindow extends ToolsFrame
     
     if (command.equals("CALC")) {
       //check if any field hasn't been filled out
-      if (fromUnit == null || toUnit == null || ingredient == null || fromAmount == null) {
+//      try {
+//        fromAmount = Double.parseDouble(textField.getText());
+//      } catch (NumberFormatException nfe ) {
+//        JOptionPane.showMessageDialog(null, "Must enter a valid number");
+//      }
+      String fromString = textField.getText();
+      if (fromUnit == null || toUnit == null || ingredient == null || fromString.equals("")) {
         JOptionPane.showMessageDialog(null, "Must Fill out everything");
       } else {
+          try {
+            fromAmount = Double.parseDouble(fromString);
+          } catch (NumberFormatException nfe ) {
+            JOptionPane.showMessageDialog(null, "Must enter a valid number");
+            return;
+          }
         UnitConversion converter = new UnitConversion();
         double value = converter.convert(fromUnit, fromAmount, toUnit, ingredient);
-        output.setText(String.format("___" + "%.2f" + "___", value));
+        output.setText(String.format("%.2f", value));
       }
     } else if (command.equals("RESET")) {
       fromUnit = null;
