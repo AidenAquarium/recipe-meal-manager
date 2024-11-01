@@ -11,11 +11,18 @@ import utilities.Utensil;
 
 import java.awt.*;
 
+/**
+ * Class for handling viewing information of a Cuisine. Which can be either a Meal or a Recipe
+ * 
+ * @author Alston Knight
+ * @version Sprint 1
+ */
 public class ProcessViewer extends JFrame implements Viewer
 {
 
   private static final long serialVersionUID = 1L;
 
+  @SuppressWarnings("unused")
   private Cuisine cuisine;
 
   private JPanel topPanel;
@@ -27,6 +34,12 @@ public class ProcessViewer extends JFrame implements Viewer
   private String utensilText;
   private String stepsText;
 
+  /**
+   * Constructor for a process viewer. Requires a cuisine to be displayed
+   * 
+   * @param cuisine
+   *          The cuisine to be displayed
+   */
   public ProcessViewer(Cuisine cuisine)
   {
     this.cuisine = cuisine;
@@ -34,7 +47,9 @@ public class ProcessViewer extends JFrame implements Viewer
     if (cuisine instanceof Recipe)
     {
       initializeComponentsRecipe((Recipe) cuisine);
-    } else if (cuisine instanceof Meal) {
+    }
+    else if (cuisine instanceof Meal)
+    {
       initializeComponentsMeal((Meal) cuisine);
     }
     layoutComponents();
@@ -49,6 +64,12 @@ public class ProcessViewer extends JFrame implements Viewer
     setLayout(new BorderLayout());
   }
 
+  /**
+   * Method for initializing the components of the JFrame for a recipe.
+   * 
+   * @param recipe
+   *          The recipe to use
+   */
   private void initializeComponentsRecipe(Recipe recipe)
   {
     topPanel = new JPanel(new BorderLayout());
@@ -75,7 +96,13 @@ public class ProcessViewer extends JFrame implements Viewer
     stepsTextArea.setText(stepsText);
     stepsScrollPane = createScrollPane(stepsTextArea, "Steps");
   }
-  
+
+  /**
+   * Method for initializing JFrame components for a meal.
+   * 
+   * @param meal
+   *          The meal to use for initialization
+   */
   private void initializeComponentsMeal(Meal meal)
   {
     topPanel = new JPanel(new BorderLayout());
@@ -84,19 +111,19 @@ public class ProcessViewer extends JFrame implements Viewer
     utensilsTextArea = new JTextArea(3, 30);
     utensilsTextArea.setEditable(false);
     utensilText = "";
-    
+
     // Initialize steps area
     stepsTextArea = new JTextArea(6, 30);
     stepsTextArea.setEditable(false);
     stepsText = "";
-    
-    
-    for (Recipe recipe : meal.getCuisines()) {
+
+    for (Recipe recipe : meal.getCuisines())
+    {
       for (Utensil ut : recipe.getUtensils())
       {
         utensilText += ut.toString() + "\n";
       }
-      
+
       for (Step step : recipe.getSteps())
       {
         stepsText += step.toString() + "\n";
@@ -105,11 +132,14 @@ public class ProcessViewer extends JFrame implements Viewer
     utensilsTextArea.setText(utensilText);
     utensilsScrollPane = createScrollPane(utensilsTextArea, "Utensils");
 
-
     stepsTextArea.setText(stepsText);
     stepsScrollPane = createScrollPane(stepsTextArea, "Steps");
   }
 
+  /**
+   * Method for laying out the components. TODO: This is useful for when the printing button is
+   * added right now unneeded.
+   */
   private void layoutComponents()
   {
     topPanel.add(utensilsScrollPane, BorderLayout.SOUTH);
@@ -118,6 +148,15 @@ public class ProcessViewer extends JFrame implements Viewer
     add(stepsScrollPane, BorderLayout.CENTER);
   }
 
+  /**
+   * Helper method for creating a JScrollPane with a label and text area.
+   * 
+   * @param textArea
+   *          The text area to use
+   * @param title
+   *          The title to show in the border
+   * @return The constructed JScrollPane
+   */
   private JScrollPane createScrollPane(JTextArea textArea, String title)
   {
     JScrollPane scrollPane = new JScrollPane(textArea);
@@ -126,7 +165,7 @@ public class ProcessViewer extends JFrame implements Viewer
     return scrollPane;
   }
 
-//  public static void main(String[] args) throws IOException
+//  public static void main(String[] args)
 //  {
 //    List<Step> stepList1 = new ArrayList<>();
 //    List<Utensil> utensilList1 = new ArrayList<>();
@@ -148,23 +187,40 @@ public class ProcessViewer extends JFrame implements Viewer
 //    stepList1.add(step2);
 //
 //    Recipe r2 = new Recipe("Casserole", 4, stepList1, ingredientList1, utensilList1);
-//    
+//
 //    Meal m1 = new Meal("Casserole");
 //    m1.addCuisine(r2);
 //    m1.addCuisine(r2);
-//    
-//    
-//    FileUtils.save("C:\\Users\\alkn4\\OneDrive\\Documents\\CS-345-Github\\Sprint1\\Casserole.mel", m1);
+//
+//    // Prompt for save location
+//    String filePath = chooseFile();
+//    if (filePath != null)
+//    {
+//      try
+//      {
+//        FileUtils.save(filePath, m1);
+//        System.out.println("File saved to " + filePath);
+//      }
+//      catch (IOException e)
+//      {
+//        e.printStackTrace();
+//      }
+//    }
+//    else
+//    {
+//      System.out.println("Save operation canceled.");
+//    }
+//
 //    SwingUtilities.invokeLater(() -> {
 //      try
 //      {
-//        new ProcessViewer(FileUtils.read("C:\\Users\\alkn4\\OneDrive\\Documents\\CS-345-Github\\Sprint1\\Casserole.mel"));
+//        new ProcessViewer(FileUtils.read(chooseFile()));
 //      }
 //      catch (ClassNotFoundException | IOException e)
 //      {
 //        e.printStackTrace();
 //      }
 //    });
-//
 //  }
+
 }
