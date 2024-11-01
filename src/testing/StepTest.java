@@ -66,6 +66,7 @@ public class StepTest
   public void testGetUtensils()
   {
     assertEquals(utensil, customStep.getUtensil());
+    assertEquals(utensil, utensilIngredientStep.getIngredientUtensil());
   }
 
   @Test
