@@ -33,6 +33,7 @@ public class ProcessViewer extends JFrame implements Viewer
 
   private String utensilText;
   private String stepsText;
+  private String test;
 
   /**
    * Constructor for a process viewer. Requires a cuisine to be displayed
