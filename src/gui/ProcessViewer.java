@@ -42,7 +42,8 @@ public class ProcessViewer extends JFrame implements Viewer
    */
   public ProcessViewer(Cuisine cuisine)
   {
-    if (cuisine == null) {
+    if (cuisine == null)
+    {
       return;
     }
     this.cuisine = cuisine;
@@ -59,6 +60,12 @@ public class ProcessViewer extends JFrame implements Viewer
     setVisible(true);
   }
 
+  /**
+   * Helper method for initializing JFrame with the correct title
+   * 
+   * @param title
+   *          The title to use for the JFrame
+   */
   private void initializeFrame(String title)
   {
     setTitle("KiLowBites Process Viewer   " + title);
@@ -167,62 +174,62 @@ public class ProcessViewer extends JFrame implements Viewer
     return scrollPane;
   }
 
-//  public static void main(String[] args)
-//  {
-//    List<Step> stepList1 = new ArrayList<>();
-//    List<Utensil> utensilList1 = new ArrayList<>();
-//    List<Ingredient> ingredientList1 = new ArrayList<>();
-//
-//    Utensil utensil1 = new Utensil("spoon");
-//    Utensil utensil2 = new Utensil("spatula");
-//    utensilList1.add(utensil1);
-//    utensilList1.add(utensil2);
-//
-//    Ingredient ingredient1 = new Ingredient("cinnamon", "ground", 0.25, Unit.TEASPOONS);
-//    Ingredient ingredient3 = new Ingredient("milk", "", 1.0, Unit.CUP);
-//    ingredientList1.add(ingredient1);
-//    ingredientList1.add(ingredient3);
-//
-//    Step step1 = new Step(ingredient1, utensil1, "saute", "tender but not brown", 1);
-//    Step step2 = new Step(ingredient3, utensil2, "put", "", 2);
-//    stepList1.add(step1);
-//    stepList1.add(step2);
-//
-//    Recipe r2 = new Recipe("Casserole", 4, stepList1, ingredientList1, utensilList1);
-//
-//    Meal m1 = new Meal("Casserole");
-//    m1.addCuisine(r2);
-//    m1.addCuisine(r2);
-//
-//    // Prompt for save location
-//    String filePath = chooseFile();
-//    if (filePath != null)
-//    {
-//      try
-//      {
-//        FileUtils.save(filePath, m1);
-//        System.out.println("File saved to " + filePath);
-//      }
-//      catch (IOException e)
-//      {
-//        e.printStackTrace();
-//      }
-//    }
-//    else
-//    {
-//      System.out.println("Save operation canceled.");
-//    }
-//
-//    SwingUtilities.invokeLater(() -> {
-//      try
-//      {
-//        new ProcessViewer(FileUtils.read(chooseFile()));
-//      }
-//      catch (ClassNotFoundException | IOException e)
-//      {
-//        e.printStackTrace();
-//      }
-//    });
-//  }
+  // public static void main(String[] args)
+  // {
+  // List<Step> stepList1 = new ArrayList<>();
+  // List<Utensil> utensilList1 = new ArrayList<>();
+  // List<Ingredient> ingredientList1 = new ArrayList<>();
+  //
+  // Utensil utensil1 = new Utensil("spoon");
+  // Utensil utensil2 = new Utensil("spatula");
+  // utensilList1.add(utensil1);
+  // utensilList1.add(utensil2);
+  //
+  // Ingredient ingredient1 = new Ingredient("cinnamon", "ground", 0.25, Unit.TEASPOONS);
+  // Ingredient ingredient3 = new Ingredient("milk", "", 1.0, Unit.CUP);
+  // ingredientList1.add(ingredient1);
+  // ingredientList1.add(ingredient3);
+  //
+  // Step step1 = new Step(ingredient1, utensil1, "saute", "tender but not brown", 1);
+  // Step step2 = new Step(ingredient3, utensil2, "put", "", 2);
+  // stepList1.add(step1);
+  // stepList1.add(step2);
+  //
+  // Recipe r2 = new Recipe("Casserole", 4, stepList1, ingredientList1, utensilList1);
+  //
+  // Meal m1 = new Meal("Casserole");
+  // m1.addCuisine(r2);
+  // m1.addCuisine(r2);
+  //
+  // // Prompt for save location
+  // String filePath = chooseFile();
+  // if (filePath != null)
+  // {
+  // try
+  // {
+  // FileUtils.save(filePath, m1);
+  // System.out.println("File saved to " + filePath);
+  // }
+  // catch (IOException e)
+  // {
+  // e.printStackTrace();
+  // }
+  // }
+  // else
+  // {
+  // System.out.println("Save operation canceled.");
+  // }
+  //
+  // SwingUtilities.invokeLater(() -> {
+  // try
+  // {
+  // new ProcessViewer(FileUtils.read(chooseFile()));
+  // }
+  // catch (ClassNotFoundException | IOException e)
+  // {
+  // e.printStackTrace();
+  // }
+  // });
+  // }
 
 }
