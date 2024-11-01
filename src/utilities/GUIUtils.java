@@ -7,6 +7,9 @@ import javax.swing.JButton;
 
 public class GUIUtils {
 
+  private GUIUtils() {
+    
+  }
 	/**
 	 * Method for creating a JButton with a desired Icon.
 	 * 
