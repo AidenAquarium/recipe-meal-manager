@@ -108,6 +108,16 @@ public class Step implements Serializable
   {
     return destinationUtensil;
   }
+  
+  /**
+   * Getter for ingredient utensil.
+   * 
+   * @return ingredient utensil
+   */
+  public Utensil getIngredientUtensil()
+  {
+    return ingredientUntensil;
+  }
 
   /**
    * The getter for the action.

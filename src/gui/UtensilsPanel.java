@@ -40,6 +40,7 @@ public class UtensilsPanel extends AbstractEditorPanel
   
   JList<String> itemsList;
   Vector<String> items;
+  ArrayList<Utensil> utensils;
   
   private RecipeEditorFrame frame;
   //Repeat Strings
@@ -57,6 +58,7 @@ public class UtensilsPanel extends AbstractEditorPanel
   public UtensilsPanel(final Dimension frameDimensions, final RecipeEditorFrame recipeFrame) 
   {
     this.frame = recipeFrame;
+    utensils = new ArrayList<Utensil>();
     setBorder(BorderFactory.createTitledBorder(
         BorderFactory.createLineBorder(Color.BLACK), "Utensils"));
     setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
@@ -126,13 +128,29 @@ public class UtensilsPanel extends AbstractEditorPanel
     add(createScrollDeleteContainer(scrollPane, deleteButton));
   }
   
-  @Override
-  public void reset()
+  /**
+   * If full is true it resets everything, if full is false, it resets only the text fields.
+   * 
+   * @param full whether it wants a full reset or not.
+   */
+  public void reset(final boolean full) 
   {
+    if (full)
+    {
+      items.clear();
+      itemsList.updateUI();
+    }
+
     for(JTextField currField : textFields) 
     {
       currField.setText(null);
     }
+  }
+  
+  @Override
+  public void reset()
+  {
+    reset(false);
   }
 
   @Override
@@ -155,7 +173,7 @@ public class UtensilsPanel extends AbstractEditorPanel
       if (testInvalid)
         return;
       
-      addItem(name, details);
+      addItem(new Utensil(name, details));
     } else if (command.equals(deleteStr)) 
     {
       deleteItems();
@@ -166,7 +184,7 @@ public class UtensilsPanel extends AbstractEditorPanel
   {
     int[] indices = itemsList.getSelectedIndices();
     
-    if (indices.length == 0)
+    if (indices.length == 0 || items.size() == 0)
     {
       JOptionPane.showMessageDialog(this, "No Selected Items to Delete.");
       return;
@@ -174,7 +192,8 @@ public class UtensilsPanel extends AbstractEditorPanel
     
     for (int i = indices.length - 1; i >= 0; i--) 
     {
-      frame.getStepsPanel().deleteUtensil(items.get(i));
+      frame.getStepsPanel().deleteUtensil(utensils.get(i).toString());
+      utensils.remove(i);
       items.remove(i);
     }
     
@@ -182,9 +201,14 @@ public class UtensilsPanel extends AbstractEditorPanel
     itemsList.updateUI();
   }
   
-  private void addItem(final String name, final String details) 
+  /**
+   * Adds an item into this panel.
+   * 
+   * @param utensil
+   */
+  public void addItem(final Utensil utensil) 
   {
-    String utensilString = details + " " + name;
+    String utensilString = utensil.getDetails() + " " + utensil.getName();
     
     if (items.contains(utensilString)) 
     {
@@ -192,13 +216,23 @@ public class UtensilsPanel extends AbstractEditorPanel
       return;
     }
     
-    Utensil utensil = new Utensil(name, details);
+    utensils.add(utensil);
     frame.getStepsPanel().addUtensil(utensil);
     reset();
     items.add(utensilString);
     itemsList.updateUI();
   }
 
+  /**
+   * Get the utensils in this panel.
+   * 
+   * @return An arraylist with the utensils inputted into this panel
+   */
+  public ArrayList<Utensil> getUtensils() 
+  {
+    return utensils; 
+  }
+  
   private boolean testInvalid(final String name, final String details) 
   {
     String invalid = "";

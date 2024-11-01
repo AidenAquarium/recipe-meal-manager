@@ -176,13 +176,29 @@ public class IngredientPanel extends AbstractEditorPanel
     return ingredients;
   }
   
-  @Override
-  public void reset()
+  
+  /**
+   * If full is true it resets everything, if full is false, it resets only the text fields.
+   * 
+   * @param full whether it wants a full reset or not.
+   */
+  public void reset(final boolean full) 
   {
+    if (full)
+    {
+      items.clear();
+      itemsList.updateUI();
+    }
     // Run through all the textFields and make them empty
     for (JTextField currField : textFields) 
       currField.setText(null);
     unitsCombo.setSelectedItem(null); // Makes the selected null
+  }
+  
+  @Override 
+  public void reset() 
+  {
+    reset(false);
   }
 
   @Override
@@ -199,20 +215,17 @@ public class IngredientPanel extends AbstractEditorPanel
   public void addItem(final Ingredient item) 
   {
     // Parse the ingredient to add to the JList
-    String ingredientString = item.getIngredientAmount()
-        + spaceStr + item.getUnitOfMeasurement()
-        + " of " + item.getDetails()
-        + spaceStr + item.getName();
-    
+    String itemStr = item.toString();
     // if the lists contains the ingredient already, declare its already inserted 
     // and don't insert it
-    if (items.contains(ingredientString)) 
+    if (items.contains(itemStr)) 
     {
       JOptionPane.showMessageDialog(this, "Item already inserted.");
       return;
     }
     
-    items.add(ingredientString);
+    items.add(itemStr);
+    ingredients.add(item);
     reset(); // Resets the input fields
     itemsList.updateUI(); // Updates the UI
     
@@ -260,7 +273,7 @@ public class IngredientPanel extends AbstractEditorPanel
     int[] indices = itemsList.getSelectedIndices();
     
     // if there are none selected, tell the user to select items and dont delete
-    if (indices.length == 0)
+    if (indices.length == 0 || items.size() == 0)
     {
       JOptionPane.showMessageDialog(this, "No Selected Items to Delete.");
       return;
@@ -269,8 +282,8 @@ public class IngredientPanel extends AbstractEditorPanel
     // Run through all the indices and remove the items from steps and from this Panel
     for (int i = indices.length - 1; i >= 0; i--) 
     {
-      String[] findItem = items.get(i).split(spaceStr);
-      recipeFrame.getStepsPanel().deleteIngredient(findItem[4]);
+      recipeFrame.getStepsPanel().deleteIngredient(ingredients.get(i));
+      ingredients.remove(i);
       items.remove(i);
     }
     

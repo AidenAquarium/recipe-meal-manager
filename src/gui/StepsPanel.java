@@ -5,6 +5,7 @@ import java.awt.Container;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.event.ActionEvent;
+import java.util.ArrayList;
 import java.util.Vector;
 
 import javax.swing.BorderFactory;
@@ -18,6 +19,7 @@ import javax.swing.JScrollPane;
 import javax.swing.JTextField;
 
 import utilities.Ingredient;
+import utilities.Step;
 import utilities.Utensil;
 
 /**
@@ -42,6 +44,9 @@ public class StepsPanel extends AbstractEditorPanel
   JList<String> itemsList;
   Vector<String> items;
   
+  ArrayList<Utensil> utensils;
+  ArrayList<Step> steps;
+  
   // Repeat Strings
   private final String detailsStr = "Details: ";
   private final String addStr = "Add";
@@ -54,6 +59,9 @@ public class StepsPanel extends AbstractEditorPanel
    */
   public StepsPanel(final Dimension frameDimension) 
   {
+    
+    utensils = new ArrayList<Utensil>();
+    steps = new ArrayList<Step>();
     items = new Vector<String>();
     itemsList = new JList<String>(items);
     
@@ -131,7 +139,9 @@ public class StepsPanel extends AbstractEditorPanel
    */
   public void addIngredient(final Ingredient ingredient) 
   {
-    stepsOnCombo.addItem(ingredient.getName());
+    Utensil utensil = new Utensil(ingredient.getName(), ingredient.getDetails());
+    stepsOnCombo.addItem(utensil.toString());
+    utensils.add(utensil);
     stepsOnCombo.setSelectedItem(null);
     
   }
@@ -143,10 +153,12 @@ public class StepsPanel extends AbstractEditorPanel
    */
   public void addUtensil(final Utensil utensil) 
   {
-    stepsOnCombo.addItem(utensil.getName());
-    stepsUtensilCombo.addItem(utensil.getName());
+    stepsOnCombo.addItem(utensil.toString());
+    stepsUtensilCombo.addItem(utensil.toString());
     stepsUtensilCombo.setSelectedItem(null);
     stepsOnCombo.setSelectedItem(null);
+    
+    utensils.add(utensil);
   }
   
   /**
@@ -154,10 +166,14 @@ public class StepsPanel extends AbstractEditorPanel
    * 
    * @param ingredient ingredient
    */
-  public void deleteIngredient(final String ingredient) 
+  public void deleteIngredient(final Ingredient ingredient) 
   {
-    stepsOnCombo.removeItem(ingredient);
+    
+    Utensil parsedIngredient = new Utensil(ingredient.getName(), ingredient.getDetails());
+    
+    deleteUtensil(parsedIngredient.toString());
     stepsOnCombo.setSelectedItem(null);
+    stepsOnCombo.updateUI();
   }
   
   /**
@@ -183,16 +199,29 @@ public class StepsPanel extends AbstractEditorPanel
     actionCombo.setSelectedItem(null);
   }
   
-  
-  
-  @Override
-  public void reset()
+  /**
+   * If full is true it resets everything, if full is false, it resets only the text fields.
+   * 
+   * @param full whether it wants a full reset or not.
+   */
+  public void reset(final boolean full) 
   {
+    if (full) 
+    {
+      items.clear();
+      itemsList.updateUI();
+    }
+    
     stepsActionCombo.setSelectedItem(null);
     stepsOnCombo.setSelectedItem(null); 
     stepsUtensilCombo.setSelectedItem(null);
     stepsDetailsTextField.setText(null);
-    
+  }
+  
+  @Override
+  public void reset()
+  {
+    reset(false);
   }
 
   @Override
@@ -202,54 +231,129 @@ public class StepsPanel extends AbstractEditorPanel
     
   }
 
+  private boolean checkInvalid() 
+  {
+    String invalid = "";
+    String commaStr = ", ";
+    
+    if (stepsActionCombo.getSelectedItem() == null) 
+      invalid += "Action Value";
+
+    if (stepsOnCombo.getSelectedItem() == null) 
+    {
+      if (invalid.length() != 0) 
+        invalid += commaStr;
+      invalid += "On Value";
+    }
+    
+    if (stepsUtensilCombo.getSelectedItem() == null) 
+    {
+      if (invalid.length() != 0) 
+        invalid += commaStr;
+      invalid += "Utensil Value";
+    }
+    
+    if (invalid.length() != 0) 
+    {
+      JOptionPane.showMessageDialog(this, "Please Input a valid: " + invalid);
+      return invalid.length() != 0;
+    }
+    return invalid.length() != 0;
+  }
+  
   @Override
   public void actionPerformed(final ActionEvent e)
   {
     String command = e.getActionCommand();
     if (command.equals(addStr)) 
     {
-      if (testInvalid())
-      {
+     
+      if (checkInvalid())
         return;
+      
+      Utensil sourceUtensil = null;
+      Utensil destinationUtensil = null;
+      String action = (String) stepsActionCombo.getSelectedItem();
+      String details = (String) stepsDetailsTextField.getText();
+      
+      for (Utensil currUtensil : utensils) 
+      {
+        if (stepsOnCombo.getSelectedItem().equals(currUtensil.toString())) 
+        {
+          sourceUtensil = currUtensil;
+        }
+        
+        if (stepsUtensilCombo.getSelectedItem().equals(currUtensil.toString())) {
+          destinationUtensil = currUtensil;
+        }
+      
       }
       
-      String addString;
-      
-      String contents = " the contents of the ";
-      String empty = " ";
-      if (stepsOnCombo.getSelectedItem().equals(stepsUtensilCombo.getSelectedItem())) 
-      {
-        addString = stepsActionCombo.getSelectedItem() + contents
-             + stepsUtensilCombo.getSelectedItem()
-             + empty + stepsDetailsTextField.getText();
-      } else 
-      {
-        addString = stepsActionCombo.getSelectedItem() 
-            + contents + stepsOnCombo.getSelectedItem()
-            + " in the " + stepsUtensilCombo.getSelectedItem()
-            + empty + stepsDetailsTextField.getText();
-      } 
-      
-      if (items.contains(addString)) 
-      {
-        JOptionPane.showMessageDialog(this, "Item Already Inserted");
-        return;
-      }
-      
-      items.add(addString);
-      reset();
-      itemsList.updateUI();
+      addItem(sourceUtensil, destinationUtensil, action, details);
     } else if (command.equals(deleteStr)) 
     {
       deleteItems();
     }
   }
+
+  /**
+   * Adds an item to steps panel.
+   * 
+   * @param sourceUtensil
+   * @param destinationUtensil
+   * @param action
+   * @param details
+   */
+  public void addItem(final Utensil sourceUtensil, final Utensil destinationUtensil,
+      final String action, final String details)
+  {
+    if (testInvalid())
+    {
+      return;
+    }
+    
+    String contents = " the contents of the ";
+    String spaceStr = " ";
+    
+    String stepsStr = "";
+    
+    if (sourceUtensil.toString().equals(destinationUtensil.toString())) 
+    {
+      stepsStr = action + contents + sourceUtensil.toString() + spaceStr + details;
+    } else 
+    {
+      stepsStr = action + contents + sourceUtensil.toString() + spaceStr + " in the "
+          + destinationUtensil.toString() + spaceStr + details;
+    }
+    
+    Step addedStep = new Step(sourceUtensil, destinationUtensil, action,
+        details, steps.size() + 1);    
+    if (items.contains(stepsStr))
+    {
+      JOptionPane.showMessageDialog(this, "Item Already Inserted");
+      return;
+    }
+    
+    steps.add(addedStep);
+    items.add(stepsStr);
+    reset();
+    itemsList.updateUI();
+  }
   
+  /**
+   * Gets the Steps currently input in this panel.
+   * 
+   * @return steps array
+   */
+  public ArrayList<Step> getSteps() 
+  {
+    return steps;
+  }
   private void deleteItems()
   {
     int[] indices = itemsList.getSelectedIndices();
     
-    if (indices.length == 0)
+    if (indices.length == 0 || items.size() == 0)
     {
       JOptionPane.showMessageDialog(this, "No Selected Items to Delete.");
       return;
@@ -257,6 +361,7 @@ public class StepsPanel extends AbstractEditorPanel
     for (int i = indices.length - 1; i >= 0; i--) 
     {
       items.remove(i);
+      steps.remove(i);
     }
     
     itemsList.setSelectedIndex(0);
