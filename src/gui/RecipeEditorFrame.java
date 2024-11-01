@@ -54,9 +54,9 @@ public class RecipeEditorFrame extends AbstractEditorFrame
   private final String saveAs = "Save_As";
   private final String open = "Open";
   
-  private final String rcp = ".rcp";
+  private final String rcp = "rcp";
   private final String noSuch = "No Such File Found";
-  private final String mel = ".mel";
+  private final String mel = "mel";
   /**
    * Constructs a recipe editor frame.
    */
@@ -190,7 +190,7 @@ public class RecipeEditorFrame extends AbstractEditorFrame
     }
     
     String path = fileChooser.getCurrentDirectory().getAbsolutePath() 
-          + File.separator + fileChooser.getSelectedFile().getName() + rcp;
+          + File.separator + fileChooser.getSelectedFile().getName() + "." + rcp;
     
     saveCurrent(path);
     
@@ -202,7 +202,15 @@ public class RecipeEditorFrame extends AbstractEditorFrame
      * Create Recipe.
      */
     String name = recipeNameTextField.getText();
-    Integer numServes = Integer.valueOf(recipeServesTextField.getText());
+    Integer numServes = 0;
+    try 
+    {
+      numServes = Integer.valueOf(recipeServesTextField.getText());
+    } catch (NumberFormatException e) 
+    {
+      JOptionPane.showMessageDialog(this, "Input the Serving Size");
+      return;
+    }
     List<Ingredient> ingredients = getIngredientPanel().getIngredients();
     List<Utensil> utensils = getUtensilsPanel().getUtensils();
     List<Step> steps = getStepsPanel().getSteps();
@@ -233,7 +241,7 @@ public class RecipeEditorFrame extends AbstractEditorFrame
     fileChooser.setDialogType(JFileChooser.SAVE_DIALOG);
     
     String path = fileChooser.getCurrentDirectory().getAbsolutePath() 
-          + File.separator + recipeNameTextField.getText() + rcp;
+          + File.separator + recipeNameTextField.getText() + "." + rcp;
     
     try
     {
@@ -265,8 +273,7 @@ public class RecipeEditorFrame extends AbstractEditorFrame
       return;
     }
     
-    String path = fileChooser.getCurrentDirectory().getAbsolutePath() 
-        + File.separator + fileChooser.getSelectedFile().getName() + rcp;
+    String path = fileChooser.getSelectedFile().getAbsolutePath();
 
     Cuisine importedRecipe = null;
     
@@ -279,11 +286,16 @@ public class RecipeEditorFrame extends AbstractEditorFrame
       JOptionPane.showMessageDialog(this, noSuch);
       return;
     }
-    
     reset();
     Recipe parsedRecipe = (Recipe) importedRecipe;
 
+    
     addComonalities(parsedRecipe);
+    
+    recipeNameTextField.setText(parsedRecipe.getName());
+    
+    recipeServesTextField.setText( "" + parsedRecipe.getNumServes());
+    
     
     List<Step> steps = parsedRecipe.getSteps();
     for (Step step : steps) 
@@ -295,17 +307,14 @@ public class RecipeEditorFrame extends AbstractEditorFrame
 
   private void addComonalities(final Recipe parsedRecipe)
   {
-    recipeNameTextField.setText(parsedRecipe.getName());
-    
-    recipeServesTextField.setText( "" + parsedRecipe.getNumServes());
-    
     List<Ingredient> ingredients = parsedRecipe.getIngredients();
+    List<Utensil> utensils = parsedRecipe.getUtensils();
+
     for (Ingredient ingredient : ingredients) 
     {
       ingredientPanel.addItem(ingredient);
     }
     
-    List<Utensil> utensils = parsedRecipe.getUtensils();
     for (Utensil utensil : utensils) 
     {
       utensilsPanel.addItem(utensil);
@@ -353,8 +362,7 @@ public class RecipeEditorFrame extends AbstractEditorFrame
       return;
     }
     
-    String path = fileChooser.getCurrentDirectory().getAbsolutePath() 
-        + File.separator + fileChooser.getSelectedFile().getName() + rcp;
+    String path = fileChooser.getSelectedFile().getAbsolutePath();
 
     Cuisine importedRecipe = null;
     

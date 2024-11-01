@@ -283,10 +283,28 @@ public class StepsPanel extends AbstractEditorPanel
           sourceUtensil = currUtensil;
         }
         
-        if (stepsUtensilCombo.getSelectedItem().equals(currUtensil.toString())) {
+        if (stepsUtensilCombo.getSelectedItem().equals(currUtensil.toString())) 
+        {
           destinationUtensil = currUtensil;
         }
+      }
       
+      String stepsStr = "";
+      String contents = " the contents of ";
+      String spaceStr = " ";
+      if (sourceUtensil.toString().equals(destinationUtensil.toString())) 
+      {
+        stepsStr = action + contents + sourceUtensil.toString() + spaceStr + details;
+      } else 
+      {
+        stepsStr = action + contents + sourceUtensil.toString() + spaceStr + " in the "
+            + destinationUtensil.toString() + spaceStr + details;
+      }
+      
+      if (items.contains(stepsStr))
+      {
+        JOptionPane.showMessageDialog(this, "Item Already Inserted");
+        return;
       }
       
       addItem(sourceUtensil, destinationUtensil, action, details);
@@ -306,11 +324,7 @@ public class StepsPanel extends AbstractEditorPanel
    */
   public void addItem(final Utensil sourceUtensil, final Utensil destinationUtensil,
       final String action, final String details)
-  {
-    if (testInvalid())
-    {
-      return;
-    }
+  { 
     
     String contents = " the contents of the ";
     String spaceStr = " ";
@@ -327,10 +341,10 @@ public class StepsPanel extends AbstractEditorPanel
     }
     
     Step addedStep = new Step(sourceUtensil, destinationUtensil, action,
-        details, steps.size() + 1);    
+        details, steps.size() + 1); 
+    
     if (items.contains(stepsStr))
     {
-      JOptionPane.showMessageDialog(this, "Item Already Inserted");
       return;
     }
     

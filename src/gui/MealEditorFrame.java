@@ -63,8 +63,8 @@ public class MealEditorFrame extends AbstractEditorFrame
   
   private final String noSuch = "No Such File Found";
 
-  private final String rcp = ".rcp";
-  private final String mel = ".mel";
+  private final String rcp = "rcp";
+  private final String mel = "mel";
   /**
    * Ctor.
    * 
@@ -220,6 +220,10 @@ public class MealEditorFrame extends AbstractEditorFrame
     String name = nameTextField.getText();
     
     Meal saveMeal = new Meal(name);
+    for (Recipe recipe : recipes) 
+    {
+      saveMeal.addCuisine(recipe);
+    }
     
     try
     {
@@ -239,13 +243,13 @@ public class MealEditorFrame extends AbstractEditorFrame
     /**
      * File
      */
-    FileNameExtensionFilter filter = new FileNameExtensionFilter(".mel", mel);
+    FileNameExtensionFilter filter = new FileNameExtensionFilter(".mels", mel);
     JFileChooser fileChooser = new JFileChooser();
     fileChooser.setFileFilter(filter);
     fileChooser.setDialogType(JFileChooser.SAVE_DIALOG);
     
     String path = fileChooser.getCurrentDirectory().getAbsolutePath() 
-          + File.separator + nameTextField.getText() + mel;
+          + File.separator + nameTextField.getText() + "." + mel;
     
     try
     {
@@ -275,8 +279,7 @@ public class MealEditorFrame extends AbstractEditorFrame
       return;
     }
     
-    String path = fileChooser.getCurrentDirectory().getAbsolutePath() 
-        + File.separator + fileChooser.getSelectedFile().getName() + mel;
+    String path = fileChooser.getSelectedFile().getAbsolutePath();
 
     Cuisine importedMeal = null;
     
@@ -292,11 +295,14 @@ public class MealEditorFrame extends AbstractEditorFrame
    
     Meal parsedMeal = (Meal) importedMeal;
     
+    nameTextField.setText(parsedMeal.getName());
     List<Recipe> cuisines =  parsedMeal.getCuisines();
+    System.out.println(cuisines);
     for (Recipe recipe : cuisines) 
     {
       items.add(recipe.getName());
     }
+    itemsList.updateUI();
   }
   
   /**
@@ -317,8 +323,7 @@ public class MealEditorFrame extends AbstractEditorFrame
       return;
     }
     
-    String path = fileChooser.getCurrentDirectory().getAbsolutePath() 
-        + File.separator + fileChooser.getSelectedFile().getName() + mel;
+    String path = fileChooser.getSelectedFile().getAbsolutePath();
 
     Cuisine importedMeal = null;
     
@@ -328,6 +333,7 @@ public class MealEditorFrame extends AbstractEditorFrame
     }
     catch (ClassNotFoundException | IOException e)
     {
+      e.printStackTrace();
       JOptionPane.showMessageDialog(this, noSuch);
       return;
     }
@@ -336,6 +342,7 @@ public class MealEditorFrame extends AbstractEditorFrame
    
     Meal parsedMeal = (Meal) importedMeal;
     
+    nameTextField.setText(parsedMeal.getName());
     List<Recipe> cuisines =  parsedMeal.getCuisines();
     for (Recipe recipe : cuisines) 
     {
@@ -352,10 +359,10 @@ public class MealEditorFrame extends AbstractEditorFrame
       close();
     } else if (command.equals(newStr)) 
     {
-      openReset();
+      open();
     } else if(command.equals(open)) 
     {
-      open();
+      openReset();
     } else if (command.equals(save)) 
     {
       save();
@@ -368,13 +375,11 @@ public class MealEditorFrame extends AbstractEditorFrame
     {
       add();
       itemsList.updateUI();
-      nameTextField.setText(null);
-
     } else if (command.equals(delete)) 
     {
       int[] indices = itemsList.getSelectedIndices();
       
-      if (indices.length == 0) 
+      if (indices.length == 0 || items.size() == 0) 
       {
         JOptionPane.showMessageDialog(this, "No Selected Item to Delete");
         return;
@@ -404,8 +409,7 @@ public class MealEditorFrame extends AbstractEditorFrame
       return;
     }
     
-    String path = fileChooser.getCurrentDirectory().getAbsolutePath() 
-        + File.separator + fileChooser.getSelectedFile().getName() + rcp;
+    String path = fileChooser.getSelectedFile().getAbsolutePath();
 
     Cuisine importedRecipe = null;
     
@@ -424,7 +428,7 @@ public class MealEditorFrame extends AbstractEditorFrame
     
     if (items.contains(parsedRecipe.getName())) 
     {
-      JOptionPane.showMessageDialog(this, "Recipe Already Inserted.");
+      JOptionPane.showMessageDialog(this, "Recipe Already Inserted or Equivalent");
       return;
     }
     recipes.add(parsedRecipe);

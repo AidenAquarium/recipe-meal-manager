@@ -220,7 +220,6 @@ public class IngredientPanel extends AbstractEditorPanel
     // and don't insert it
     if (items.contains(itemStr)) 
     {
-      JOptionPane.showMessageDialog(this, "Item already inserted.");
       return;
     }
     
@@ -255,8 +254,15 @@ public class IngredientPanel extends AbstractEditorPanel
       amount = Double.valueOf(ingredientAmountTextField.getText());
       Unit unitParse = Unit.valueOf(unitsCombo.getSelectedItem().toString());
       
+      Ingredient addIngredient = new Ingredient(name, details, amount, unitParse);
+      if (items.contains(addIngredient.toString())) 
+      {
+        JOptionPane.showMessageDialog(this, "Item already inserted.");
+        return;
+      }
+      
       // Add the Item
-      addItem(new Ingredient(name, details, amount, unitParse));
+      addItem(addIngredient);
      
     } else if (e.getActionCommand().equals(deleteStr)) 
     {      

@@ -173,6 +173,12 @@ public class UtensilsPanel extends AbstractEditorPanel
       if (testInvalid)
         return;
       
+      if (items.contains(details + " " + name)) 
+      {
+        JOptionPane.showMessageDialog(this, "Item already inserted.");
+        return;
+      }
+      
       addItem(new Utensil(name, details));
     } else if (command.equals(deleteStr)) 
     {
@@ -209,12 +215,8 @@ public class UtensilsPanel extends AbstractEditorPanel
   public void addItem(final Utensil utensil) 
   {
     String utensilString = utensil.getDetails() + " " + utensil.getName();
-    
     if (items.contains(utensilString)) 
-    {
-      JOptionPane.showMessageDialog(this, "Item already inserted.");
       return;
-    }
     
     utensils.add(utensil);
     frame.getStepsPanel().addUtensil(utensil);
