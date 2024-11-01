@@ -42,6 +42,9 @@ public class ProcessViewer extends JFrame implements Viewer
    */
   public ProcessViewer(Cuisine cuisine)
   {
+    if (cuisine == null) {
+      return;
+    }
     this.cuisine = cuisine;
     initializeFrame(cuisine.getName());
     if (cuisine instanceof Recipe)

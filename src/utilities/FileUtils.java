@@ -2,6 +2,8 @@ package utilities;
 
 import java.io.*;
 
+import javax.swing.JOptionPane;
+
 /**
  * An assortment of static methods used for reading from and writing to files.
  * 
@@ -49,13 +51,12 @@ public class FileUtils
       }
       else
       {
-        throw new IllegalArgumentException("Invalid cuisine type. Must be Meal or Recipe.");
+        JOptionPane.showMessageDialog(null, "Path must end with .mel for Meal or .rcp for Recipe.");
       }
     }
     else
     {
-      // Throw exception for unsupported extensions
-      throw new IllegalArgumentException("Path must end with .mel for Meal or .rcp for Recipe.");
+      JOptionPane.showMessageDialog(null, "Path must end with .mel for Meal or .rcp for Recipe.");
     }
   }
 
@@ -117,7 +118,8 @@ public class FileUtils
     }
     else
     {
-      throw new IllegalArgumentException("Path must end with .mel for Meal or .rcp for Recipe.");
+      JOptionPane.showMessageDialog(null, "Path must end with .mel for Meal or .rcp for Recipe.");
+      return null;
     }
   }
 
