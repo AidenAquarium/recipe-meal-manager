@@ -22,5 +22,5 @@
 - Use recipes/ demonstrations that are provided for presentation
 - Allow reording of steps without removal and insertion
 - Fix deleting an item in the Recipe Editor
-- + Button should create a new recipe
+- '+' Button should create a new recipe
 - Before presentation have everyone check the GUI for defects
