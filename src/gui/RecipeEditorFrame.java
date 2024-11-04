@@ -1,0 +1,412 @@
+package gui;
+
+import java.awt.BorderLayout;
+import java.awt.Container;
+import java.awt.Dimension;
+import java.awt.FileDialog;
+import java.awt.FlowLayout;
+import java.awt.event.ActionEvent;
+import java.io.File;
+import java.io.FilenameFilter;
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
+
+import javax.swing.JFileChooser;
+import javax.swing.Box;
+import javax.swing.BoxLayout;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+import javax.swing.JTextField;
+import javax.swing.filechooser.FileNameExtensionFilter;
+
+import utilities.Cuisine;
+import utilities.FileUtils;
+import utilities.Ingredient;
+import utilities.Recipe;
+import utilities.Step;
+import utilities.Utensil;
+
+/**
+ * RecipeEditorFrame Class.
+ * 
+ * @author Aiden Aquino
+ * @version 10/27/2024
+ */
+public class RecipeEditorFrame extends AbstractEditorFrame
+{
+  private static final long serialVersionUID = 1L;
+  
+  // Panels 
+  private UtensilsPanel utensilsPanel;
+  private IngredientPanel ingredientPanel;
+  private StepsPanel stepsPanel;
+  
+  // Important GUI elements
+  private JTextField recipeNameTextField; // Where the user inputs the recipe name
+  
+  // Where the user inputs the number of people recipe is serving
+  private JTextField recipeServesTextField;
+  
+  private final String close = "Close";
+  private final String newStr = "New";
+  private final String save = "Save";
+  private final String saveAs = "Save_As";
+  private final String open = "Open";
+  
+  private final String rcp = "rcp";
+  private final String noSuch = "No Such File Found";
+  private final String mel = "mel";
+  /**
+   * Constructs a recipe editor frame.
+   */
+  public RecipeEditorFrame() 
+  {
+    super();
+    
+    setTitle("KiLowBites Recipe Editor");
+
+    // Formatting all of the center elements.
+    setPreferredSize(new Dimension(650, 650));
+    setMinimumSize(getPreferredSize());
+    Container centerContainer = new Container();
+    centerContainer.setLayout(new BoxLayout(centerContainer, BoxLayout.Y_AXIS));
+    allContainer.add(centerContainer, BorderLayout.CENTER);
+    centerContainer.add(Box.createVerticalGlue());
+    
+    
+    // Create Recipe Info Container
+    Container recipeInfoContainer = createRecipeInfoContainer();
+    centerContainer.add(recipeInfoContainer);
+    
+    // Create Utensils Panel
+    utensilsPanel = new UtensilsPanel(getPreferredSize(), this);
+    centerContainer.add(utensilsPanel);
+    
+    
+    // Create Ingredients Panel
+    ingredientPanel = new IngredientPanel(getPreferredSize(), this);
+    centerContainer.add(ingredientPanel);
+    
+    
+    // Creates Steps Panel
+    stepsPanel = new StepsPanel(getPreferredSize());
+    centerContainer.add(stepsPanel);
+
+    // allContainer sides formatting
+    allContainer.add(Box.createHorizontalStrut(10), BorderLayout.WEST);
+    allContainer.add(Box.createHorizontalStrut(10), BorderLayout.EAST);
+    allContainer.add(Box.createVerticalStrut(10), BorderLayout.SOUTH);
+  }
+
+  private Container createRecipeInfoContainer()
+  {
+    /*
+     * Create Container that has "Name:" and "Serves:" + their Fields
+     */
+    Container recipeInfoContainer = new Container();
+    recipeInfoContainer.setLayout(new FlowLayout(FlowLayout.LEFT));
+    
+    // Recipe Name Container
+    JLabel recipeNameLabel = new JLabel("Name: "); // Recipe Name Label
+    recipeNameTextField = new JTextField(); // Field where user inputs recipe name label
+    recipeNameTextField.setPreferredSize(new Dimension(getPreferredSize().width/2,
+          recipeNameLabel.getPreferredSize().height)); // Set the size of the text field
+    recipeInfoContainer.add(formatTextInputContainer(recipeNameLabel,
+        recipeNameTextField)); // add the name and its field container
+    
+    // Recipe Serves Container
+    JLabel recipeServesLabel = new JLabel("Serves: "); // Recipe Name Label
+    // Field where user inputs recipe name label
+    recipeServesTextField = new JTextField();
+    recipeServesTextField.setPreferredSize(new Dimension(getPreferredSize().width/12,
+          recipeNameLabel.getPreferredSize().height)); // Set the size of the text field
+    recipeInfoContainer.add(formatTextInputContainer(recipeServesLabel,
+          recipeServesTextField));
+    
+    return recipeInfoContainer;
+  }
+  
+  @Override
+  public void reset()
+  {
+    utensilsPanel.reset(true);
+    ingredientPanel.reset(true);
+    stepsPanel.reset(true);
+    
+    recipeNameTextField.setText(null);
+    recipeServesTextField.setText(null);
+  }
+  
+  private boolean checkFieldsEmpty() 
+  {
+    
+    String invalid = "";
+    
+    if (recipeNameTextField.getText().strip().length() == 0) 
+    {
+      invalid += "Name";
+    }
+
+    try 
+    {
+      Integer.valueOf(recipeServesTextField.getText());
+    } catch (NumberFormatException e) 
+    {
+      if (invalid.length() != 0) 
+        invalid += " and Number the Recipe Serves";
+      else
+        invalid += "Number that the Recipe Serves";
+    }
+    
+    
+    if (invalid.length() != 0) 
+    {
+      JOptionPane.showMessageDialog(this, "Please Input a Valid: " + invalid);
+      return true;
+    }
+    return false;
+  }
+  
+  @Override
+  public void saveAsDialog()
+  {
+    
+    if (checkFieldsEmpty()) 
+      return;
+    
+    /**
+     * File
+     */
+    FileNameExtensionFilter filter = new FileNameExtensionFilter("Recipe File",rcp);
+    JFileChooser fileChooser = new JFileChooser();
+    fileChooser.setFileFilter(filter);
+    fileChooser.setDialogType(JFileChooser.SAVE_DIALOG);
+    fileChooser.setSelectedFile(new File(recipeNameTextField.getText()));
+    int approved = fileChooser.showSaveDialog(fileChooser);
+    if (approved != JFileChooser.APPROVE_OPTION) 
+    {
+      return;
+    }
+    
+    String path = fileChooser.getCurrentDirectory().getAbsolutePath() 
+          + File.separator + fileChooser.getSelectedFile().getName() + "." + rcp;
+    
+    saveCurrent(path);
+    
+  }
+
+  private void saveCurrent(final String path)
+  {
+    /*
+     * Create Recipe.
+     */
+    String name = recipeNameTextField.getText();
+    Integer numServes = 0;
+    try 
+    {
+      numServes = Integer.valueOf(recipeServesTextField.getText());
+    } catch (NumberFormatException e) 
+    {
+      JOptionPane.showMessageDialog(this, "Input the Serving Size");
+      return;
+    }
+    List<Ingredient> ingredients = getIngredientPanel().getIngredients();
+    List<Utensil> utensils = getUtensilsPanel().getUtensils();
+    List<Step> steps = getStepsPanel().getSteps();
+    
+    Recipe saveRecipe = new Recipe(name, numServes, steps,
+        ingredients, utensils);
+    
+    try
+    {
+      FileUtils.save(path, saveRecipe);
+    }
+    catch (IOException e)
+    {
+      // Shouldnt happen
+      System.out.println("fail");
+    }
+  }
+
+  @Override
+  public void save()
+  {
+    /**
+     * File
+     */
+    FileNameExtensionFilter filter = new FileNameExtensionFilter(".rcp", rcp);
+    JFileChooser fileChooser = new JFileChooser();
+    fileChooser.setFileFilter(filter);
+    fileChooser.setDialogType(JFileChooser.SAVE_DIALOG);
+    
+    String path = fileChooser.getCurrentDirectory().getAbsolutePath() 
+          + File.separator + recipeNameTextField.getText() + "." + rcp;
+    
+    try
+    {
+      FileUtils.read(path);
+      saveCurrent(path);
+    }
+    catch (IOException | ClassNotFoundException e)
+    {
+      saveAsDialog();
+    }
+    
+    
+  }
+  
+  @Override
+  public void open()
+  {
+    
+    /**
+     * File
+     */
+    FileNameExtensionFilter filter = new FileNameExtensionFilter(".rcps", rcp);
+    JFileChooser fileChooser = new JFileChooser();
+    fileChooser.setFileFilter(filter);
+    fileChooser.setDialogType(JFileChooser.OPEN_DIALOG);
+    int approved = fileChooser.showOpenDialog(fileChooser);
+    if (approved != JFileChooser.APPROVE_OPTION) 
+    {
+      return;
+    }
+    
+    String path = fileChooser.getSelectedFile().getAbsolutePath();
+
+    Cuisine importedRecipe = null;
+    
+    try
+    {
+      importedRecipe = FileUtils.read(path);
+    }
+    catch (ClassNotFoundException | IOException e)
+    {
+      JOptionPane.showMessageDialog(this, noSuch);
+      return;
+    }
+    reset();
+    Recipe parsedRecipe = (Recipe) importedRecipe;
+
+    
+    addComonalities(parsedRecipe);
+    
+    recipeNameTextField.setText(parsedRecipe.getName());
+    
+    recipeServesTextField.setText( "" + parsedRecipe.getNumServes());
+    
+    
+    List<Step> steps = parsedRecipe.getSteps();
+    for (Step step : steps) 
+    {
+      stepsPanel.addItem(step.getIngredientUtensil(), step.getUtensil(),
+          step.getAction(), step.getDetails());
+    }
+  }
+
+  private void addComonalities(final Recipe parsedRecipe)
+  {
+    List<Ingredient> ingredients = parsedRecipe.getIngredients();
+    List<Utensil> utensils = parsedRecipe.getUtensils();
+
+    for (Ingredient ingredient : ingredients) 
+    {
+      ingredientPanel.addItem(ingredient);
+    }
+    
+    for (Utensil utensil : utensils) 
+    {
+      utensilsPanel.addItem(utensil);
+    }
+  }
+
+  @Override
+  public void actionPerformed(final ActionEvent e)
+  {
+    
+    String command = e.getActionCommand();
+    if (command.equals(close)) 
+    {
+      close();
+    } else if (command.equals(newStr)) 
+    {
+      add();
+    } else if(command.equals(open)) 
+    {
+      open();
+    } else if (command.equals(save)) 
+    {
+      save();
+    } else if (command.equals(saveAs)) 
+    {
+      saveAsDialog();
+    }
+  }
+
+  /**
+   * Add A Recipe into this recipe.
+   */
+  public void add() 
+  {
+    /**
+     * File
+     */
+    FileNameExtensionFilter filter = new FileNameExtensionFilter(".rcps", rcp);
+    JFileChooser fileChooser = new JFileChooser();
+    fileChooser.setFileFilter(filter);
+    fileChooser.setDialogType(JFileChooser.OPEN_DIALOG);
+    int approved = fileChooser.showOpenDialog(fileChooser);
+    if (approved != JFileChooser.APPROVE_OPTION) 
+    {
+      return;
+    }
+    
+    String path = fileChooser.getSelectedFile().getAbsolutePath();
+
+    Cuisine importedRecipe = null;
+    
+    try
+    {
+      importedRecipe = FileUtils.read(path);
+    }
+    catch (ClassNotFoundException | IOException e)
+    {
+      JOptionPane.showMessageDialog(this, noSuch);
+      return;
+    }
+    
+    Recipe parsedRecipe = (Recipe) importedRecipe;
+    addComonalities(parsedRecipe);
+  }
+  
+  /**
+   * Get utensils panel.
+   * 
+   * @return utensils panel
+   */
+  public UtensilsPanel getUtensilsPanel() 
+  {
+    return utensilsPanel;
+  }
+
+  /**
+   * Get utensils panel.
+   * 
+   * @return utensils panel
+   */
+  public IngredientPanel getIngredientPanel() 
+  {
+    return ingredientPanel;
+  }
+  
+  /**
+   * Get utensils panel.
+   * 
+   * @return utensils panel
+   */
+  public StepsPanel getStepsPanel() 
+  {
+    return stepsPanel;
+  }
+}

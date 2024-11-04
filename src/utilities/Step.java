@@ -29,7 +29,7 @@ public class Step implements Serializable
     this.ingredient.add(new Ingredient());
     this.destinationUtensil = new Utensil("NaU");
     this.action = "No Action";
-    this.details = "No Details";
+    this.details = "";
     this.position = 0;
   }
 
@@ -107,6 +107,16 @@ public class Step implements Serializable
   public Utensil getUtensil()
   {
     return destinationUtensil;
+  }
+  
+  /**
+   * Getter for ingredient utensil.
+   * 
+   * @return ingredient utensil
+   */
+  public Utensil getIngredientUtensil()
+  {
+    return ingredientUntensil;
   }
 
   /**

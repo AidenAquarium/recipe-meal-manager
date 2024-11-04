@@ -8,11 +8,7 @@ import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import utilities.Ingredient;
-import utilities.Recipe;
-import utilities.Step;
-import utilities.Unit;
-import utilities.Utensil;
+import utilities.*;
 
 
 class RecipeTest
@@ -161,6 +157,8 @@ class RecipeTest
     assertEquals(1, r2.compareTo(rDiff4));
     assertEquals(1, r2.compareTo(rDiff5));
     assertEquals(1, r1.compareTo(r2));
+    Meal test = new Meal("test");
+    assertEquals(-1, r1.compareTo(test));
   }
 
 }

@@ -1,60 +1,438 @@
 package gui;
 
+import java.awt.BorderLayout;
+import java.awt.Color;
 import java.awt.Container;
+import java.awt.Dimension;
+import java.awt.FileDialog;
+import java.awt.FlowLayout;
+import java.awt.event.ActionEvent;
+import java.io.File;
+import java.io.FilenameFilter;
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Vector;
 
+import javax.swing.BorderFactory;
+import javax.swing.Box;
+import javax.swing.BoxLayout;
+import javax.swing.JButton;
+import javax.swing.JFileChooser;
+import javax.swing.JLabel;
+import javax.swing.JList;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.JTextField;
+import javax.swing.filechooser.FileNameExtensionFilter;
+
+import utilities.Cuisine;
+import utilities.FileUtils;
+import utilities.Ingredient;
+import utilities.Recipe;
+import utilities.Step;
+import utilities.Utensil;
+import utilities.Meal;
 /**
- * MealEditorWindow Class.
+ * MealEditorFrame Class.
  * 
  * @author Aiden Aquino
- * @version 10/25/2024
+ * @version 10/27/2024
  */
 public class MealEditorFrame extends AbstractEditorFrame
 {
+  private static final long serialVersionUID = 1L;
+  
+  
+  private JButton deleteButton;
+  private JScrollPane scrollPane;
+  private JTextField nameTextField;
+  
+  private Vector<String> items;
+  private JList<String> itemsList;
+  private ArrayList<Recipe> recipes;
+  
+  private final String close = "Close";
+  private final String newStr = "New";
+  private final String save = "Save";
+  private final String saveAs = "Save_As";
+  private final String open = "Open";
+  private final String delete = "Delete";
+  private final String add = "Add";
+  
+  private final String noSuch = "No Such File Found";
+
+  private final String rcp = "rcp";
+  private final String mel = "mel";
   /**
    * Ctor.
+   * 
    */
   public MealEditorFrame() 
   {
     super(); // Call "Base Functionality"
     
+    recipes = new ArrayList<Recipe>();
+    setTitle("KiLowBites Meal Editor");
+    items = new Vector<String>();
+    itemsList = new JList<String>(items);
+    
+    Container centerContainer = new Container();
+    centerContainer.setLayout(new BoxLayout(centerContainer, BoxLayout.Y_AXIS));
+    allContainer.add(centerContainer, BorderLayout.CENTER);
+    centerContainer.add(Box.createVerticalGlue());
+    
     // Create name container
-    Container nameContainer = createNameContainer();
+    JLabel nameLabel = new JLabel("Name: ");
+    nameTextField = new JTextField();
+    nameTextField.setPreferredSize(new Dimension(300, nameLabel.getPreferredSize().height));
+    Container nameContainer = formatTextInputContainer(nameLabel, nameTextField);
+    centerContainer.add(nameContainer);
+    
+   
+    // Create Recipe Elements Border that holds all the corresponding GUI elements
+    JPanel recipeBorder = new JPanel();
+    recipeBorder.setBorder(BorderFactory.createLineBorder(Color.BLACK, 1));
+    centerContainer.add(recipeBorder);
     
     // Create recipe container
-    
-  }
+    Container recipeContainer = createRecipeContainer();
+    recipeBorder.add(recipeContainer);
 
+    // allContainer sides formatting
+    allContainer.add(Box.createHorizontalStrut(10), BorderLayout.WEST);
+    allContainer.add(Box.createHorizontalStrut(10), BorderLayout.EAST);
+    allContainer.add(Box.createVerticalStrut(10), BorderLayout.SOUTH);
+ 
+    
+    // Sets the minimum size of MealFrameEditor
+    setMinimumSize(new Dimension(recipeBorder.getPreferredSize().width
+        + deleteButton.getPreferredSize().width, allContainer.getPreferredSize().height
+        + deleteButton.getPreferredSize().height * 2));
+    setPreferredSize(getMinimumSize()); // Set the size of the frame
+  }
+  
   /**
-   * Creates the name container in the meal editor.
+   * Creates the recipe container in the meal editor.
    * 
-   * @return name container
+   * @return recipe container
    */
-  private Container createNameContainer() 
+  private Container createRecipeContainer() 
   {
-    Container nameContainer = new Container();
+    // Holds the addRecipe Button, the scrollable interface with recipes and delete button
+    Container recipeContainer = new Container();
+    recipeContainer.setLayout(new BoxLayout(recipeContainer, BoxLayout.Y_AXIS));
+    recipeContainer.add(Box.createVerticalStrut(10));
+    
+    /*
+     * Create + format recipe button
+     */
+    Container recipeButtonContainer = new Container(); // Container formats button to the left
+    recipeButtonContainer.setLayout(new FlowLayout(FlowLayout.LEFT));
+    
+    JButton addRecipeButton = new JButton("Add Recipe"); // Add Recipe Button
+    addRecipeButton.setActionCommand(add);
+    addRecipeButton.addActionListener(this);
+    formatButton(addRecipeButton);
+    
+    recipeButtonContainer.add(addRecipeButton); // Add the recipe button to it's formated container
+    recipeContainer.add(recipeButtonContainer); // Add the formated button to the recipe container
+    
+    /*
+     * Create + format the scrollable interface and the delete button
+     */
+    deleteButton = new JButton(delete); // Delete Button
+    deleteButton.setActionCommand(delete);
+    deleteButton.addActionListener(this);
+    scrollPane = new JScrollPane(itemsList); // Placeholder Scrollable
+    scrollPane.setPreferredSize(new Dimension(400, 200));
     
     
-    return nameContainer;
+    // Creates the container that has the scrollable interface with elements and delete button
+    Container scrollableDeleteContainer = createScrollDeleteContainer(scrollPane, deleteButton);
+    scrollableDeleteContainer.setLayout(new FlowLayout(FlowLayout.LEFT));
+    recipeContainer.add(scrollableDeleteContainer);
+    
+    
+    return recipeContainer;
   }
   
   @Override
   public void reset()
   {
-    // TODO Auto-generated method stub
-    
+    items.clear();
+    itemsList.updateUI();
+    nameTextField.setText(null);
   }
 
   @Override
   public void saveAsDialog()
   {
-    // TODO Auto-generated method stub
+    if (checkFieldsEmpty()) 
+      return;
     
+    /**
+     * File
+     */
+    FileNameExtensionFilter filter = new FileNameExtensionFilter(".mels", mel);
+    JFileChooser fileChooser = new JFileChooser();
+    fileChooser.setFileFilter(filter);
+    fileChooser.setDialogType(JFileChooser.SAVE_DIALOG);
+    fileChooser.setSelectedFile(new File(nameTextField.getText()));
+    int approved = fileChooser.showSaveDialog(fileChooser);
+    if (approved != JFileChooser.APPROVE_OPTION) 
+    {
+      return;
+    }
+    
+    String path = fileChooser.getCurrentDirectory().getAbsolutePath() 
+          + File.separator + fileChooser.getSelectedFile().getName() + mel;
+    
+    saveCurrent(path);
+    
+  }
+
+  private boolean checkFieldsEmpty() 
+  {
+    
+    String invalid = "";
+    
+    if (nameTextField.getText().strip().length() == 0) 
+    {
+      invalid += "Name";
+    }
+    
+    
+    if (invalid.length() != 0) 
+    {
+      JOptionPane.showMessageDialog(this, "Please Input a Valid: " + invalid);
+      return true;
+    }
+    return false;
+  }
+  
+  private void saveCurrent(final String path)
+  {
+    /*
+     * Create Recipe.
+     */
+    String name = nameTextField.getText();
+    
+    Meal saveMeal = new Meal(name);
+    for (Recipe recipe : recipes) 
+    {
+      saveMeal.addCuisine(recipe);
+    }
+    
+    try
+    {
+      FileUtils.save(path, saveMeal);
+    }
+    catch (IOException e)
+    {
+      // Shouldnt happen
+      System.out.println("fail");
+    }
   }
 
   @Override
   public void save()
   {
-    // TODO Auto-generated method stub
+
+    /**
+     * File
+     */
+    FileNameExtensionFilter filter = new FileNameExtensionFilter(".mels", mel);
+    JFileChooser fileChooser = new JFileChooser();
+    fileChooser.setFileFilter(filter);
+    fileChooser.setDialogType(JFileChooser.SAVE_DIALOG);
     
+    String path = fileChooser.getCurrentDirectory().getAbsolutePath() 
+          + File.separator + nameTextField.getText() + "." + mel;
+    
+    try
+    {
+      FileUtils.read(path);
+      saveCurrent(path);
+    }
+    catch (IOException | ClassNotFoundException e)
+    {
+      saveAsDialog();
+    }
+    
+  }
+  
+  @Override
+  public void open()
+  {
+    /**
+     * File
+     */
+    FileNameExtensionFilter filter = new FileNameExtensionFilter(".mels", mel);
+    JFileChooser fileChooser = new JFileChooser();
+    fileChooser.setFileFilter(filter);
+    fileChooser.setDialogType(JFileChooser.OPEN_DIALOG);
+    int approved = fileChooser.showOpenDialog(fileChooser);
+    if (approved != JFileChooser.APPROVE_OPTION) 
+    {
+      return;
+    }
+    
+    String path = fileChooser.getSelectedFile().getAbsolutePath();
+
+    Cuisine importedMeal = null;
+    
+    try
+    {
+      importedMeal = FileUtils.read(path);
+    }
+    catch (ClassNotFoundException | IOException e)
+    {
+      JOptionPane.showMessageDialog(this, noSuch);
+      return;
+    }
+   
+    Meal parsedMeal = (Meal) importedMeal;
+    
+    nameTextField.setText(parsedMeal.getName());
+    List<Recipe> cuisines =  parsedMeal.getCuisines();
+    System.out.println(cuisines);
+    for (Recipe recipe : cuisines) 
+    {
+      items.add(recipe.getName());
+    }
+    itemsList.updateUI();
+  }
+  
+  /**
+   * opens a file and fully resets it when added.
+   */
+  public void openReset() 
+  {
+    /**
+     * File
+     */
+    FileNameExtensionFilter filter = new FileNameExtensionFilter(".mels", mel);
+    JFileChooser fileChooser = new JFileChooser();
+    fileChooser.setFileFilter(filter);
+    fileChooser.setDialogType(JFileChooser.OPEN_DIALOG);
+    int approved = fileChooser.showOpenDialog(fileChooser);
+    if (approved != JFileChooser.APPROVE_OPTION) 
+    {
+      return;
+    }
+    
+    String path = fileChooser.getSelectedFile().getAbsolutePath();
+
+    Cuisine importedMeal = null;
+    
+    try
+    {
+      importedMeal = FileUtils.read(path);
+    }
+    catch (ClassNotFoundException | IOException e)
+    {
+      e.printStackTrace();
+      JOptionPane.showMessageDialog(this, noSuch);
+      return;
+    }
+    
+    reset();
+   
+    Meal parsedMeal = (Meal) importedMeal;
+    
+    nameTextField.setText(parsedMeal.getName());
+    List<Recipe> cuisines =  parsedMeal.getCuisines();
+    for (Recipe recipe : cuisines) 
+    {
+      items.add(recipe.getName());
+    }
+  }
+
+  @Override
+  public void actionPerformed(final ActionEvent e)
+  {
+    String command = e.getActionCommand();
+    if (command.equals(close)) 
+    {
+      close();
+    } else if (command.equals(newStr)) 
+    {
+      open();
+    } else if(command.equals(open)) 
+    {
+      openReset();
+    } else if (command.equals(save)) 
+    {
+      save();
+    } else if (command.equals(saveAs)) 
+    {
+      saveAsDialog();
+    }
+    
+    if (command.equals(add)) 
+    {
+      add();
+      itemsList.updateUI();
+    } else if (command.equals(delete)) 
+    {
+      int[] indices = itemsList.getSelectedIndices();
+      
+      if (indices.length == 0 || items.size() == 0) 
+      {
+        JOptionPane.showMessageDialog(this, "No Selected Item to Delete");
+        return;
+      }
+      
+      for (int index : indices) 
+      {
+        items.remove(index);
+      }
+      
+      itemsList.updateUI();
+    }
+  }
+  
+  private void add() 
+  {
+    /**
+     * File
+     */
+    FileNameExtensionFilter filter = new FileNameExtensionFilter(".rcps", rcp);
+    JFileChooser fileChooser = new JFileChooser();
+    fileChooser.setFileFilter(filter);
+    fileChooser.setDialogType(JFileChooser.OPEN_DIALOG);
+    int approved = fileChooser.showOpenDialog(fileChooser);
+    if (approved != JFileChooser.APPROVE_OPTION) 
+    {
+      return;
+    }
+    
+    String path = fileChooser.getSelectedFile().getAbsolutePath();
+
+    Cuisine importedRecipe = null;
+    
+    try
+    {
+      importedRecipe = FileUtils.read(path);
+    }
+    catch (ClassNotFoundException | IOException e)
+    {
+      JOptionPane.showMessageDialog(this, noSuch);
+      return;
+    }
+    
+    Recipe parsedRecipe = (Recipe) importedRecipe;
+    
+    
+    if (items.contains(parsedRecipe.getName())) 
+    {
+      JOptionPane.showMessageDialog(this, "Recipe Already Inserted or Equivalent");
+      return;
+    }
+    recipes.add(parsedRecipe);
+    items.add(parsedRecipe.getName());
+    itemsList.updateUI();
   }
 }

@@ -1,0 +1,105 @@
+package gui;
+
+import java.awt.FileDialog;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
+import java.io.File;
+import java.io.FilenameFilter;
+import java.io.IOException;
+
+import javax.swing.JFileChooser;
+import javax.swing.JFrame;
+import javax.swing.JOptionPane;
+import javax.swing.filechooser.FileNameExtensionFilter;
+import javax.swing.filechooser.FileSystemView;
+import utilities.Cuisine;
+import utilities.FileUtils;
+
+/**
+ * The controller for the main window that handles all the action listeners
+ * 
+ * @author Patrick Jabalee-Farrell
+ * @version sprint 1
+ */
+public class MainWindowController implements ActionListener
+{
+  ToolsFrame toolsFrame;
+  private boolean exists = false;
+
+  public void actionPerformed(ActionEvent e)
+  {
+
+    String command = e.getActionCommand();
+
+    if (command.equals("EXIT"))
+    {
+      System.exit(0);
+    }
+    else if (command.equals("RECIPE"))
+    {
+      AbstractEditorFrame recipeEditor = new RecipeEditorFrame();
+      recipeEditor.setVisible(true);
+    }
+    else if (command.equals("MEAL"))
+    {
+      AbstractEditorFrame mealEditor = new MealEditorFrame();
+      mealEditor.setVisible(true);
+    }
+    else if (command.equals("RECIPES"))
+    {
+      // Not this sprint
+    }
+    else if (command.equals("MEALS"))
+    {
+      // Not this sprint
+    }
+    else if (command.equals("SHOPPING"))
+    {
+      // Not this sprint
+    }
+    else if (command.equals("PROCESS"))
+    {
+      FilenameFilter fileFilter = new FilenameFilter() {
+        @Override
+        public boolean accept(final File dir, final String name) {
+            return name.endsWith(".mel") || name.endsWith(".rcp"); // Example filters
+        }
+    };
+    FileDialog fileDialog = new FileDialog((JFrame) null);
+    fileDialog.setFilenameFilter(fileFilter); // Optional
+    fileDialog.setVisible(true); // Show the dialog
+      
+    // Get the selected file path
+    String filePath = fileDialog.getDirectory() + File.separator + fileDialog.getFile();
+    
+    if (fileDialog.getFile() == null || fileDialog.getDirectory() == null) {
+      return;
+    }
+    
+    try {
+          Cuisine c = FileUtils.read(filePath);
+          @SuppressWarnings("unused")
+          ProcessViewer processViewer = new ProcessViewer(c);
+          processViewer.requestFocus();
+        } catch (ClassNotFoundException cnfe) {
+          JOptionPane.showMessageDialog(null, "Couldn't find file");
+        } catch (IOException io) {
+          JOptionPane.showMessageDialog(null, "Invalid file");
+         }
+    
+    
+    
+    }
+    else if (command.equals("CALCALC"))
+    {
+      // Not this sprint
+    }
+    else if (command.equals("UNITSCONV"))
+    {
+      toolsFrame = UnitConverterWindow.createInstance();
+      toolsFrame.setVisible(true);
+    }
+  }
+}

@@ -2,71 +2,158 @@ package utilities;
 
 import java.io.*;
 
+import javax.swing.JOptionPane;
+
 /**
  * An assortment of static methods used for reading from and writing to files.
+ * 
+ * @authoer Alston Knight
+ * @version Sprint 1
  */
 public class FileUtils
 {
-
-  public static void save(String path) {
-    
-  }
-  
-  public static void save(Cuisine cuisine) throws IOException
+  private FileUtils()
   {
-    if (cuisine instanceof Recipe)
-    {
-      saveRecipe((Recipe) cuisine);
-    }
-    else if (cuisine instanceof Meal)
-    {
-      saveMeal((Meal) cuisine);
-    }
+
   }
 
-  public static void saveMeal(Meal meal) throws IOException
+  /**
+   * Determines the file type based on the path's extension (.mel or .rcp) and calls the appropriate
+   * save method.
+   *
+   * @param path
+   *          the path where the file will be saved
+   * @param cuisine
+   *          the Cuisine object to save
+   * @throws IOException
+   *           if an I/O error occurs
+   */
+  public static void save(String path, Cuisine cuisine) throws IOException
   {
-    try (ObjectOutputStream out = new ObjectOutputStream(
-        new FileOutputStream(meal.getName() + ".mel")))
+    if (path.endsWith(".mel") && cuisine instanceof Meal)
+    {
+      saveMeal(path, (Meal) cuisine);
+    }
+    else if (path.endsWith(".rcp") && cuisine instanceof Recipe)
+    {
+      saveRecipe(path, (Recipe) cuisine);
+    }
+    else if (!path.contains("."))
+    {
+      // Add appropriate extension if no extension is provided
+      if (cuisine instanceof Meal)
+      {
+        saveMeal(path + ".mel", (Meal) cuisine);
+      }
+      else if (cuisine instanceof Recipe)
+      {
+        saveRecipe(path + ".rcp", (Recipe) cuisine);
+      }
+      else
+      {
+        JOptionPane.showMessageDialog(null, "Path must end with .mel for Meal or .rcp for Recipe.");
+      }
+    }
+    else
+    {
+      JOptionPane.showMessageDialog(null, "Path must end with .mel for Meal or .rcp for Recipe.");
+    }
+  }
+
+  /**
+   * Method for saving a meal using serialization.
+   * 
+   * @param path
+   *          Where to save the file
+   * @param meal
+   *          The Meal to save
+   * @throws IOException
+   *           Exception for if the file cannot be saved.
+   */
+  private static void saveMeal(String path, Meal meal) throws IOException
+  {
+    try (ObjectOutputStream out = new ObjectOutputStream(new FileOutputStream(path)))
     {
       out.writeObject(meal);
     }
   }
 
-  public static void saveRecipe(Recipe recipe) throws IOException
+  /**
+   * Method for saving a Recipe.
+   * 
+   * @param path
+   *          Where to save
+   * @param recipe
+   *          Recipe to save
+   * @throws IOException
+   *           Exception for if there is an error in saving
+   */
+  private static void saveRecipe(String path, Recipe recipe) throws IOException
   {
-    try (ObjectOutputStream out = new ObjectOutputStream(
-        new FileOutputStream(recipe.getName() + ".rcp")))
+    try (ObjectOutputStream out = new ObjectOutputStream(new FileOutputStream(path)))
     {
       out.writeObject(recipe);
     }
   }
-  
-  public static Cuisine read(String path) {
-    return new Recipe();
+
+  /**
+   * Method for reading a Cuisine from a specified path.
+   * 
+   * @param path
+   *          Where to read from
+   * @return An object of either Meal or Recipe
+   * @throws IOException
+   *           Exception for if the file could not be read
+   * @throws ClassNotFoundException
+   */
+  public static Cuisine read(String path) throws IOException, ClassNotFoundException
+  {
+    if (path.endsWith(".mel"))
+    {
+      return readMeal(path);
+    }
+    else if (path.endsWith(".rcp"))
+    {
+      return readRecipe(path);
+    }
+    else
+    {
+      JOptionPane.showMessageDialog(null, "Path must end with .mel for Meal or .rcp for Recipe.");
+      return null;
+    }
   }
 
   /**
-   * Method for reading a recipe from a file
+   * Helper method for reading a recipe from a file
    * 
-   * @return Recipe read from the file
+   * @param path
+   *          Where to read from
+   * @return Recipe object from the file
+   * @throws IOException
+   *           Exception for if the reading failed
+   * @throws ClassNotFoundException
    */
-  public static Recipe readRecipe(String fileName) throws IOException, ClassNotFoundException
+  private static Recipe readRecipe(String path) throws IOException, ClassNotFoundException
   {
-    try (ObjectInputStream in = new ObjectInputStream(new FileInputStream(fileName)))
+    try (ObjectInputStream in = new ObjectInputStream(new FileInputStream(path)))
     {
       return (Recipe) in.readObject();
     }
   }
 
   /**
-   * Method for reading a meal from a file
+   * Helper method for reading a Meal.
    * 
-   * @return Meal read from the file
+   * @param path
+   *          Where to read from
+   * @return Meal object from the file
+   * @throws IOException
+   *           Exception for failed to read file
+   * @throws ClassNotFoundException
    */
-  public static Meal readMeal(String fileName) throws IOException, ClassNotFoundException
+  private static Meal readMeal(String path) throws IOException, ClassNotFoundException
   {
-    try (ObjectInputStream in = new ObjectInputStream(new FileInputStream(fileName)))
+    try (ObjectInputStream in = new ObjectInputStream(new FileInputStream(path)))
     {
       return (Meal) in.readObject();
     }

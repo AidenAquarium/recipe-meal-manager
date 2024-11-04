@@ -48,36 +48,54 @@ public class MealTest
   @Test
   public void testAddCuisine()
   {
-    meal1.addCuisine(meal2);
-    assertEquals(5, meal1.getNumServes());
-    assertEquals(1, meal1.getCuisines().size());
-    assertTrue(meal1.getCuisines().contains(meal2));
-
     meal1.addCuisine(recipe1);
-    assertEquals(8, meal1.getNumServes());
-    assertEquals(2, meal1.getCuisines().size());
+    assertEquals(3, meal1.getNumServes());
+    assertEquals(1, meal1.getCuisines().size());
   }
 
   @Test
   public void testRemoveCuisine()
   {
-    meal1.addCuisine(meal2);
+    Recipe rDiff1Diff = new Recipe("Chicken", 4, new ArrayList<>(), 
+        new ArrayList<>(), new ArrayList<>());
     meal1.addCuisine(recipe2);
-    assertEquals(7, meal1.getNumServes());
+    meal1.addCuisine(rDiff1Diff);
+    assertEquals(6, meal1.getNumServes());
 
     assertTrue(meal1.removeCuisine(recipe2));
     assertFalse(meal1.removeCuisine(recipe2));
-    assertEquals(5, meal1.getNumServes());
+    assertEquals(4, meal1.getNumServes());
     assertFalse(meal1.getCuisines().contains(recipe2));
-
-    meal1.removeCuisine(meal2);
-    assertEquals(0, meal1.getNumServes());
-    assertTrue(meal1.getCuisines().isEmpty());
   }
 
   @Test
   public void testToString()
   {
     assertEquals("Chicken Biryani", meal1.toString());
+  }
+  
+  
+  @Test
+  void testCompareTo()
+  {
+    List<Step> stepList1 = new ArrayList<Step>();
+
+    Meal test1 = new Meal("test1");
+    Recipe rDiff1 = new Recipe("Casserole", 4, new ArrayList<>(), 
+          new ArrayList<>(), new ArrayList<>());
+    Meal test1Diff = new Meal("test1");
+    Meal test2 = new Meal("test2");
+    test1.addCuisine(rDiff1);
+    Recipe rDiff1Diff = new Recipe("Chicken", 4, new ArrayList<>(), 
+        new ArrayList<>(), new ArrayList<>());
+
+    assertEquals(1, test1.compareTo(test2));
+    assertEquals(0, test1.compareTo(test1));
+    
+    assertEquals(1, test1.compareTo(test1Diff));
+    test1Diff.addCuisine(rDiff1Diff);
+    assertEquals(1, test1.compareTo(test1Diff));
+    assertEquals(-1, test1.compareTo(rDiff1Diff));
+
   }
 }

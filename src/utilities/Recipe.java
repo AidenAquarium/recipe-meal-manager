@@ -11,7 +11,8 @@ import java.util.List;
  * @author Sheldon Phillips
  * @version Sprint 1
  */
-public class Recipe implements Cuisine, Serializable, Comparable<Recipe>
+public class Recipe implements Cuisine, Serializable
+
 {  
   /**
    * 
@@ -202,9 +203,14 @@ public class Recipe implements Cuisine, Serializable, Comparable<Recipe>
    * 0 if this and other are equal
    * 1 this and other are NOT equal
    */
-  public int compareTo(final Recipe other)
+  public int compareTo(final Cuisine o)
   {
-    Recipe recipeOther = (Recipe) other;
+    if (!(o instanceof Recipe))
+    {
+      return -1;
+    }
+
+    Recipe recipeOther = (Recipe) o;
     if (name.equals(recipeOther.name) && numServes == recipeOther.numServes
         && steps.equals(recipeOther.steps) && ingredients.equals(recipeOther.ingredients)
         && utensils.equals(recipeOther.utensils))

@@ -78,16 +78,6 @@ public class Utensil implements Serializable
   /**
    * The toString for utensil objects.
    * 
-   * @return the string of the utensil
-   */
-  public String toString()
-  {
-    return name;
-  }
-
-  /**
-   * The toString for utensil objects.
-   * 
    * @param ingredient
    *          the ingredient in the utensil
    */
@@ -117,4 +107,19 @@ public class Utensil implements Serializable
     return false;
   }
 
+  /**
+   * The toString for utensil objects.
+   * 
+   * @return the string of the utensil
+   */
+  public String toString()
+  {
+    String detailsString = "";
+    if (!details.equals(""))
+    {
+      detailsString = " (" + details + ")";
+    }
+    return name + detailsString;
+  }
 }
+
