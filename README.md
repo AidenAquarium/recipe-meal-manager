@@ -11,11 +11,6 @@
 - Embedded Recipes
 - Drilling-Down into Embedded Recipes
 
-### Task(s)
-
-- 10534 - Calorie Calculator Window
-- 10537 - Shopping List Viewer
-
 ## Fixes for Sprint 1
 
 ### Backlog
