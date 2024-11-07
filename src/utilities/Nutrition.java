@@ -35,12 +35,12 @@ public enum Nutrition
                                                                       101, 0.46), TOMATO(20,
                                                                           0.67), WINE(83, 0.99);
 
-  private int caloiresPer100Gram;
+  private int caloriesPer100Gram;
   private double gramPerMilliter;
 
-  Nutrition(final int caloiresPer100Gram, final double gramPerMilliter)
+  Nutrition(final int caloriesPer100Gram, final double gramPerMilliter)
   {
-    this.caloiresPer100Gram = caloiresPer100Gram;
+    this.caloriesPer100Gram = caloriesPer100Gram;
     this.gramPerMilliter = gramPerMilliter;
   }
 
@@ -51,7 +51,7 @@ public enum Nutrition
    */
   public int getCalories()
   {
-    return caloiresPer100Gram;
+    return caloriesPer100Gram;
   }
 
   /**

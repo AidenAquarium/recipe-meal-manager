@@ -24,7 +24,7 @@ public class UnitConversion
    *
    * @return the amount of original unit in new unit
    */
-  public double convert(final Unit startUnit, final double startAmount, final Unit endUnit,
+  public static double convert(final Unit startUnit, final double startAmount, final Unit endUnit,
       final Nutrition ingredient)
   {
     if (startUnit.getBaseName() == endUnit.getBaseName())
@@ -38,7 +38,7 @@ public class UnitConversion
     return convertDiffBaseDFirst(startUnit, startAmount, endUnit, ingredient);
   }
 
-  private double convertDiffBasePFirst(final Unit startUnit, final double startAmount,
+  private static double convertDiffBasePFirst(final Unit startUnit, final double startAmount,
       final Unit endUnit, final Nutrition ingredient)
   {
     double temp = convert(startUnit, startAmount, Unit.MILLILITERS, ingredient);
@@ -46,7 +46,7 @@ public class UnitConversion
     return convert(Unit.GRAM, temp, endUnit, ingredient);
   }
 
-  private double convertDiffBaseDFirst(final Unit startUnit, final double startAmount,
+  private static double convertDiffBaseDFirst(final Unit startUnit, final double startAmount,
       final Unit endUnit, final Nutrition ingredient)
   {
     double temp = convert(startUnit, startAmount, Unit.GRAM, ingredient);
