@@ -4,14 +4,12 @@
 
 ### Stories
 
-- 5794 - Units in a Shopping List for a Meal  
-- 5793 - Shopping List for a Meal  
-- 6069 - Calculating the Calories Per Gram
-
-### Task(s)
-
-- 10534 - Calorie Calculator Window
-- 10537 - Shopping List Viewer
+- The Configuration Epic
+- Logo and Color Scheme
+- Step Timings
+- Step Times
+- Embedded Recipes
+- Drilling-Down into Embedded Recipes
 
 ## Fixes for Sprint 1
 
