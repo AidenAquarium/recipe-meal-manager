@@ -153,13 +153,7 @@ public class UtensilsPanel extends AbstractEditorPanel
     reset(false);
   }
 
-  @Override
-  public void export()
-  {
-    // TODO Auto-generated method stub
-    
-  }
-
+  
   @Override
   public void actionPerformed(final ActionEvent e)
   {

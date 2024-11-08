@@ -43,10 +43,10 @@ public class IngredientPanel extends AbstractEditorPanel
   /*
    * UI Panel Elements
    */
-  private JList<String> itemsList;
-  private Vector<String> items;
-  private ArrayList<Ingredient> ingredients;
-  private RecipeEditorFrame recipeFrame;
+  private JList<String> itemsList; // List that holds all elements in the GUI
+  private Vector<String> items; // Elements the itemsList displays
+  private ArrayList<Ingredient> ingredients; // Ingredients added to the panel
+  private RecipeEditorFrame recipeFrame; // Frame that the panel is apart of
   
   /*
    * Repeat Strings
@@ -56,8 +56,6 @@ public class IngredientPanel extends AbstractEditorPanel
   private final String amountStr = "Amount";
   private final String addStr = "Add";
   private final String deleteStr = "Delete";
-  private final String spaceStr = " ";
-
 
   /**
    * Constructs an IngredientPanel.
@@ -152,8 +150,9 @@ public class IngredientPanel extends AbstractEditorPanel
     add(createScrollDeleteContainer(scrollPane, deleteButton));
   }
   
+  
   /*
-   * Puts the units into the JComboBox.
+   * Populates a ComboBox with the units in the enum.
    * 
    * @param unitCombo Combo box to be added to
    */
@@ -166,8 +165,9 @@ public class IngredientPanel extends AbstractEditorPanel
     }
   }
   
+  
   /**
-   * Get the inserted Ingredients.
+   * Get the ingredients inserted into this panel.
    * 
    * @return an ArrayList of ingredients in the panel.
    */
@@ -178,9 +178,9 @@ public class IngredientPanel extends AbstractEditorPanel
   
   
   /**
-   * If full is true it resets everything, if full is false, it resets only the text fields.
+   * Reset either full or just the text fields.
    * 
-   * @param full whether it wants a full reset or not.
+   * @param full Whether it wants a full reset or not.
    */
   public void reset(final boolean full) 
   {
@@ -189,11 +189,13 @@ public class IngredientPanel extends AbstractEditorPanel
       items.clear();
       itemsList.updateUI();
     }
+    
     // Run through all the textFields and make them empty
     for (JTextField currField : textFields) 
       currField.setText(null);
     unitsCombo.setSelectedItem(null); // Makes the selected null
   }
+  
   
   @Override 
   public void reset() 
@@ -201,37 +203,7 @@ public class IngredientPanel extends AbstractEditorPanel
     reset(false);
   }
 
-  @Override
-  public void export()
-  {
-    // TODO Auto-generated method stub
-  }
   
-  /**
-   * Add an Ingredient to the Ingredient Panel.
-   * 
-   * @param item Ingredient to be added
-   */
-  public void addItem(final Ingredient item) 
-  {
-    // Parse the ingredient to add to the JList
-    String itemStr = item.toString();
-    // if the lists contains the ingredient already, declare its already inserted 
-    // and don't insert it
-    if (items.contains(itemStr)) 
-    {
-      return;
-    }
-    
-    items.add(itemStr);
-    ingredients.add(item);
-    reset(); // Resets the input fields
-    itemsList.updateUI(); // Updates the UI
-    
-    // Adding to the steps panel
-    recipeFrame.getStepsPanel().addIngredient(item);
-  }
-
   @Override
   public void actionPerformed(final ActionEvent e)
   {
@@ -254,6 +226,7 @@ public class IngredientPanel extends AbstractEditorPanel
       amount = Double.valueOf(ingredientAmountTextField.getText());
       Unit unitParse = Unit.valueOf(unitsCombo.getSelectedItem().toString());
       
+      // Check if the ingredient has already been inserted
       Ingredient addIngredient = new Ingredient(name, details, amount, unitParse);
       if (items.contains(addIngredient.toString())) 
       {
@@ -272,32 +245,8 @@ public class IngredientPanel extends AbstractEditorPanel
       deleteItems();
     }
   }
-
-  private void deleteItems()
-  {
-    // Selected Indices
-    int[] indices = itemsList.getSelectedIndices();
-    
-    // if there are none selected, tell the user to select items and dont delete
-    if (indices.length == 0 || items.size() == 0)
-    {
-      JOptionPane.showMessageDialog(this, "No Selected Items to Delete.");
-      return;
-    }
-    
-    // Run through all the indices and remove the items from steps and from this Panel
-    for (int i = indices.length - 1; i >= 0; i--) 
-    {
-      recipeFrame.getStepsPanel().deleteIngredient(ingredients.get(i));
-      ingredients.remove(i);
-      items.remove(i);
-    }
-    
-    // Set the selected index to 0 for cleanliness
-    itemsList.setSelectedIndex(0);
-    itemsList.updateUI();
-  }
-
+  
+  
   /**
    * Returns whether the item is invalid or not.
    * 
@@ -313,16 +262,13 @@ public class IngredientPanel extends AbstractEditorPanel
     String invalid = "";
     String commaStr = ", ";
     
+    /*
+     * Checks the field inputs to see if there is an invalid arg.
+     */
     if (name.length() == 0) 
       invalid += nameStr;
     
-    if (details.length() == 0) 
-    {
-      if (invalid.length() != 0) 
-        invalid += commaStr;
-      invalid += detailsStr;
-    }
-    
+   
     if (unit == null) 
     {
       if (invalid.length() != 0) 
@@ -348,5 +294,58 @@ public class IngredientPanel extends AbstractEditorPanel
     }
     return invalid.length() != 0;
   }
+  
+  
+  /**
+   * Add an Ingredient to the Ingredient Panel.
+   * 
+   * @param item Ingredient to be added
+   */
+  public void addItem(final Ingredient item) 
+  {
+    // Parse the ingredient to add to the JList
+    String itemStr = item.toString();
+    // if the lists contains the ingredient already, declare its already inserted 
+    // and don't insert it
+    if (items.contains(itemStr)) 
+    {
+      return;
+    }
+    
+    items.add(itemStr);
+    ingredients.add(item);
+    reset(); // Resets the input fields
+    itemsList.updateUI(); // Updates the UI
+    
+    // Adding to the steps panel
+    recipeFrame.getStepsPanel().addIngredient(item);
+  }
+  
+  
+  private void deleteItems()
+  {
+    // Selected Indices
+    int[] indices = itemsList.getSelectedIndices();
+    
+    // if there are none selected, tell the user to select items and dont delete
+    if (indices.length == 0 || items.size() == 0)
+    {
+      JOptionPane.showMessageDialog(this, "No Selected Items to Delete.");
+      return;
+    }
+    
+    // Run through all the indices and remove the items from steps and from this Panel
+    for (int i = indices.length - 1; i >= 0; i--) 
+    {
+      recipeFrame.getStepsPanel().deleteIngredient(ingredients.get(i));
+      ingredients.remove(i);
+      items.remove(i);
+    }
+    
+    // Set the selected index to 0 for cleanliness
+    itemsList.setSelectedIndex(0);
+    itemsList.updateUI();
+  }
+  
   
 }

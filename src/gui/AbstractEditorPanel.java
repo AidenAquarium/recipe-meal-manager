@@ -12,9 +12,6 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTextField;
-
-import utilities.Unit;
-
 /**
  * Editor SUBPANELS base functionality.
  * 
@@ -34,13 +31,9 @@ public abstract class AbstractEditorPanel extends JPanel implements ActionListen
    */
   public abstract void reset();
   
-  /**
-   * Export the elements in the panel to a file.
-   */
-  public abstract void export();
   
   /**
-   * Creates the name container in the meal editor.
+   * Formats containers that have text with textfields next to it.
    * 
    * @param textField TextField
    * @param label JLabel that the field refers to
@@ -59,6 +52,14 @@ public abstract class AbstractEditorPanel extends JPanel implements ActionListen
     return nameContainer;
   }
   
+  
+  /**
+   * Creates a container that has a label and a combo box next to it.
+   * 
+   * @param label Label that says what the comboBox does
+   * @param comboBox Combobox that refers to the label
+   * @return A formatted container with a label and a combo box
+   */
   protected Container formatTextComboBox(final JLabel label, final JComboBox<?> comboBox) 
   {
     Container comboContainer = new Container();
@@ -70,8 +71,11 @@ public abstract class AbstractEditorPanel extends JPanel implements ActionListen
     return comboContainer;
   }
   
+  
   /**
-   * Format a button.
+   * Format a button (kinda).
+   * 
+   * it just sets ContentAreaFilled to false and makes it not focusable
    * 
    * @param button Button to be formated
    */
@@ -80,6 +84,7 @@ public abstract class AbstractEditorPanel extends JPanel implements ActionListen
     button.setContentAreaFilled(false);
     button.setFocusable(false);
   }
+  
   
   /**
    * Creates a Container that has a scrollable container + delete button.
