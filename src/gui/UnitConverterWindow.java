@@ -158,7 +158,7 @@ public class UnitConverterWindow extends ToolsFrame
   /**
    * Constructor that creates the Unit Converter panel.
    */
-  public UnitConverterWindow() {
+  private UnitConverterWindow() {
     super("KiLowBites Unit Converter");
     allPanel = new JPanel();
     allPanel.setLayout(new BoxLayout(allPanel, BoxLayout.Y_AXIS));
