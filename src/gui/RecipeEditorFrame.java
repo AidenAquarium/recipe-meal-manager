@@ -3,13 +3,10 @@ package gui;
 import java.awt.BorderLayout;
 import java.awt.Container;
 import java.awt.Dimension;
-import java.awt.FileDialog;
 import java.awt.FlowLayout;
 import java.awt.event.ActionEvent;
 import java.io.File;
-import java.io.FilenameFilter;
 import java.io.IOException;
-import java.util.ArrayList;
 import java.util.List;
 
 import javax.swing.JFileChooser;
@@ -54,9 +51,9 @@ public class RecipeEditorFrame extends AbstractEditorFrame
   private final String saveAs = "Save_As";
   private final String open = "Open";
   
+  private final String dot = ".";
   private final String rcp = "rcp";
   private final String noSuch = "No Such File Found";
-  private final String mel = "mel";
   /**
    * Constructs a recipe editor frame.
    */
@@ -130,6 +127,7 @@ public class RecipeEditorFrame extends AbstractEditorFrame
   @Override
   public void reset()
   {
+    //Reset all elements
     utensilsPanel.reset(true);
     ingredientPanel.reset(true);
     stepsPanel.reset(true);
@@ -138,16 +136,27 @@ public class RecipeEditorFrame extends AbstractEditorFrame
     recipeServesTextField.setText(null);
   }
   
+  /**
+   * Checks if the fields used in this frame are filled.
+   * 
+   * @return whether there is an input in needed areas
+   */
   private boolean checkFieldsEmpty() 
   {
     
     String invalid = "";
     
+    /*
+     * Name Text Field.
+     */
     if (recipeNameTextField.getText().strip().length() == 0) 
     {
       invalid += "Name";
     }
 
+    /*
+     * Recipe Serves Text Field
+     */
     try 
     {
       Integer.valueOf(recipeServesTextField.getText());
@@ -160,6 +169,9 @@ public class RecipeEditorFrame extends AbstractEditorFrame
     }
     
     
+    /*
+     * Prompt the user to input the fields.
+     */
     if (invalid.length() != 0) 
     {
       JOptionPane.showMessageDialog(this, "Please Input a Valid: " + invalid);
@@ -171,14 +183,16 @@ public class RecipeEditorFrame extends AbstractEditorFrame
   @Override
   public void saveAsDialog()
   {
-    
+    /*
+     * Make sure there are inputs where needed
+     */
     if (checkFieldsEmpty()) 
       return;
     
-    /**
-     * File
+    /*
+     * Make the path and save.
      */
-    FileNameExtensionFilter filter = new FileNameExtensionFilter("Recipe File",rcp);
+    FileNameExtensionFilter filter = new FileNameExtensionFilter("Recipe File", rcp);
     JFileChooser fileChooser = new JFileChooser();
     fileChooser.setFileFilter(filter);
     fileChooser.setDialogType(JFileChooser.SAVE_DIALOG);
@@ -190,12 +204,19 @@ public class RecipeEditorFrame extends AbstractEditorFrame
     }
     
     String path = fileChooser.getCurrentDirectory().getAbsolutePath() 
-          + File.separator + fileChooser.getSelectedFile().getName() + "." + rcp;
+          + File.separator + fileChooser.getSelectedFile().getName() + dot + rcp;
     
+    /*
+     * Save to the path
+     */
     saveCurrent(path);
-    
   }
 
+  /**
+   * Saves the inputed values to the given path.
+   * 
+   * @param path path to be saved to
+   */
   private void saveCurrent(final String path)
   {
     /*
@@ -203,6 +224,10 @@ public class RecipeEditorFrame extends AbstractEditorFrame
      */
     String name = recipeNameTextField.getText();
     Integer numServes = 0;
+    
+    /*
+     * Make sure the amount it serves is a valid number
+     */
     try 
     {
       numServes = Integer.valueOf(recipeServesTextField.getText());
@@ -211,6 +236,10 @@ public class RecipeEditorFrame extends AbstractEditorFrame
       JOptionPane.showMessageDialog(this, "Input the Serving Size");
       return;
     }
+    
+    /*
+     * Get all the inputed values
+     */
     List<Ingredient> ingredients = getIngredientPanel().getIngredients();
     List<Utensil> utensils = getUtensilsPanel().getUtensils();
     List<Step> steps = getStepsPanel().getSteps();
@@ -218,6 +247,9 @@ public class RecipeEditorFrame extends AbstractEditorFrame
     Recipe saveRecipe = new Recipe(name, numServes, steps,
         ingredients, utensils);
     
+    /*
+     * Save
+     */
     try
     {
       FileUtils.save(path, saveRecipe);
@@ -232,8 +264,8 @@ public class RecipeEditorFrame extends AbstractEditorFrame
   @Override
   public void save()
   {
-    /**
-     * File
+    /*
+     * Get the file
      */
     FileNameExtensionFilter filter = new FileNameExtensionFilter(".rcp", rcp);
     JFileChooser fileChooser = new JFileChooser();
@@ -241,8 +273,13 @@ public class RecipeEditorFrame extends AbstractEditorFrame
     fileChooser.setDialogType(JFileChooser.SAVE_DIALOG);
     
     String path = fileChooser.getCurrentDirectory().getAbsolutePath() 
-          + File.separator + recipeNameTextField.getText() + "." + rcp;
+          + File.separator + recipeNameTextField.getText() + dot + rcp;
     
+    /*
+     * Check the path to see if there is a file
+     * 
+     * If there is, then save, if not then bring up the save as dialog
+     */
     try
     {
       FileUtils.read(path);
@@ -260,10 +297,10 @@ public class RecipeEditorFrame extends AbstractEditorFrame
   public void open()
   {
     
-    /**
-     * File
+    /*
+     * Get the file's path
      */
-    FileNameExtensionFilter filter = new FileNameExtensionFilter(".rcps", rcp);
+    FileNameExtensionFilter filter = new FileNameExtensionFilter(dot, rcp);
     JFileChooser fileChooser = new JFileChooser();
     fileChooser.setFileFilter(filter);
     fileChooser.setDialogType(JFileChooser.OPEN_DIALOG);
@@ -275,8 +312,10 @@ public class RecipeEditorFrame extends AbstractEditorFrame
     
     String path = fileChooser.getSelectedFile().getAbsolutePath();
 
+    /*
+     * Import it
+     */
     Cuisine importedRecipe = null;
-    
     try
     {
       importedRecipe = FileUtils.read(path);
@@ -286,17 +325,18 @@ public class RecipeEditorFrame extends AbstractEditorFrame
       JOptionPane.showMessageDialog(this, noSuch);
       return;
     }
+    /*
+     * Reset everything already in the frame
+     */
     reset();
     Recipe parsedRecipe = (Recipe) importedRecipe;
 
-    
+    /*
+     * Add the recipe in
+     */
     addComonalities(parsedRecipe);
-    
     recipeNameTextField.setText(parsedRecipe.getName());
-    
     recipeServesTextField.setText( "" + parsedRecipe.getNumServes());
-    
-    
     List<Step> steps = parsedRecipe.getSteps();
     for (Step step : steps) 
     {
@@ -305,6 +345,11 @@ public class RecipeEditorFrame extends AbstractEditorFrame
     }
   }
 
+  /**
+   * Add all the recipes into this one.
+   * 
+   * @param parsedRecipe
+   */
   private void addComonalities(final Recipe parsedRecipe)
   {
     List<Ingredient> ingredients = parsedRecipe.getIngredients();
@@ -352,7 +397,7 @@ public class RecipeEditorFrame extends AbstractEditorFrame
     /**
      * File
      */
-    FileNameExtensionFilter filter = new FileNameExtensionFilter(".rcps", rcp);
+    FileNameExtensionFilter filter = new FileNameExtensionFilter(dot, rcp);
     JFileChooser fileChooser = new JFileChooser();
     fileChooser.setFileFilter(filter);
     fileChooser.setDialogType(JFileChooser.OPEN_DIALOG);
@@ -361,7 +406,6 @@ public class RecipeEditorFrame extends AbstractEditorFrame
     {
       return;
     }
-    
     String path = fileChooser.getSelectedFile().getAbsolutePath();
 
     Cuisine importedRecipe = null;

@@ -224,12 +224,6 @@ public class StepsPanel extends AbstractEditorPanel
     reset(false);
   }
 
-  @Override
-  public void export()
-  {
-    // TODO Auto-generated method stub
-    
-  }
 
   private boolean checkInvalid() 
   {

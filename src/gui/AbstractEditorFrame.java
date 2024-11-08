@@ -43,12 +43,13 @@ public abstract class AbstractEditorFrame extends JFrame implements Editor, Acti
   {
     super();
     
+    // Laying out Frame
     setLayout(new GridLayout());
     URL iconURL = getClass().getResource("/icons/KILowBites_Logo.png");
     ImageIcon img = new ImageIcon(iconURL);
-    setIconImage(img.getImage());
+    setIconImage(img.getImage()); // Icon
     JFrame testFrame = new JFrame();
-    testFrame.setTitle("");
+    testFrame.setTitle(""); // Title
     
     // Create the elements in the Frame
     allContainer = new Container(); // Container that holds all the GUI items

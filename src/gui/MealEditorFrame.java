@@ -4,11 +4,9 @@ import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Container;
 import java.awt.Dimension;
-import java.awt.FileDialog;
 import java.awt.FlowLayout;
 import java.awt.event.ActionEvent;
 import java.io.File;
-import java.io.FilenameFilter;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
@@ -29,11 +27,10 @@ import javax.swing.filechooser.FileNameExtensionFilter;
 
 import utilities.Cuisine;
 import utilities.FileUtils;
-import utilities.Ingredient;
 import utilities.Recipe;
-import utilities.Step;
-import utilities.Utensil;
 import utilities.Meal;
+
+
 /**
  * MealEditorFrame Class.
  * 
@@ -44,15 +41,22 @@ public class MealEditorFrame extends AbstractEditorFrame
 {
   private static final long serialVersionUID = 1L;
   
+  /*
+   * Important GUI Elements.
+   */
+  private JButton deleteButton; // Delete Button
+  private JTextField nameTextField; // Text Field where name is inserted
   
-  private JButton deleteButton;
-  private JScrollPane scrollPane;
-  private JTextField nameTextField;
+  /*
+   * Elements List GUI elements.
+   */
+  private JList<String> itemsList; // Shows items
+  private Vector<String> items; // Holds all the elements added to the panel
+  private ArrayList<Recipe> recipes; // Holds the recipes added to the panel
   
-  private Vector<String> items;
-  private JList<String> itemsList;
-  private ArrayList<Recipe> recipes;
-  
+  /*
+   * Repeat Strings
+   */
   private final String close = "Close";
   private final String newStr = "New";
   private final String save = "Save";
@@ -60,11 +64,12 @@ public class MealEditorFrame extends AbstractEditorFrame
   private final String open = "Open";
   private final String delete = "Delete";
   private final String add = "Add";
-  
   private final String noSuch = "No Such File Found";
-
   private final String rcp = "rcp";
   private final String mel = "mel";
+  private final String mealFiles = ".mels";
+  
+  
   /**
    * Ctor.
    * 
@@ -72,9 +77,10 @@ public class MealEditorFrame extends AbstractEditorFrame
   public MealEditorFrame() 
   {
     super(); // Call "Base Functionality"
-    
-    recipes = new ArrayList<Recipe>();
     setTitle("KiLowBites Meal Editor");
+
+    // Instantiate element GUI elements
+    recipes = new ArrayList<Recipe>();
     items = new Vector<String>();
     itemsList = new JList<String>(items);
     
@@ -113,6 +119,7 @@ public class MealEditorFrame extends AbstractEditorFrame
     setPreferredSize(getMinimumSize()); // Set the size of the frame
   }
   
+  
   /**
    * Creates the recipe container in the meal editor.
    * 
@@ -145,7 +152,7 @@ public class MealEditorFrame extends AbstractEditorFrame
     deleteButton = new JButton(delete); // Delete Button
     deleteButton.setActionCommand(delete);
     deleteButton.addActionListener(this);
-    scrollPane = new JScrollPane(itemsList); // Placeholder Scrollable
+    JScrollPane scrollPane = new JScrollPane(itemsList); // Placeholder Scrollable
     scrollPane.setPreferredSize(new Dimension(400, 200));
     
     
@@ -158,6 +165,7 @@ public class MealEditorFrame extends AbstractEditorFrame
     return recipeContainer;
   }
   
+  
   @Override
   public void reset()
   {
@@ -166,113 +174,113 @@ public class MealEditorFrame extends AbstractEditorFrame
     nameTextField.setText(null);
   }
 
+  
   @Override
   public void saveAsDialog()
   {
+    // Check to see if any of the needed fields are empty
     if (checkFieldsEmpty()) 
       return;
     
-    /**
-     * File
-     */
-    FileNameExtensionFilter filter = new FileNameExtensionFilter(".mels", mel);
+    
+    // Create Dialog
+    FileNameExtensionFilter filter = new FileNameExtensionFilter(mealFiles, mel);
     JFileChooser fileChooser = new JFileChooser();
     fileChooser.setFileFilter(filter);
     fileChooser.setDialogType(JFileChooser.SAVE_DIALOG);
     fileChooser.setSelectedFile(new File(nameTextField.getText()));
+    
+    // Confirm a file was chosen
     int approved = fileChooser.showSaveDialog(fileChooser);
     if (approved != JFileChooser.APPROVE_OPTION) 
     {
       return;
     }
     
+    // Save to path
     String path = fileChooser.getCurrentDirectory().getAbsolutePath() 
           + File.separator + fileChooser.getSelectedFile().getName() + mel;
-    
     saveCurrent(path);
-    
   }
+  
 
+  /**
+   * Checks if the fields in this panel are empty and prompts if they are.
+   * 
+   * @return if any of the important fields are empty
+   */
   private boolean checkFieldsEmpty() 
   {
-    
     String invalid = "";
     
     if (nameTextField.getText().strip().length() == 0) 
-    {
       invalid += "Name";
-    }
-    
     
     if (invalid.length() != 0) 
-    {
       JOptionPane.showMessageDialog(this, "Please Input a Valid: " + invalid);
-      return true;
-    }
-    return false;
+
+    return invalid.length() != 0;
   }
   
+  
+  /**
+   * Saves the elements in the panel to the path.
+   * 
+   * @param path
+   */
   private void saveCurrent(final String path)
   {
-    /*
-     * Create Recipe.
-     */
+    // Create Recipe
     String name = nameTextField.getText();
-    
     Meal saveMeal = new Meal(name);
     for (Recipe recipe : recipes) 
-    {
       saveMeal.addCuisine(recipe);
-    }
     
+    // Save it
     try
     {
       FileUtils.save(path, saveMeal);
     }
     catch (IOException e)
-    {
-      // Shouldnt happen
-      System.out.println("fail");
-    }
+    { }
   }
 
+  
   @Override
   public void save()
   {
-
-    /**
-     * File
-     */
-    FileNameExtensionFilter filter = new FileNameExtensionFilter(".mels", mel);
+    // Create a file chooser
+    FileNameExtensionFilter filter = new FileNameExtensionFilter(mealFiles, mel);
     JFileChooser fileChooser = new JFileChooser();
     fileChooser.setFileFilter(filter);
     fileChooser.setDialogType(JFileChooser.SAVE_DIALOG);
     
+    // Check to see if there is a file saved under the recipe name
     String path = fileChooser.getCurrentDirectory().getAbsolutePath() 
           + File.separator + nameTextField.getText() + "." + mel;
-    
     try
     {
       FileUtils.read(path);
       saveCurrent(path);
     }
+    // Run Save as if there isn't
     catch (IOException | ClassNotFoundException e)
     {
       saveAsDialog();
     }
-    
   }
+  
   
   @Override
   public void open()
   {
-    /**
-     * File
-     */
-    FileNameExtensionFilter filter = new FileNameExtensionFilter(".mels", mel);
+    // Create the file dialog
+    FileNameExtensionFilter filter = new FileNameExtensionFilter(mealFiles, mel);
     JFileChooser fileChooser = new JFileChooser();
     fileChooser.setFileFilter(filter);
     fileChooser.setDialogType(JFileChooser.OPEN_DIALOG);
+    
+    // Confirm a file was chosen
     int approved = fileChooser.showOpenDialog(fileChooser);
     if (approved != JFileChooser.APPROVE_OPTION) 
     {
@@ -281,8 +289,7 @@ public class MealEditorFrame extends AbstractEditorFrame
     
     String path = fileChooser.getSelectedFile().getAbsolutePath();
 
-    Cuisine importedMeal = null;
-    
+    Cuisine importedMeal = null;    
     try
     {
       importedMeal = FileUtils.read(path);
@@ -297,7 +304,6 @@ public class MealEditorFrame extends AbstractEditorFrame
     
     nameTextField.setText(parsedMeal.getName());
     List<Recipe> cuisines =  parsedMeal.getCuisines();
-    System.out.println(cuisines);
     for (Recipe recipe : cuisines) 
     {
       items.add(recipe.getName());
@@ -313,7 +319,7 @@ public class MealEditorFrame extends AbstractEditorFrame
     /**
      * File
      */
-    FileNameExtensionFilter filter = new FileNameExtensionFilter(".mels", mel);
+    FileNameExtensionFilter filter = new FileNameExtensionFilter(mealFiles, mel);
     JFileChooser fileChooser = new JFileChooser();
     fileChooser.setFileFilter(filter);
     fileChooser.setDialogType(JFileChooser.OPEN_DIALOG);
