@@ -7,6 +7,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+import utilities.IngredientFile;
 import utilities.Nutrition;
 import utilities.Unit;
 import utilities.UnitConversion;
@@ -18,28 +19,28 @@ public class UnitConversionTest
   public void testTeaspoonsToTablespoons()
   {
     double result = UnitConversion.convert(Unit.TEASPOONS, 3.0, Unit.TABLESPOONS,
-        Nutrition.ALCOHOL);
+        "ALCOHOL");
     assertEquals(1.0, result);
   }
 
   @Test
   public void testCupsToPints()
   {
-    double result = UnitConversion.convert(Unit.CUP, 2.0, Unit.PINT, Nutrition.ALCOHOL);
+    double result = UnitConversion.convert(Unit.CUP, 2.0, Unit.PINT, "ALCOHOL");
     assertEquals(1.0, result);
   }
 
   @Test
   public void testFluidOunceToPinches()
   {
-    double result = UnitConversion.convert(Unit.FLUID_OUNCE, 1.0, Unit.PINCHES, Nutrition.ALCOHOL);
+    double result = UnitConversion.convert(Unit.FLUID_OUNCE, 1.0, Unit.PINCHES, "ALCOHOL");
     assertEquals(96.0, result);
   }
 
   @Test
   public void testOunceToDram()
   {
-    double result = UnitConversion.convert(Unit.OUNCE, 1.0, Unit.DRAM, Nutrition.ALCOHOL);
+    double result = UnitConversion.convert(Unit.OUNCE, 1.0, Unit.DRAM, "ALCOHOL");
     assertEquals(16.0, result);
   }
 
@@ -47,28 +48,28 @@ public class UnitConversionTest
   public void testMillilitersToGrams()
   {
     double result = UnitConversion.convert(Unit.MILLILITERS, 9.61538461538462, Unit.GRAM,
-        Nutrition.CHICKEN);
+        "CHICKEN");
     assertEquals(10.0, result, 0.01);
   }
 
   @Test
   public void testGramToMilliliter()
   {
-    double result = UnitConversion.convert(Unit.GRAM, 10.0, Unit.MILLILITERS, Nutrition.CHICKEN);
+    double result = UnitConversion.convert(Unit.GRAM, 10.0, Unit.MILLILITERS, "CHICKEN");
     assertEquals(9.615, result, 0.1);
   }
 
   @Test
   public void testSameUnitConversion()
   {
-    double result = UnitConversion.convert(Unit.TEASPOONS, 5.0, Unit.TEASPOONS, Nutrition.ALCOHOL);
+    double result = UnitConversion.convert(Unit.TEASPOONS, 5.0, Unit.TEASPOONS, "ALCOHOL");
     assertEquals(5.0, result, 0.001);
   }
 
   @Test
   public void testZeroConversion()
   {
-    double result = UnitConversion.convert(Unit.TABLESPOONS, 0.0, Unit.CUP, Nutrition.ALCOHOL);
+    double result = UnitConversion.convert(Unit.TABLESPOONS, 0.0, Unit.CUP, "ALCOHOL");
     assertEquals(0.0, result);
   }
 }

@@ -8,8 +8,10 @@ import java.awt.FlowLayout;
 import java.awt.Font;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.Set;
 
 import javax.swing.BoxLayout;
+import javax.swing.ComboBoxModel;
 import javax.swing.JComboBox;
 import javax.swing.JComponent;
 import javax.swing.JLabel;
@@ -17,6 +19,7 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 
+import utilities.IngredientFile;
 import utilities.Nutrition;
 import utilities.Unit;
 import utilities.UnitConversion;
@@ -49,105 +52,115 @@ public class UnitConverterWindow extends ToolsFrame
       "Pound",
       "Gram"};
   
-  private String[] ingredients = {"", "Alcohol",
-      "Almond",
-      "American_cheese",
-      "Apple",
-      "Apple_juice",
-      "Banana",
-      "Bean",
-      "Beef",
-      "Blackberry",
-      "Black_pepper",
-      "Bread",
-      "Broccoli",
-      "Brown_sugar",
-      "Butter",
-      "Cabbage",
-      "Carrot",
-      "Cashew",
-      "Cauliflower",
-      "Celery",
-      "Cheddar_cheese",
-      "Cherry",
-      "Chicken",
-      "Chocolate",
-      "Cinnamon",
-      "Cod",
-      "Corn",
-      "Cornflake",
-      "Cottage_cheese",
-      "Crab",
-      "Creme_de_cacao",
-      "Cucumber",
-      "Egg",
-      "Flour",
-      "Garlic",
-      "Grapefruit",
-      "Grape",
-      "Grape_juice",
-      "Green_bean",
-      "Haddock",
-      "Ham",
-      "Honey",
-      "Ice_cream",
-      "Kidney_bean",
-      "Lamb",
-      "Lemon",
-      "Lentil",
-      "Lettuce",
-      "Macaroni",
-      "Milk",
-      "Mushroom",
-      "Oil",
-      "Olive",
-      "Onion",
-      "Orange",
-      "Paprika",
-      "Pasta",
-      "Peach",
-      "Peanut",
-      "Pear",
-      "Peas",
-      "Pepper",
-      "Pineapple",
-      "Plum",
-      "Pork",
-      "Rum",
-      "Salmon",
-      "Salt",
-      "Saltine_crackers",
-      "Spaghetti",
-      "Spinach",
-      "Strawberries",
-      "Sugar",
-      "Sweet_potato",
-      "Syrup",
-      "Thyme",
-      "Tomato",
-      "Wine"
-  };
+//  private String[] ingredients = {"", "Alcohol",
+//      "Almond",
+//      "American_cheese",
+//      "Apple",
+//      "Apple_juice",
+//      "Banana",
+//      "Bean",
+//      "Beef",
+//      "Blackberry",
+//      "Black_pepper",
+//      "Bread",
+//      "Broccoli",
+//      "Brown_sugar",
+//      "Butter",
+//      "Cabbage",
+//      "Carrot",
+//      "Cashew",
+//      "Cauliflower",
+//      "Celery",
+//      "Cheddar_cheese",
+//      "Cherry",
+//      "Chicken",
+//      "Chocolate",
+//      "Cinnamon",
+//      "Cod",
+//      "Corn",
+//      "Cornflake",
+//      "Cottage_cheese",
+//      "Crab",
+//      "Creme_de_cacao",
+//      "Cucumber",
+//      "Egg",
+//      "Flour",
+//      "Garlic",
+//      "Grapefruit",
+//      "Grape",
+//      "Grape_juice",
+//      "Green_bean",
+//      "Haddock",
+//      "Ham",
+//      "Honey",
+//      "Ice_cream",
+//      "Kidney_bean",
+//      "Lamb",
+//      "Lemon",
+//      "Lentil",
+//      "Lettuce",
+//      "Macaroni",
+//      "Milk",
+//      "Mushroom",
+//      "Oil",
+//      "Olive",
+//      "Onion",
+//      "Orange",
+//      "Paprika",
+//      "Pasta",
+//      "Peach",
+//      "Peanut",
+//      "Pear",
+//      "Peas",
+//      "Pepper",
+//      "Pineapple",
+//      "Plum",
+//      "Pork",
+//      "Rum",
+//      "Salmon",
+//      "Salt",
+//      "Saltine_crackers",
+//      "Spaghetti",
+//      "Spinach",
+//      "Strawberries",
+//      "Sugar",
+//      "Sweet_potato",
+//      "Syrup",
+//      "Thyme",
+//      "Tomato",
+//      "Wine"
+ // };
   
   private JPanel allPanel;
   private JPanel topPanel;
   private JPanel bottomPanel;
   
+  @SuppressWarnings("rawtypes")
   private JComboBox fromDropDown;
+  @SuppressWarnings("rawtypes")
   private JComboBox toDropDown;
-  private JComboBox ingredientDropDown;
+  private JComboBox<String> ingredientDropDown;
   private JTextField textField;
   
   //Stored data from the drop down boxes and entered data
   private Unit fromUnit = null;
   private Unit toUnit = null;
-  private Nutrition ingredient = null;
+  private String ingredient = "";
   private Double fromAmount = null;
   private JLabel output;
   
   private static UnitConverterWindow unitConverterWindow;
   
-  public static UnitConverterWindow createInstance() {
-    if (unitConverterWindow == null) {
+  /**
+   * Creates an instance of the unit converter window using the Singleton pattern
+   * to insure there are only one at a time.
+   * 
+   * @return a unit converter window
+   */
+  public static UnitConverterWindow createInstance() 
+  {
+    if (unitConverterWindow == null) 
+    {
       unitConverterWindow = new UnitConverterWindow();
       return unitConverterWindow;
     }
@@ -178,7 +191,9 @@ public class UnitConverterWindow extends ToolsFrame
   /**
    * Creates the top panel for the unit converter window.
    */
-  private Container createPanelTop() {
+  @SuppressWarnings("unchecked")
+  private Container createPanelTop() 
+  {
     Container topContainer = new Container();
     topContainer.setLayout(new FlowLayout(FlowLayout.CENTER)); //Sets layout for the container
     
@@ -189,11 +204,13 @@ public class UnitConverterWindow extends ToolsFrame
     fromDropDown.setMaximumSize(new Dimension(100, 20));
     
     //Adding the action listener to the drop down
-    fromDropDown.addActionListener(new ActionListener() {
+    fromDropDown.addActionListener(new ActionListener() 
+    {
       @SuppressWarnings("static-access")
-      public void actionPerformed(ActionEvent e) {
+      public void actionPerformed(final ActionEvent e) 
+      {
         fromUnit = fromUnit.contains((String) fromDropDown.getSelectedItem());
-    }
+      }
     });
     
     JLabel to = new JLabel("To Units: "); // creates the To units J label
@@ -203,25 +220,43 @@ public class UnitConverterWindow extends ToolsFrame
     toDropDown.setMaximumSize(new Dimension(100, 20));
     
     //Adding action listener to the drop down
-    toDropDown.addActionListener(new ActionListener() {
+    toDropDown.addActionListener(new ActionListener() 
+    {
       @SuppressWarnings("static-access")
-      public void actionPerformed(ActionEvent e) {
+      public void actionPerformed(final ActionEvent e) 
+      {
         toUnit = toUnit.contains((String) toDropDown.getSelectedItem());
-    }
+      }
     });
     
     JLabel ingredientLabel = new JLabel("Ingredient: "); // creates the Ingredient J label
     
-    ingredientDropDown = new JComboBox<>(ingredients); // creates the dropdown for the ingredients
+    //Creating the ingredients dropdown using the ingredients hash map.
+    Set<String> keys = IngredientFile.ingredients.keySet(); // getting the ingredient names
+    
+    String[] options = new String[keys.size() + 1]; // creating the array to put in the drop down
+    
+    options[0] = ""; // Set the first element as an empty string
+
+    // Copy the keys into the array, starting from index 1
+    int index = 1;
+    for (String key : keys) 
+    {
+      options[index++] = key;
+    }
+    
+    ingredientDropDown = new JComboBox<String>(options); // creates the dropdown for the ingredients
     ingredientDropDown.setPreferredSize(new Dimension(100, 20)); // sets the size
     ingredientDropDown.setMaximumSize(new Dimension(100, 20));
     
     //Adding action listener to the drop down
-    ingredientDropDown.addActionListener(new ActionListener() {
+    ingredientDropDown.addActionListener(new ActionListener() 
+    {
       @SuppressWarnings("static-access")
-      public void actionPerformed(ActionEvent e) {
-        ingredient = ingredient.contains((String) ingredientDropDown.getSelectedItem());
-    }
+      public void actionPerformed(final ActionEvent e) 
+      {
+        ingredient = (String) ingredientDropDown.getSelectedItem();
+      }
     });
     
     //add all aspects to the top panel
@@ -237,8 +272,11 @@ public class UnitConverterWindow extends ToolsFrame
   
   /**
    * Creates the bottom panel.
+   * 
+   * @return the bottom panel
    */
-  private Container createPanelBottom() {
+  private Container createPanelBottom() 
+  {
     Container bottomContainer = new Container();
     bottomContainer.setLayout(new FlowLayout(FlowLayout.LEFT)); //Sets layout for the container
     
@@ -249,11 +287,15 @@ public class UnitConverterWindow extends ToolsFrame
     textField.setMaximumSize(new Dimension(80, 20));
     
     //add an action listener to the textField
-    textField.addActionListener(new ActionListener() {
-      public void actionPerformed(ActionEvent e) {
-        try {
+    textField.addActionListener(new ActionListener() 
+    {
+      public void actionPerformed(final ActionEvent e) 
+      {
+        try 
+        {
           fromAmount = Double.parseDouble(textField.getText());
-        } catch (NumberFormatException nfe) {
+        } catch (NumberFormatException nfe) 
+        {
           JOptionPane.showMessageDialog(null, "Must enter a valid number");
         }
       }
@@ -278,32 +320,68 @@ public class UnitConverterWindow extends ToolsFrame
   /**
    * Handles the calculate button and reset button.
    */
+  @SuppressWarnings("static-access")
   @Override
-  protected void onButtonClicked(ActionEvent e) {
+  protected void onButtonClicked(final ActionEvent e) 
+  {
     String command = e.getActionCommand();
     
-    if (command.equals("CALC")) {
-      //check if any field hasn't been filled out
-//      try {
-//        fromAmount = Double.parseDouble(textField.getText());
-//      } catch (NumberFormatException nfe ) {
-//        JOptionPane.showMessageDialog(null, "Must enter a valid number");
-//      }
+    if (command.equals("CALC")) 
+    {
+      //If the units are converting from volume to weight
       String fromString = textField.getText();
-      if (fromUnit == null || toUnit == null || ingredient == null || fromString.equals("")) {
+      if (fromUnit == null || toUnit == null || fromString.equals("")) 
+      {
         JOptionPane.showMessageDialog(null, "Must Fill out everything");
-      } else {
-          try {
+      } else 
+      {
+        if (fromUnit.getBaseName() != toUnit.getBaseName()) 
+        {
+          if (ingredient.equals("")) 
+          {
+            JOptionPane.showMessageDialog(null, 
+                "Must have an ingredient to convert between volume and weight");
+          } else 
+          {
+            try 
+            {
+              fromAmount = Double.parseDouble(fromString);
+            } catch (NumberFormatException nfe ) 
+            {
+              JOptionPane.showMessageDialog(null, "Must enter a valid number");
+              return;
+            }
+            if (fromAmount < 0) 
+            {
+              JOptionPane.showMessageDialog(null, "From Amount cannot be a negative number");
+              return;
+            }
+            UnitConversion converter = new UnitConversion();
+            double value = converter.convert(fromUnit, fromAmount, toUnit, ingredient);
+            output.setText(String.format("%.2f", value));
+          }
+        } else 
+        {
+          try 
+          {
             fromAmount = Double.parseDouble(fromString);
-          } catch (NumberFormatException nfe ) {
+          } catch (NumberFormatException nfe ) 
+          {
             JOptionPane.showMessageDialog(null, "Must enter a valid number");
             return;
           }
-        UnitConversion converter = new UnitConversion();
-        double value = converter.convert(fromUnit, fromAmount, toUnit, ingredient);
-        output.setText(String.format("%.2f", value));
+          if (fromAmount < 0) 
+          {
+            JOptionPane.showMessageDialog(null, "From Amount cannot be a negative number");
+            return;
+          }
+          UnitConversion converter = new UnitConversion();
+          double value = converter.convert(fromUnit, fromAmount, toUnit, ingredient);
+          output.setText(String.format("%.2f", value));
+        }
       }
-    } else if (command.equals("RESET")) {
+    } else if (command.equals("RESET")) 
+    {
       fromUnit = null;
       toUnit = null;
       ingredient = null;

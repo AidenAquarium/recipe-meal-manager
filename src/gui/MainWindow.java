@@ -3,6 +3,7 @@ package gui;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Image;
+import java.io.File;
 import java.lang.reflect.InvocationTargetException;
 import javax.swing.ImageIcon;
 import javax.swing.JFrame;
@@ -12,6 +13,8 @@ import javax.swing.JMenuBar;
 import javax.swing.JMenuItem;
 import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
+
+import utilities.IngredientFile;
 
 
 /**
@@ -58,6 +61,8 @@ public class MainWindow implements Runnable
    * Runs the program and creates the main window for KiLowBites.
    */
   public void run() {
+    File ingredientFile = new File("Ingredients.txt");
+    IngredientFile.readIngredients(ingredientFile);
     
     //Set up the frame
     JFrame frame = new JFrame("KiLowBites Main Window");

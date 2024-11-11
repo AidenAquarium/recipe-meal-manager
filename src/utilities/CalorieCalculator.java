@@ -17,7 +17,7 @@ public class CalorieCalculator
    * @throws IllegalArgumentException if amount is negative
    * @return  the number of calories in amount units of food.
    */
-  public static double getCalories(final Nutrition food, final double amount, final Unit unit) 
+  public static double getCalories(final String food, final double amount, final Unit unit) 
   {
     if (food == null)
     {

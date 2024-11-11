@@ -16,9 +16,9 @@ class CalorieCalculatorTest
   {
     CalorieCalculator c = new CalorieCalculator();
     //this is all like 0.00000002 off but aside from that it works
-    assertEquals(275, CalorieCalculator.getCalories(Nutrition.ALCOHOL, 275, Unit.GRAM));
-    assertEquals(275, Math.round(CalorieCalculator.getCalories(Nutrition.ALCOHOL, 275/28.34952, Unit.OUNCE)));
-    assertEquals(275, Math.round(CalorieCalculator.getCalories(Nutrition.ALCOHOL, 9.70034060541/16, Unit.POUND)));
+    assertEquals(275, CalorieCalculator.getCalories("ALCOHOL", 275, Unit.GRAM));
+    assertEquals(275, Math.round(CalorieCalculator.getCalories("ALCOHOL", 275/28.34952, Unit.OUNCE)));
+    assertEquals(275, Math.round(CalorieCalculator.getCalories("ALCOHOL", 9.70034060541/16, Unit.POUND)));
   }
   
   @Test
@@ -36,7 +36,7 @@ class CalorieCalculatorTest
     
     try
     {
-      CalorieCalculator.getCalories(Nutrition.ALCOHOL, -5.0, Unit.CUP);
+      CalorieCalculator.getCalories("ALCOHOL", -5.0, Unit.CUP);
       fail("Calorie Calculator failed to throw an IllegalArgumentException when the Amount was negative");
     }
     catch(IllegalArgumentException iae)
@@ -46,7 +46,7 @@ class CalorieCalculatorTest
     
     try
     {
-      CalorieCalculator.getCalories(Nutrition.ALCOHOL, 275, null);
+      CalorieCalculator.getCalories("ALCOHOL", 275, null);
       fail("Calorie Calculator failed to throw a NullPointerException when the Unit was null");
     }
     catch(NullPointerException npe)
