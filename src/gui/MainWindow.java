@@ -161,7 +161,7 @@ public class MainWindow implements Runnable
     unitsConv.setActionCommand("UNITSCONV");
     unitsConv.addActionListener(control);
     
-    //tools.add(calorieCalc);
+    tools.add(calorieCalc);
     tools.add(unitsConv);
     menuBar.add(tools);
   
