@@ -10,6 +10,8 @@ import utilities.Step;
 import utilities.Utensil;
 
 import java.awt.*;
+import java.util.Locale;
+import java.util.ResourceBundle;
 
 /**
  * Class for handling viewing information of a Cuisine. Which can be either a Meal or a Recipe
@@ -19,6 +21,9 @@ import java.awt.*;
  */
 public class ProcessViewer extends JFrame implements Viewer
 {
+  
+  static final ResourceBundle STRINGS = ResourceBundle.getBundle("gui.Language.Strings");
+  static final Locale         LOCALE  = Locale.getDefault();
 
   private static final long serialVersionUID = 1L;
 
@@ -68,7 +73,7 @@ public class ProcessViewer extends JFrame implements Viewer
    */
   private void initializeFrame(String title)
   {
-    setTitle("KiLowBites Process Viewer   " + title);
+    setTitle(STRINGS.getString("KiLowBites_Process_Viewer") + title);
     setSize(500, 400);
     setLayout(new BorderLayout());
   }
