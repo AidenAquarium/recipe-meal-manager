@@ -94,7 +94,8 @@ public class MainWindowController implements ActionListener
     }
     else if (command.equals("CALCALC"))
     {
-      // Not this sprint
+      toolsFrame = CalorieCalculatorWindow.createInstance();
+      toolsFrame.setVisible(true);
     }
     else if (command.equals("UNITSCONV"))
     {
