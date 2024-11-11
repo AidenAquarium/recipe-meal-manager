@@ -29,25 +29,40 @@ public class UtensilsPanel extends AbstractEditorPanel
 {
   private static final long serialVersionUID = 1L;
   
-  JTextField utensilsNameTextField; // Where the user inputs the utensil's name
-  JTextField utensilsDetailsTextField; // Where the user inputs the utensil's details
-  ArrayList<JTextField> textFields = new ArrayList<JTextField>();
+  /*
+   * Important GUI Elements
+   */
+  private JTextField utensilsNameTextField; // Where the user inputs the utensil's name
+  private JTextField utensilsDetailsTextField; // Where the user inputs the utensil's details
+  //ArrayList of text fields in this Panel
+  private ArrayList<JTextField> textFields = new ArrayList<JTextField>(); 
+  private JButton utensilsAddButton;
+  private JButton deleteButton;
+    
+  /*
+   * GUI that deals with inputed items
+   */
+  private JList<String> itemsList;
+  private Vector<String> items;
+  private ArrayList<Utensil> utensils;
   
-  JButton utensilsAddButton;
-  JButton deleteButton;
-  
-  JScrollPane scrollPane;
-  
-  JList<String> itemsList;
-  Vector<String> items;
-  ArrayList<Utensil> utensils;
-  
+  /*
+   * Father frame
+   */
   private RecipeEditorFrame frame;
-  //Repeat Strings
+  
+  /*
+   * Command Strings
+   */
   private final String nameStr = "Name";
   private final String detailsStr = "Details";
   private final String addStr = "Add";
   private final String deleteStr = "Delete";
+  
+  /*
+   * Repeat Strings
+   */
+  private final String spaceStr = " ";
   
   /**
    * Constructs a UtensilsPanel.
@@ -55,9 +70,10 @@ public class UtensilsPanel extends AbstractEditorPanel
    * @param frameDimensions The size of the frame its going to be added to
    * @param recipeFrame Frame that the panel is on
    */
-  public UtensilsPanel(final Dimension frameDimensions, final RecipeEditorFrame recipeFrame) 
+  public UtensilsPanel(final Dimension frameDimensions, final RecipeEditorFrame recipeFrame)
   {
     this.frame = recipeFrame;
+    
     utensils = new ArrayList<Utensil>();
     setBorder(BorderFactory.createTitledBorder(
         BorderFactory.createLineBorder(Color.BLACK), "Utensils"));
@@ -120,7 +136,7 @@ public class UtensilsPanel extends AbstractEditorPanel
     itemsList = new JList<String>(items);
     
     
-    scrollPane = new JScrollPane(itemsList); // Placeholder Scrollable
+    JScrollPane scrollPane = new JScrollPane(itemsList); // Placeholder Scrollable
     scrollPane.setPreferredSize(new Dimension(frameDimensions.width 
           - frameDimensions.width / 3, frameDimensions.height / 7));
     
@@ -163,11 +179,11 @@ public class UtensilsPanel extends AbstractEditorPanel
       String name = utensilsNameTextField.getText();
       String details = utensilsDetailsTextField.getText();
       
-      boolean testInvalid = testInvalid(name, details);
+      boolean testInvalid = testInvalid();
       if (testInvalid)
         return;
       
-      if (items.contains(details + " " + name)) 
+      if (items.contains(details + spaceStr + name)) 
       {
         JOptionPane.showMessageDialog(this, "Item already inserted.");
         return;
@@ -180,25 +196,34 @@ public class UtensilsPanel extends AbstractEditorPanel
     }
   }
   
+  /**
+   * Deletes selected Items.
+   */
   private void deleteItems()
   {
+    // Get indices
     int[] indices = itemsList.getSelectedIndices();
     
+    // If there aren't any selected, prompt them to choose an item
     if (indices.length == 0 || items.size() == 0)
     {
       JOptionPane.showMessageDialog(this, "No Selected Items to Delete.");
       return;
     }
     
+    // Run through the indices and delete them
     for (int i = indices.length - 1; i >= 0; i--) 
     {
-      frame.getStepsPanel().deleteUtensil(utensils.get(i).toString());
-      utensils.remove(i);
-      items.remove(i);
+      frame.getStepsPanel().deleteUtensil(utensils.get(indices[i]).toString());
+      utensils.remove(indices[i]);
+      items.remove(indices[i]);
     }
     
+    // Set the selected to the first for cleanliness and update UI
     itemsList.setSelectedIndex(0);
     itemsList.updateUI();
+    
+    setSavedState(false);
   }
   
   /**
@@ -208,15 +233,18 @@ public class UtensilsPanel extends AbstractEditorPanel
    */
   public void addItem(final Utensil utensil) 
   {
-    String utensilString = utensil.getDetails() + " " + utensil.getName();
-    if (items.contains(utensilString)) 
-      return;
     
+    /*
+     * Parse Utensil String to be added and add it.
+     */
+    String utensilString = utensil.getDetails() + spaceStr + utensil.getName();
     utensils.add(utensil);
     frame.getStepsPanel().addUtensil(utensil);
     reset();
     items.add(utensilString);
     itemsList.updateUI();
+    
+    setSavedState(false);
   }
 
   /**
@@ -229,11 +257,18 @@ public class UtensilsPanel extends AbstractEditorPanel
     return utensils; 
   }
   
-  private boolean testInvalid(final String name, final String details) 
+  /**
+   * Ensures all of the fields with mandatory inputs have them.
+   * 
+   * If it does not, it prompts the user
+   * 
+   * @return Whether the panel is invalid or not
+   */
+  private boolean testInvalid() 
   {
     String invalid = "";
     
-    if (name.length() == 0)
+    if (utensilsNameTextField.getText().length() == 0)
     {
       invalid += nameStr;
     }
