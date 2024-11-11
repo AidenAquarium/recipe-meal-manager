@@ -8,6 +8,7 @@ import java.awt.Image;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.net.URL;
+import java.util.Arrays;
 import java.util.Set;
 
 import javax.swing.BoxLayout;
@@ -49,6 +50,7 @@ public abstract class ToolsFrame extends JFrame implements ActionListener
     {
       ingredients[index++] = key;
     }
+    Arrays.sort(ingredients);
   }
   
   /**
