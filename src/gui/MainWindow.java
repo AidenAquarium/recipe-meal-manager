@@ -5,6 +5,9 @@ import java.awt.Color;
 import java.awt.Image;
 import java.io.File;
 import java.lang.reflect.InvocationTargetException;
+import java.util.Locale;
+import java.util.ResourceBundle;
+
 import javax.swing.ImageIcon;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
@@ -25,6 +28,8 @@ import utilities.IngredientFile;
  */
 public class MainWindow implements Runnable
 {
+  static final ResourceBundle STRINGS = ResourceBundle.getBundle("gui.Language.Strings");
+  static final Locale         LOCALE  = Locale.getDefault();
   
   @SuppressWarnings("unused")
   private String[] args;
@@ -70,7 +75,7 @@ public class MainWindow implements Runnable
     IngredientFile.readIngredients(ingredientFile);
     
     //Set up the frame
-    JFrame frame = new JFrame("KiLowBites Main Window");
+    JFrame frame = new JFrame(STRINGS.getString("KiLowBites_Main_Window"));
     frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
     JPanel contentPane = (JPanel)frame.getContentPane();
     contentPane.setLayout(new BorderLayout());
@@ -84,17 +89,17 @@ public class MainWindow implements Runnable
     MainWindowController control = new MainWindowController();
  
     //Add file to the menu bar
-    file = new JMenu("File");
-    JMenuItem exit = new JMenuItem("Exit"); // all windows are closed
+    file = new JMenu(STRINGS.getString("File"));
+    JMenuItem exit = new JMenuItem(STRINGS.getString("Exit")); // all windows are closed
     exit.setActionCommand("EXIT");
-    exit.addActionListener(control);;
+    exit.addActionListener(control);
     file.add(exit);
     menuBar.add(file);
     
     //add Edit to the menu bar
-    edit = new JMenu("Edit");
-    JMenuItem recipe = new JMenuItem("Recipe"); // opens RecipeEditor
-    JMenuItem meal = new JMenuItem("Meal"); // opens MealEditor
+    edit = new JMenu(STRINGS.getString("Edit"));
+    JMenuItem recipe = new JMenuItem(STRINGS.getString("Recipe")); // opens RecipeEditor
+    JMenuItem meal = new JMenuItem(STRINGS.getString("Meal")); // opens MealEditor
     
     //adds action listener to recipe
     recipe.setActionCommand("RECIPE");
@@ -109,9 +114,11 @@ public class MainWindow implements Runnable
     menuBar.add(edit);
     
     //add Search to the menu bar
-    search = new JMenu("Search"); 
-    JMenuItem recipes = new JMenuItem("Recipes"); // The user is prompted for the ingredients of interest
-    JMenuItem meals = new JMenuItem("Meals"); // The user is prompted for the ingredients of interest
+    search = new JMenu(STRINGS.getString("Search")); 
+    JMenuItem recipes = new JMenuItem(STRINGS.getString("Recipes")); 
+      // The user is prompted for the ingredients of interest
+    JMenuItem meals = new JMenuItem(STRINGS.getString("Meals")); 
+      // The user is prompted for the ingredients of interest
     
     //adds action listener to recipes
     recipes.setActionCommand("RECIPES");
@@ -126,9 +133,11 @@ public class MainWindow implements Runnable
     //menuBar.add(search);
     
     //add View to the menu bar
-    view = new JMenu("View");
-    JMenuItem shoppingList = new JMenuItem("Shopping List"); // A ShoppingListViewer is opened
-    JMenuItem process = new JMenuItem("Process"); // A ProcessViewer is opened
+    view = new JMenu(STRINGS.getString("View"));
+    JMenuItem shoppingList = new JMenuItem(STRINGS.getString("Shopping_List")); 
+      // A ShoppingListViewer is opened
+    JMenuItem process = new JMenuItem(STRINGS.getString("Process")); 
+      // A ProcessViewer is opened
     
     //adds action listener to shoppingList
     shoppingList.setActionCommand("SHOPPING");
@@ -143,9 +152,11 @@ public class MainWindow implements Runnable
     menuBar.add(view);
     
     //add Tools to the menu bar
-    tools = new JMenu("Tools");
-    JMenuItem calorieCalc = new JMenuItem("Calorie Calculator"); //The CalorieCalculatorWindow is opened
-    JMenuItem unitsConv = new JMenuItem("Units Converter"); //The UnitsConverterWindow is opened
+    tools = new JMenu(STRINGS.getString("Tools"));
+    JMenuItem calorieCalc = new JMenuItem(STRINGS.getString("Calorie_Calculator")); 
+      //The CalorieCalculatorWindow is opened
+    JMenuItem unitsConv = new JMenuItem(STRINGS.getString("Units_Converter")); 
+      //The UnitsConverterWindow is opened
     
     //adds action listener to calorieCalc
     calorieCalc.setActionCommand("CALCALC");
@@ -155,7 +166,7 @@ public class MainWindow implements Runnable
     unitsConv.setActionCommand("UNITSCONV");
     unitsConv.addActionListener(control);
     
-    //tools.add(calorieCalc);
+    tools.add(calorieCalc);
     tools.add(unitsConv);
     menuBar.add(tools);
   
@@ -171,7 +182,8 @@ public class MainWindow implements Runnable
     ImageIcon logo = new ImageIcon(this.getClass().getResource("../icons/KILowBites_Logo.png"));
     
     Image orgImg = logo.getImage();
-    Image newImg = orgImg.getScaledInstance(orgImg.getWidth(contentPane), orgImg.getHeight(contentPane), java.awt.Image.SCALE_SMOOTH);
+    Image newImg = orgImg.getScaledInstance(orgImg.getWidth(contentPane), 
+        orgImg.getHeight(contentPane), java.awt.Image.SCALE_SMOOTH);
     
     JLabel icon = new JLabel(new ImageIcon(newImg));
     contentPane.add(icon);
