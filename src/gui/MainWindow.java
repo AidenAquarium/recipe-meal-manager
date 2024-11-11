@@ -39,7 +39,12 @@ public class MainWindow implements Runnable
   //private JMenu configure; **Later sprint
   //private JMenu help; **Later sprint
   
-  public MainWindow(String[] args) {
+  /**
+   * Stores the command line arguments if needed.
+   * 
+   * @param args command line arguments
+   */
+  public MainWindow(final String[] args) {
     this.args = args;
   }
   
