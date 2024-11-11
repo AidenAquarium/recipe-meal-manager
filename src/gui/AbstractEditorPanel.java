@@ -25,6 +25,11 @@ public abstract class AbstractEditorPanel extends JPanel implements ActionListen
   private static final long serialVersionUID = 1L;
 
   AbstractEditorFrame frame;
+  
+  /*
+   * Saving
+   */
+  private boolean savedState;
 
   /**
    * Resets the Panel.
@@ -115,6 +120,26 @@ public abstract class AbstractEditorPanel extends JPanel implements ActionListen
     deleteButtonFormatted.add(deleteButton);
     
     return scrollableDeleteContainer;
+  }
+  
+  /**
+   * Indicates whether this instance of Utensil's Panel has been saved or not.
+   * 
+   * @return whether this instance of Utensil's Panel has been saved or not.
+   */
+  public boolean getSavedState()
+  {
+    return savedState;
+  }
+  
+  /**
+   * Sets the save state of this panel.
+   * 
+   * @param savedState Save state of this panel to be set
+   */
+  public void setSavedState(final boolean savedState) 
+  {
+    this.savedState = savedState;
   }
   
 }

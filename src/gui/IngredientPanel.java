@@ -56,7 +56,12 @@ public class IngredientPanel extends AbstractEditorPanel
   private final String amountStr = "Amount";
   private final String addStr = "Add";
   private final String deleteStr = "Delete";
-
+  
+  /*
+   * Save stuff
+   */
+  private int lastSavedLength = 0;
+  
   /**
    * Constructs an IngredientPanel.
    *
@@ -337,15 +342,14 @@ public class IngredientPanel extends AbstractEditorPanel
     // Run through all the indices and remove the items from steps and from this Panel
     for (int i = indices.length - 1; i >= 0; i--) 
     {
-      recipeFrame.getStepsPanel().deleteIngredient(ingredients.get(i));
-      ingredients.remove(i);
-      items.remove(i);
+      recipeFrame.getStepsPanel().deleteIngredient(ingredients.get(indices[i]));
+      ingredients.remove(indices[i]);
+      items.remove(indices[i]);
     }
     
     // Set the selected index to 0 for cleanliness
     itemsList.setSelectedIndex(0);
     itemsList.updateUI();
   }
-  
   
 }
