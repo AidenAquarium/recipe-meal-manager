@@ -58,7 +58,7 @@ public class IngredientFile
   }
   
   /**
-   * Writes all the ingredients in the ingredients hash map into a .txt file.
+   * Writes all the ingredients in the ingredients hash map to a .txt file.
    * 
    * Everything in the file must be formatted with the ingredient name, then a space,
    * then the calories, then a space, then the density. Example: Apple 45 0.34

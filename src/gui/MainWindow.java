@@ -44,7 +44,12 @@ public class MainWindow implements Runnable
   //private JMenu configure; **Later sprint
   //private JMenu help; **Later sprint
   
-  public MainWindow(String[] args) {
+  /**
+   * Stores the command line arguments if needed.
+   * 
+   * @param args command line arguments
+   */
+  public MainWindow(final String[] args) {
     this.args = args;
   }
   
@@ -125,7 +130,7 @@ public class MainWindow implements Runnable
     
     search.add(recipes);
     search.add(meals);
-    //menuBar.add(search);
+    menuBar.add(search);
     
     //add View to the menu bar
     view = new JMenu(STRINGS.getString("View"));
@@ -142,7 +147,7 @@ public class MainWindow implements Runnable
     process.setActionCommand("PROCESS");
     process.addActionListener(control);
     
-    //view.add(shoppingList);
+    view.add(shoppingList);
     view.add(process);
     menuBar.add(view);
     
@@ -161,7 +166,7 @@ public class MainWindow implements Runnable
     unitsConv.setActionCommand("UNITSCONV");
     unitsConv.addActionListener(control);
     
-    //tools.add(calorieCalc);
+    tools.add(calorieCalc);
     tools.add(unitsConv);
     menuBar.add(tools);
   

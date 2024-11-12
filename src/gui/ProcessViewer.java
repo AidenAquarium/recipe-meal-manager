@@ -1,235 +1,138 @@
 package gui;
 
-import javax.swing.*;
-import javax.swing.border.TitledBorder;
-
 import utilities.Cuisine;
+import utilities.GUIUtils;
 import utilities.Meal;
 import utilities.Recipe;
 import utilities.Step;
 import utilities.Utensil;
 
+import javax.swing.*;
+import javax.swing.border.TitledBorder;
 import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 
 /**
- * Class for handling viewing information of a Cuisine. Which can be either a Meal or a Recipe
- * 
- * @author Alston Knight
- * @version Sprint 1
+ * ProcessViewer is a GUI component that displays the utensils and steps required
+ * for a given Cuisine (either a Recipe or a Meal). It allows users to view the 
+ * necessary utensils and steps, and also provides a print button to print the process.
  */
-public class ProcessViewer extends JFrame implements Viewer
-{
+public class ProcessViewer extends AbstractViewer {
 
   private static final long serialVersionUID = 1L;
-
-  @SuppressWarnings("unused")
   private Cuisine cuisine;
-
   private JPanel topPanel;
   private JTextArea utensilsTextArea;
   private JScrollPane utensilsScrollPane;
   private JTextArea stepsTextArea;
   private JScrollPane stepsScrollPane;
-
-  private String utensilText;
-  private String stepsText;
+  private JButton printButton;
 
   /**
-   * Constructor for a process viewer. Requires a cuisine to be displayed
+   * Constructs a new ProcessViewer for the specified cuisine.
    * 
-   * @param cuisine
-   *          The cuisine to be displayed
+   * @param cuisine the cuisine (Recipe or Meal) whose utensils and steps are to be displayed.
    */
-  public ProcessViewer(Cuisine cuisine)
-  {
-    if (cuisine == null)
-    {
-      return;
-    }
+  public ProcessViewer(Cuisine cuisine) {
     this.cuisine = cuisine;
-    initializeFrame(cuisine.getName());
-    if (cuisine instanceof Recipe)
-    {
-      initializeComponentsRecipe((Recipe) cuisine);
-    }
-    else if (cuisine instanceof Meal)
-    {
-      initializeComponentsMeal((Meal) cuisine);
-    }
-    layoutComponents();
-    setVisible(true);
+    setup(cuisine.getName());
   }
 
   /**
-   * Helper method for initializing JFrame with the correct title
-   * 
-   * @param title
-   *          The title to use for the JFrame
+   * Initializes the GUI components including the utensils and steps text areas
+   * and the print button.
    */
-  private void initializeFrame(String title)
-  {
-    setTitle("KiLowBites Process Viewer   " + title);
-    setSize(500, 400);
-    setLayout(new BorderLayout());
-  }
+  @Override
+  protected void initializeComponents() {
+    // Initialize print button with icon
+    ImageIcon printIcon = new ImageIcon(getClass().getResource("/icons/print_24dp_434343.png"));
+    printButton = GUIUtils.createIconButton(printIcon);
 
-  /**
-   * Method for initializing the components of the JFrame for a recipe.
-   * 
-   * @param recipe
-   *          The recipe to use
-   */
-  private void initializeComponentsRecipe(Recipe recipe)
-  {
+    // Add action listener for the print button
+    printButton.addActionListener(new ActionListener() {
+      @Override
+      public void actionPerformed(ActionEvent e) {
+        printProcess();
+      }
+    });
+
     topPanel = new JPanel(new BorderLayout());
 
     // Initialize utensils area
     utensilsTextArea = new JTextArea(3, 30);
     utensilsTextArea.setEditable(false);
-    utensilText = "";
-    for (Utensil ut : recipe.getUtensils())
-    {
-      utensilText += ut.toString() + "\n";
-    }
-    utensilsTextArea.setText(utensilText);
-    utensilsScrollPane = createScrollPane(utensilsTextArea, "Utensils");
-
-    // Initialize steps area
-    stepsTextArea = new JTextArea(6, 30);
-    stepsTextArea.setEditable(false);
-    stepsText = "";
-    for (Step step : recipe.getSteps())
-    {
-      stepsText += step.toString() + "\n";
-    }
-    stepsTextArea.setText(stepsText);
-    stepsScrollPane = createScrollPane(stepsTextArea, "Steps");
-  }
-
-  /**
-   * Method for initializing JFrame components for a meal.
-   * 
-   * @param meal
-   *          The meal to use for initialization
-   */
-  private void initializeComponentsMeal(Meal meal)
-  {
-    topPanel = new JPanel(new BorderLayout());
-
-    // Initialize utensils area
-    utensilsTextArea = new JTextArea(3, 30);
-    utensilsTextArea.setEditable(false);
-    utensilText = "";
-
-    // Initialize steps area
-    stepsTextArea = new JTextArea(6, 30);
-    stepsTextArea.setEditable(false);
-    stepsText = "";
-
-    for (Recipe recipe : meal.getCuisines())
-    {
-      for (Utensil ut : recipe.getUtensils())
-      {
+    String utensilText = "";
+    if (cuisine instanceof Recipe) {
+      for (Utensil ut : ((Recipe) cuisine).getUtensils()) {
         utensilText += ut.toString() + "\n";
       }
-
-      for (Step step : recipe.getSteps())
-      {
-        stepsText += step.toString() + "\n";
+    } else if (cuisine instanceof Meal) {
+      for (Recipe recipe : ((Meal) cuisine).getCuisines()) {
+        for (Utensil ut : recipe.getUtensils()) {
+          utensilText += ut.toString() + "\n";
+        }
       }
     }
     utensilsTextArea.setText(utensilText);
     utensilsScrollPane = createScrollPane(utensilsTextArea, "Utensils");
 
+    // Initialize steps area
+    stepsTextArea = new JTextArea(6, 30);
+    stepsTextArea.setEditable(false);
+    String stepsText = "";
+    if (cuisine instanceof Recipe) {
+      for (Step step : ((Recipe) cuisine).getSteps()) {
+        stepsText += step.toString() + "\n";
+      }
+    } else if (cuisine instanceof Meal) {
+      for (Recipe recipe : ((Meal) cuisine).getCuisines()) {
+        for (Step step : recipe.getSteps()) {
+          stepsText += step.toString() + "\n";
+        }
+      }
+    }
     stepsTextArea.setText(stepsText);
     stepsScrollPane = createScrollPane(stepsTextArea, "Steps");
   }
 
   /**
-   * Method for laying out the components. TODO: This is useful for when the printing button is
-   * added right now unneeded.
+   * Lays out the components on the GUI. The print button and utensils text area
+   * are placed in the top panel, while the steps text area is added to the center.
    */
-  private void layoutComponents()
-  {
-    topPanel.add(utensilsScrollPane, BorderLayout.SOUTH);
+  @Override
+  protected void layoutComponents() {
+    // Create a top panel with a vertical layout
+    JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
+    buttonPanel.add(printButton);
+
+    JPanel topPanel = new JPanel(new BorderLayout());
+    topPanel.add(buttonPanel, BorderLayout.NORTH);
+    topPanel.add(utensilsScrollPane, BorderLayout.CENTER);
 
     add(topPanel, BorderLayout.NORTH);
     add(stepsScrollPane, BorderLayout.CENTER);
   }
 
   /**
-   * Helper method for creating a JScrollPane with a label and text area.
+   * Creates a scroll pane for displaying a given text area with a title.
    * 
-   * @param textArea
-   *          The text area to use
-   * @param title
-   *          The title to show in the border
-   * @return The constructed JScrollPane
+   * @param textArea the text area to be displayed in the scroll pane
+   * @param title the title to be shown in the border of the scroll pane
+   * @return the created JScrollPane
    */
-  private JScrollPane createScrollPane(JTextArea textArea, String title)
-  {
+  private JScrollPane createScrollPane(JTextArea textArea, String title) {
     JScrollPane scrollPane = new JScrollPane(textArea);
     scrollPane.setBorder(BorderFactory.createTitledBorder(
         BorderFactory.createLineBorder(Color.BLACK), title, TitledBorder.LEFT, TitledBorder.TOP));
     return scrollPane;
   }
 
-  // public static void main(String[] args)
-  // {
-  // List<Step> stepList1 = new ArrayList<>();
-  // List<Utensil> utensilList1 = new ArrayList<>();
-  // List<Ingredient> ingredientList1 = new ArrayList<>();
-  //
-  // Utensil utensil1 = new Utensil("spoon");
-  // Utensil utensil2 = new Utensil("spatula");
-  // utensilList1.add(utensil1);
-  // utensilList1.add(utensil2);
-  //
-  // Ingredient ingredient1 = new Ingredient("cinnamon", "ground", 0.25, Unit.TEASPOONS);
-  // Ingredient ingredient3 = new Ingredient("milk", "", 1.0, Unit.CUP);
-  // ingredientList1.add(ingredient1);
-  // ingredientList1.add(ingredient3);
-  //
-  // Step step1 = new Step(ingredient1, utensil1, "saute", "tender but not brown", 1);
-  // Step step2 = new Step(ingredient3, utensil2, "put", "", 2);
-  // stepList1.add(step1);
-  // stepList1.add(step2);
-  //
-  // Recipe r2 = new Recipe("Casserole", 4, stepList1, ingredientList1, utensilList1);
-  //
-  // Meal m1 = new Meal("Casserole");
-  // m1.addCuisine(r2);
-  // m1.addCuisine(r2);
-  //
-  // // Prompt for save location
-  // String filePath = chooseFile();
-  // if (filePath != null)
-  // {
-  // try
-  // {
-  // FileUtils.save(filePath, m1);
-  // System.out.println("File saved to " + filePath);
-  // }
-  // catch (IOException e)
-  // {
-  // e.printStackTrace();
-  // }
-  // }
-  // else
-  // {
-  // System.out.println("Save operation canceled.");
-  // }
-  //
-  // SwingUtilities.invokeLater(() -> {
-  // try
-  // {
-  // new ProcessViewer(FileUtils.read(chooseFile()));
-  // }
-  // catch (ClassNotFoundException | IOException e)
-  // {
-  // e.printStackTrace();
-  // }
-  // });
-  // }
+  /**
+   * Prints the process, such as steps or utensils. (Currently a placeholder function.)
+   */
+  private void printProcess() {
+    // Logic to print process goes here
+  }
 
 }

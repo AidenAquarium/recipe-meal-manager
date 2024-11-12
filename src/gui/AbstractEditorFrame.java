@@ -10,6 +10,7 @@ import java.awt.Image;
 import java.awt.event.ActionListener;
 import java.awt.event.WindowEvent;
 import java.net.URL;
+import java.util.ArrayList;
 
 import javax.swing.Box;
 import javax.swing.BoxLayout;
@@ -34,7 +35,8 @@ public abstract class AbstractEditorFrame extends JFrame implements Editor, Acti
 {
   private static final long serialVersionUID = 1L;
   
-  Container allContainer;
+  protected ArrayList<AbstractEditorPanel> panels;
+  protected final Container allContainer;
   
   /**
    * Default Ctor for EditorPanel.
@@ -42,6 +44,7 @@ public abstract class AbstractEditorFrame extends JFrame implements Editor, Acti
   public AbstractEditorFrame() 
   {
     super();
+    panels = new ArrayList<AbstractEditorPanel>();
     
     // Laying out Frame
     setLayout(new GridLayout());

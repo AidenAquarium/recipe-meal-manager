@@ -231,21 +231,7 @@ public class UnitConverterWindow extends ToolsFrame
     
     JLabel ingredientLabel = new JLabel("Ingredient: "); // creates the Ingredient J label
     
-    //Creating the ingredients dropdown using the ingredients hash map.
-    Set<String> keys = IngredientFile.ingredients.keySet(); // getting the ingredient names
-    
-    String[] options = new String[keys.size() + 1]; // creating the array to put in the drop down
-    
-    options[0] = ""; // Set the first element as an empty string
-
-    // Copy the keys into the array, starting from index 1
-    int index = 1;
-    for (String key : keys) 
-    {
-      options[index++] = key;
-    }
-    
-    ingredientDropDown = new JComboBox<String>(options); // creates the dropdown for the ingredients
+    ingredientDropDown = new JComboBox<String>(super.ingredients); // creates the dropdown for the ingredients
     ingredientDropDown.setPreferredSize(new Dimension(100, 20)); // sets the size
     ingredientDropDown.setMaximumSize(new Dimension(100, 20));
     

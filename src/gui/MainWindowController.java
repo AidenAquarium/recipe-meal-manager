@@ -27,7 +27,18 @@ public class MainWindowController implements ActionListener
 {
   ToolsFrame toolsFrame;
   private boolean exists = false;
+  
+  //Create the file Dialog for the viewers:
+  FilenameFilter fileFilter = new FilenameFilter() {
+    @Override
+    public boolean accept(final File dir, final String name) {
+        return name.endsWith(".mel") || name.endsWith(".rcp"); // file filters
+    }
+  };
+  FileDialog fileDialog = new FileDialog((JFrame) null); //the file dialog
 
+  
+  
   public void actionPerformed(ActionEvent e)
   {
 
@@ -57,23 +68,34 @@ public class MainWindowController implements ActionListener
     }
     else if (command.equals("SHOPPING"))
     {
-      // Not this sprint
+      fileDialog.setFilenameFilter(fileFilter); // pass the file filter to the file dialog
+      fileDialog.setVisible(true); // Show the dialog
+       
+     // Get the selected file path
+     String filePath = fileDialog.getDirectory() + File.separator + fileDialog.getFile();
+     if (fileDialog.getFile() == null || fileDialog.getDirectory() == null) {
+       return;
+     }
+     
+     try {
+           Cuisine c = FileUtils.read(filePath);
+           @SuppressWarnings("unused")
+           ShoppingListViewer shoppingViewer = new ShoppingListViewer(c);
+           shoppingViewer.requestFocus();
+         } catch (ClassNotFoundException cnfe) {
+           JOptionPane.showMessageDialog(null, "Couldn't find file");
+         } catch (IOException io) {
+           JOptionPane.showMessageDialog(null, "Invalid file");
+          }
     }
     else if (command.equals("PROCESS"))
     {
-      FilenameFilter fileFilter = new FilenameFilter() {
-        @Override
-        public boolean accept(final File dir, final String name) {
-            return name.endsWith(".mel") || name.endsWith(".rcp"); // Example filters
-        }
-    };
-    FileDialog fileDialog = new FileDialog((JFrame) null);
-    fileDialog.setFilenameFilter(fileFilter); // Optional
-    fileDialog.setVisible(true); // Show the dialog
+    
+     fileDialog.setFilenameFilter(fileFilter); // pass the file filter to the file dialog
+     fileDialog.setVisible(true); // Show the dialog
       
     // Get the selected file path
     String filePath = fileDialog.getDirectory() + File.separator + fileDialog.getFile();
-    
     if (fileDialog.getFile() == null || fileDialog.getDirectory() == null) {
       return;
     }
@@ -88,13 +110,11 @@ public class MainWindowController implements ActionListener
         } catch (IOException io) {
           JOptionPane.showMessageDialog(null, "Invalid file");
          }
-    
-    
-    
     }
     else if (command.equals("CALCALC"))
     {
-      // Not this sprint
+      toolsFrame = CalorieCalculatorWindow.createInstance();
+      toolsFrame.setVisible(true);
     }
     else if (command.equals("UNITSCONV"))
     {

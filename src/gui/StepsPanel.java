@@ -4,7 +4,11 @@ import java.awt.Color;
 import java.awt.Container;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
+import java.awt.Image;
 import java.awt.event.ActionEvent;
+import java.awt.event.MouseEvent;
+import java.awt.event.MouseListener;
+import java.net.URL;
 import java.util.ArrayList;
 import java.util.Locale;
 import java.util.ResourceBundle;
@@ -12,6 +16,7 @@ import java.util.Vector;
 
 import javax.swing.BorderFactory;
 import javax.swing.BoxLayout;
+import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JLabel;
@@ -30,7 +35,7 @@ import utilities.Utensil;
  * @author Aiden Aquino
  * @version 10/28/2024
  */
-public class StepsPanel extends AbstractEditorPanel
+public class StepsPanel extends AbstractEditorPanel implements MouseListener
 {
   
   static final ResourceBundle STRINGS = ResourceBundle.getBundle("gui.Language.Strings");
@@ -46,12 +51,20 @@ public class StepsPanel extends AbstractEditorPanel
   JButton stepsAddButton; // Add Button
   JButton deleteButton; // Delete Button
   JScrollPane scrollPane; // Scroll Pane with elements
- 
+  JButton moveUpButton; // Button that indicates a step to move up
+  JButton moveDownButton; // Button that indicates a step to move down
+  
   JList<String> itemsList;
   Vector<String> items;
   
   ArrayList<Utensil> utensils;
   ArrayList<Step> steps;
+  
+  /*
+   * Command Strings
+   */
+  private final String upStr = "Up";
+  private final String downStr = "Down";
   
   // Repeat Strings
   private final String colonspace = ": ";
@@ -70,6 +83,11 @@ public class StepsPanel extends AbstractEditorPanel
   private final String intheStr = STRINGS.getString("in_the");
   private final String thecontentsoftheStr = STRINGS.getString("the_contents_of_the");
 
+
+  private final String commaStr = ", ";
+  private final String spaceStr = " ";
+  private final String inThe = " in the ";
+  
   /**
    * Constructs a StepsPanel.
    * 
@@ -82,6 +100,7 @@ public class StepsPanel extends AbstractEditorPanel
     steps = new ArrayList<Step>();
     items = new Vector<String>();
     itemsList = new JList<String>(items);
+    itemsList.addMouseListener(this);
     
     // Panel Layout Stuff
     setBorder(BorderFactory.createTitledBorder(
@@ -139,6 +158,40 @@ public class StepsPanel extends AbstractEditorPanel
     
     
     // Creating the Container with the scrollable interface and delete button
+    Container deleteReorderContainer = new Container();
+    deleteReorderContainer.setLayout(new FlowLayout(FlowLayout.LEFT));
+    
+    URL iconURL = getClass().getResource("/icons/keyboard_arrow_up_24dp_434343.png");
+    ImageIcon imageIcon = new ImageIcon(iconURL);
+    Image scaledImage = imageIcon.getImage().getScaledInstance(20, 20, Image.SCALE_FAST);
+    ImageIcon scaledIcon = new ImageIcon(scaledImage);
+    moveUpButton = new JButton(scaledIcon);
+    
+    iconURL = getClass().getResource("/icons/keyboard_arrow_down_24dp_434343.png");
+    imageIcon = new ImageIcon(iconURL);
+    scaledImage = imageIcon.getImage().getScaledInstance(20, 20, Image.SCALE_FAST);
+    scaledIcon = new ImageIcon(scaledImage);
+    moveDownButton = new JButton(scaledIcon);
+    
+    Container buttonsContainer = new Container();
+    buttonsContainer.setLayout(new BoxLayout(buttonsContainer, BoxLayout.Y_AXIS));
+    deleteReorderContainer.add(buttonsContainer);
+    moveUpButton.setActionCommand(upStr);
+    moveDownButton.setActionCommand(downStr);
+    
+    moveUpButton.addActionListener(this);
+    moveDownButton.addActionListener(this);
+    
+    deactivateMoveButtons();
+    
+    formatButton(moveUpButton);
+    formatButton(moveDownButton);
+    moveUpButton.setPreferredSize(new Dimension(25, 25));
+    moveDownButton.setPreferredSize(new Dimension(25, 25));
+
+    buttonsContainer.add(moveUpButton);
+    buttonsContainer.add(moveDownButton);
+    
     deleteButton = new JButton(deleteStr); // Delete Button
     deleteButton.setActionCommand(deleteStr);
     deleteButton.addActionListener(this);
@@ -146,7 +199,9 @@ public class StepsPanel extends AbstractEditorPanel
     scrollPane = new JScrollPane(itemsList); // Placeholder Scrollable
     scrollPane.setPreferredSize(new Dimension(frameDimension.width 
           - frameDimension.width / 3, frameDimension.height / 7));
-    add(createScrollDeleteContainer(scrollPane, deleteButton));
+   
+    deleteReorderContainer.add(createScrollDeleteContainer(scrollPane, deleteButton));
+    add(deleteReorderContainer);
 
   }
 
@@ -236,6 +291,7 @@ public class StepsPanel extends AbstractEditorPanel
     stepsOnCombo.setSelectedItem(null); 
     stepsUtensilCombo.setSelectedItem(null);
     stepsDetailsTextField.setText(null);
+    deactivateMoveButtons();
   }
   
   @Override
@@ -244,7 +300,7 @@ public class StepsPanel extends AbstractEditorPanel
     reset(false);
   }
 
-
+  
   private boolean checkInvalid() 
   {
     String invalid = "";
@@ -252,7 +308,7 @@ public class StepsPanel extends AbstractEditorPanel
     if (stepsActionCombo.getSelectedItem() == null) 
       invalid += actionStr + space + valueStr;
 
-    if (stepsOnCombo.getSelectedItem() == null) 
+    if (stepsOnCombo.getSelectedItem() == null)
     {
       if (invalid.length() != 0) 
         invalid += commaspace;
@@ -321,10 +377,103 @@ public class StepsPanel extends AbstractEditorPanel
       }
       
       addItem(sourceUtensil, destinationUtensil, action, details);
+      stepsAdd();
     } else if (command.equals(deleteStr)) 
     {
+      // Delete Item
       deleteItems();
+    } else if (command.equals(upStr)) 
+    {
+      moveStepsUp();
+    }  else if (command.equals(downStr)) 
+    {
+      moveStepsDown();
     }
+  }
+  
+  private void moveStepsUp() 
+  {
+    int[] indices = itemsList.getSelectedIndices();
+    
+    for (int i = 0; i < indices.length; i++) 
+    {
+      String currStep = items.get(indices[i]);
+      items.remove(indices[i]);
+      items.add(indices[i] - 1, currStep);
+      indices[i]--;
+    }
+    
+    itemsList.setSelectedIndices(indices);
+    updateMoveButtons();
+    itemsList.updateUI();
+  }
+  
+  private void moveStepsDown() 
+  {
+    int[] indices = itemsList.getSelectedIndices();
+    
+    for (int i = 0; i < indices.length; i++) 
+    {
+      String currStep = items.get(indices[i]);
+      items.remove(indices[i]);
+      items.add(indices[i] + 1, currStep);
+      indices[i]++;
+    }
+    
+    itemsList.setSelectedIndices(indices);
+    updateMoveButtons();
+    itemsList.updateUI();
+  }
+
+  private void stepsAdd()
+  {
+    // Checks if all needed fields have a value
+    if (checkInvalid())
+      return;
+    
+    Utensil sourceUtensil = null;
+    Utensil destinationUtensil = null;
+    String action = (String) stepsActionCombo.getSelectedItem();
+    String details = (String) stepsDetailsTextField.getText();
+    
+    /*
+     * Get the destination utensil and source utensil.
+     */
+    for (Utensil currUtensil : utensils) 
+    {
+      if (stepsOnCombo.getSelectedItem().equals(currUtensil.toString()))
+      {
+        sourceUtensil = currUtensil;
+      }
+      
+      if (stepsUtensilCombo.getSelectedItem().equals(currUtensil.toString())) 
+      {
+        destinationUtensil = currUtensil;
+      }
+    }
+    
+    /*
+     * Format the string based on if the source and destination utensil are the same or not.
+     */
+    String stepsStr = "";
+    String contents = " the contents of ";
+    if (sourceUtensil.toString().equals(destinationUtensil.toString())) 
+    {
+      stepsStr = action + contents + sourceUtensil.toString() + spaceStr + details;
+    } else 
+    {
+      stepsStr = action + contents + sourceUtensil.toString() + spaceStr + inThe
+          + destinationUtensil.toString() + spaceStr + details;
+    }
+    
+    if (items.contains(stepsStr))
+    {
+      JOptionPane.showMessageDialog(this, "Item Already Inserted");
+      return;
+    }
+    
+    // Add Item
+    addItem(sourceUtensil, destinationUtensil, action, details);
   }
 
   /**
@@ -342,6 +491,9 @@ public class StepsPanel extends AbstractEditorPanel
     String contents = space + thecontentsoftheStr + space;    
     String stepsStrTemp = "";
     
+    if (testInvalid())
+      return;
+    
     if (sourceUtensil.toString().equals(destinationUtensil.toString())) 
     {
       stepsStrTemp = action + contents + sourceUtensil.toString() + space + details;
@@ -356,11 +508,14 @@ public class StepsPanel extends AbstractEditorPanel
     
     if (items.contains(stepsStrTemp))
     {
+      JOptionPane.showMessageDialog(this, "Item already Inserted.");
       return;
     }
     
     steps.add(addedStep);
     items.add(stepsStrTemp);
+    items.add(stepsStr);
+    itemsList.setSelectedValue(null, getFocusTraversalKeysEnabled());
     reset();
     itemsList.updateUI();
   }
@@ -374,6 +529,7 @@ public class StepsPanel extends AbstractEditorPanel
   {
     return steps;
   }
+  
   private void deleteItems()
   {
     int[] indices = itemsList.getSelectedIndices();
@@ -396,7 +552,6 @@ public class StepsPanel extends AbstractEditorPanel
   private boolean testInvalid()
   {
     String invalid = "";
-    String commaStr = ", ";
     if (stepsActionCombo.getSelectedItem() == null) 
     {
       invalid += actionStr;
@@ -423,6 +578,73 @@ public class StepsPanel extends AbstractEditorPanel
       return invalid.length() != 0;
     }
     return invalid.length() != 0;
+  }
+
+  @Override
+  public void mouseClicked(final MouseEvent e)
+  {
+    updateMoveButtons();
+  }
+
+  private void updateMoveButtons()
+  {
+    deactivateMoveButtons();
+    int[] selectedIndices = itemsList.getSelectedIndices();
+    if (selectedIndices.length > 0 && selectedIndices.length != items.size()) 
+    {
+      for (int index : selectedIndices) 
+      {
+        if (index == 0) 
+        {
+          moveDownButton.setEnabled(true);
+          return;
+        }
+        
+        if (index == items.size() - 1) 
+        {
+          moveUpButton.setEnabled(true);
+          return;
+        }
+      }
+      activateMoveButtons();
+    }
+  }
+  
+  private void activateMoveButtons() 
+  {
+    moveUpButton.setEnabled(true);
+    moveDownButton.setEnabled(true);
+  }
+
+  private void deactivateMoveButtons() 
+  {
+    moveUpButton.setEnabled(false);
+    moveDownButton.setEnabled(false);
+  }
+  
+  @Override
+  public void mousePressed(final MouseEvent e)
+  {
+    return;
+  }
+
+  @Override
+  public void mouseReleased(final MouseEvent e)
+  {
+    return;    
+  }
+
+  @Override
+  public void mouseEntered(final MouseEvent e)
+  {
+    return; 
+  }
+
+  @Override
+  public void mouseExited(final MouseEvent e)
+  {
+    return;
+    
   }
 
 }

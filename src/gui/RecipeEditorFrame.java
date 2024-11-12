@@ -38,22 +38,23 @@ public class RecipeEditorFrame extends AbstractEditorFrame
   static final Locale         LOCALE  = Locale.getDefault();
   private static final long serialVersionUID = 1L;
   
-  // Panels 
+  /*
+   * Panels
+   */
   private UtensilsPanel utensilsPanel;
   private IngredientPanel ingredientPanel;
   private StepsPanel stepsPanel;
   
-  // Important GUI elements
+  /*
+   * Important GUI elements
+   */
   private JTextField recipeNameTextField; // Where the user inputs the recipe name
-  
   // Where the user inputs the number of people recipe is serving
   private JTextField recipeServesTextField;
   
-//  private final String close = STRINGS.getString("Close");
-//  private final String newStr = STRINGS.getString("New");
-//  private final String save = STRINGS.getString("Save");
-//  private final String saveAs = STRINGS.getString("Save_As");
-//  private final String open = STRINGS.getString("Open");
+  /*
+   * Command Strings
+   */
   private final String close = "Close";
   private final String newStr = "New";
   private final String save = "Save";
@@ -61,10 +62,19 @@ public class RecipeEditorFrame extends AbstractEditorFrame
   private final String open = "Open";
   private final String nameStr = STRINGS.getString("Name");
   
+  /*
+   * Repeat Strings
+   */
   private final String dot = ".";
   private final String rcp = "rcp";
   private final String colonStr = ": ";
   private final String noSuch = STRINGS.getString("No_Such_File_Found");
+  
+  /*
+   * Save State
+   */
+  private boolean saved = false;
+  
   /**
    * Constructs a recipe editor frame.
    */
@@ -273,7 +283,15 @@ public class RecipeEditorFrame extends AbstractEditorFrame
       System.out.println(STRINGS.getString("Fail"));
     }
   }
-
+  
+  /**
+   * Updates the saved states in all the panels.
+   */
+  private void updateSavedStates()
+  {
+    
+  }
+  
   @Override
   public void save()
   {
@@ -382,12 +400,11 @@ public class RecipeEditorFrame extends AbstractEditorFrame
   @Override
   public void actionPerformed(final ActionEvent e)
   {
-    
     String command = e.getActionCommand();
     if (command.equals(close)) 
     {
       close();
-    } else if (command.equals(newStr)) 
+    } else if (command.equals(newStr))
     {
       add();
     } else if(command.equals(open)) 
@@ -407,34 +424,9 @@ public class RecipeEditorFrame extends AbstractEditorFrame
    */
   public void add() 
   {
-    /**
-     * File
-     */
-    FileNameExtensionFilter filter = new FileNameExtensionFilter(dot, rcp);
-    JFileChooser fileChooser = new JFileChooser();
-    fileChooser.setFileFilter(filter);
-    fileChooser.setDialogType(JFileChooser.OPEN_DIALOG);
-    int approved = fileChooser.showOpenDialog(fileChooser);
-    if (approved != JFileChooser.APPROVE_OPTION) 
-    {
-      return;
-    }
-    String path = fileChooser.getSelectedFile().getAbsolutePath();
-
-    Cuisine importedRecipe = null;
-    
-    try
-    {
-      importedRecipe = FileUtils.read(path);
-    }
-    catch (ClassNotFoundException | IOException e)
-    {
-      JOptionPane.showMessageDialog(this, noSuch);
-      return;
-    }
-    
-    Recipe parsedRecipe = (Recipe) importedRecipe;
-    addComonalities(parsedRecipe);
+    //TODO
+    RecipeEditorFrame ref = new RecipeEditorFrame();
+    ref.setVisible(true);
   }
   
   /**

@@ -8,6 +8,8 @@ import java.awt.Image;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.net.URL;
+import java.util.Arrays;
+import java.util.Set;
 
 import javax.swing.BoxLayout;
 import javax.swing.ImageIcon;
@@ -16,6 +18,8 @@ import javax.swing.JFrame;
 import javax.swing.JMenuBar;
 import javax.swing.JPanel;
 import javax.swing.SwingConstants;
+
+import utilities.IngredientFile;
 
 /**
  * Creates the GUI window for the unit conversions
@@ -28,8 +32,25 @@ public abstract class ToolsFrame extends JFrame implements ActionListener
   
   private static final long serialVersionUID = 1L;
   
+  protected String[] ingredients;
+  
   public ToolsFrame(final String title) {
     initializeFrame(title);
+    
+    //Create the Ingredient list with the hashmap
+    Set<String> keys = IngredientFile.ingredients.keySet(); // getting the ingredient names
+    
+    ingredients = new String[keys.size() + 1]; // creating the array to put in the drop down
+    
+    ingredients[0] = ""; // Set the first element as an empty string
+
+    // Copy the keys into the array, starting from index 1
+    int index = 1;
+    for (String key : keys) 
+    {
+      ingredients[index++] = key;
+    }
+    Arrays.sort(ingredients);
   }
   
   /**

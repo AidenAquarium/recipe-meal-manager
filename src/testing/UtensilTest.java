@@ -96,4 +96,26 @@ class UtensilTest
     Utensil utensilWithoutDetails = new Utensil("Knife");
     assertEquals("Knife", utensilWithoutDetails.toString());
   }
+  
+  @Test
+  void testCompareTo() 
+  {
+    // Normal Cases
+    Utensil utensilFirst = new Utensil("Fork");
+    Utensil utensilLast = new Utensil("Knife");
+    assertEquals(1, utensilFirst.compareTo(utensilLast));
+    assertEquals(utensilLast.compareTo(utensilFirst), -1);
+    utensilLast = new Utensil("Fork");
+    assertEquals(utensilFirst.compareTo(utensilLast), 0);
+    
+    // Different type of object
+    String otherObject = "";
+    assertEquals(utensilFirst.compareTo(otherObject), -1);
+    
+    // Different lengths of "same" string
+    utensilLast = new Utensil("Forks");
+    assertEquals(utensilFirst.compareTo(utensilLast), -1);
+    assertEquals(utensilLast.compareTo(utensilFirst), 1);
+    
+  }
 }

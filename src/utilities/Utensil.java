@@ -121,5 +121,61 @@ public class Utensil implements Serializable
     }
     return name + detailsString;
   }
+  
+  /**
+   * Compares the names of utensils.
+   * 
+   * Returns -1 if:
+   * The other object isn't a utensil.
+   * 
+   * The name of this instance of utensil is after
+   * the other alphabetically.
+   * 
+   * Has the same alphabetical order, but has a smaller length.
+   * 
+   * Returns 0 if: 
+   * They are even (the same word)
+   * 
+   * Returns 1 if:
+   * This instance of utensil is before the other alphabetically
+   * 
+   * This instance of utensil has the same alphabetical order, but has a larger
+   * length.
+   * 
+   * @param o Object to be compared to.
+   * @return -1/0/1
+   */
+  public int compareTo(final Object o)
+  {
+    // Utensil Instance Check
+    if (!(o instanceof Utensil)) 
+      return -1;
+    
+    /*
+     * Run through all the chars and return if one of the chars
+     * is less then or greater than.
+     */
+    Utensil otherCast = (Utensil) o;
+    for (int i = 0; i < name.length(); i++) 
+    {
+      if (i < otherCast.getName().length()
+          && name.charAt(i) > otherCast.getName().charAt(i)) 
+        return -1;
+      else if (i < otherCast.getName().length()
+          && name.charAt(i) < otherCast.getName().charAt(i)) 
+        return 1;
+    }
+    
+    /*
+     * Check the lengths and return according to javadoc.
+     */
+    int returnInt = 0;
+    if (name.length() > otherCast.getName().length()) 
+      returnInt = 1;
+    else if (name.length() < otherCast.getName().length())
+      returnInt = -1;
+    
+    return returnInt;
+  }
 }
 
