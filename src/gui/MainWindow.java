@@ -130,7 +130,7 @@ public class MainWindow implements Runnable
     
     search.add(recipes);
     search.add(meals);
-    //menuBar.add(search);
+    menuBar.add(search);
     
     //add View to the menu bar
     view = new JMenu(STRINGS.getString("View"));
@@ -147,7 +147,7 @@ public class MainWindow implements Runnable
     process.setActionCommand("PROCESS");
     process.addActionListener(control);
     
-    //view.add(shoppingList);
+    view.add(shoppingList);
     view.add(process);
     menuBar.add(view);
     
