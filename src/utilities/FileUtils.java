@@ -1,6 +1,10 @@
 package utilities;
 
 import java.io.*;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+import java.util.ArrayList;
+import java.util.List;
 
 import javax.swing.JOptionPane;
 
@@ -158,4 +162,30 @@ public class FileUtils
       return (Meal) in.readObject();
     }
   }
+  
+  public static List<Recipe> searchRecipe(String path, Ingredient ingredient, boolean include)
+      throws IOException
+  {
+    List<Recipe> recipes = new ArrayList<>();
+    Files.walk(Paths.get(path)).filter(Files::isRegularFile)
+        .filter(file -> file.toString().endsWith(".rcp")).forEach(file -> {
+          try
+          {
+            String filePath = file.toString();
+            Recipe recipe = readRecipe(filePath);
+            boolean hasIngredient = recipe.getIngredients().contains(ingredient);
+            if (include && hasIngredient || !include && !hasIngredient)
+            {
+              recipes.add(recipe);
+            }
+          }
+          catch (IOException | ClassNotFoundException e)
+          {
+            e.printStackTrace();
+          }
+        });
+
+    return recipes;
+  }
+
 }
