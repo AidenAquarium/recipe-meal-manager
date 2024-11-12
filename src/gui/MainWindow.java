@@ -42,7 +42,7 @@ public class MainWindow implements Runnable
   private JMenu view;
   private JMenu tools;
   //private JMenu configure; **Later sprint
-  //private JMenu help; **Later sprint
+  private JMenu help;
   
   /**
    * Stores the command line arguments if needed.
@@ -174,9 +174,24 @@ public class MainWindow implements Runnable
     //Preferences The PreferencesWindow is opened
     //Shortcuts The ShortcutsWindow is opened
     
-    // *NOT FOR THIS SPRINT* Help button
-    //About The AboutDialog is opened
-    //User Guide A browser containing the user guide is opened
+  //add Tools to the menu bar
+    help = new JMenu(STRINGS.getString("Help"));
+    //JMenuItem about = new JMenuItem(STRINGS.getString("About")); LATER SPRINT
+      //The CalorieCalculatorWindow is opened
+    JMenuItem userGuide = new JMenuItem(STRINGS.getString("User_Guide")); 
+      //The UnitsConverterWindow is opened
+    
+    //adds action listener to calorieCalc
+//    calorieCalc.setActionCommand("CALCALC"); LATER
+//    calorieCalc.addActionListener(control);     SPRINT
+    
+    //adds action listener to unitsConv
+    userGuide.setActionCommand("USERGUIDE");
+    userGuide.addActionListener(control);
+    
+    //help.add(about);
+    help.add(userGuide);
+    menuBar.add(help);
     
     //add the KiLowBites image
     ImageIcon logo = new ImageIcon(this.getClass().getResource("../icons/KILowBites_Logo.png"));

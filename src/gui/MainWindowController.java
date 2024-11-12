@@ -1,5 +1,6 @@
 package gui;
 
+import java.awt.Desktop;
 import java.awt.FileDialog;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -27,18 +28,18 @@ public class MainWindowController implements ActionListener
 {
   ToolsFrame toolsFrame;
   private boolean exists = false;
-  
-  //Create the file Dialog for the viewers:
-  FilenameFilter fileFilter = new FilenameFilter() {
+
+  // Create the file Dialog for the viewers:
+  FilenameFilter fileFilter = new FilenameFilter()
+  {
     @Override
-    public boolean accept(final File dir, final String name) {
-        return name.endsWith(".mel") || name.endsWith(".rcp"); // file filters
+    public boolean accept(final File dir, final String name)
+    {
+      return name.endsWith(".mel") || name.endsWith(".rcp"); // file filters
     }
   };
-  FileDialog fileDialog = new FileDialog((JFrame) null); //the file dialog
+  FileDialog fileDialog = new FileDialog((JFrame) null); // the file dialog
 
-  
-  
   public void actionPerformed(ActionEvent e)
   {
 
@@ -70,46 +71,58 @@ public class MainWindowController implements ActionListener
     {
       fileDialog.setFilenameFilter(fileFilter); // pass the file filter to the file dialog
       fileDialog.setVisible(true); // Show the dialog
-       
-     // Get the selected file path
-     String filePath = fileDialog.getDirectory() + File.separator + fileDialog.getFile();
-     if (fileDialog.getFile() == null || fileDialog.getDirectory() == null) {
-       return;
-     }
-     
-     try {
-           Cuisine c = FileUtils.read(filePath);
-           @SuppressWarnings("unused")
-           ShoppingListViewer shoppingViewer = new ShoppingListViewer(c);
-           shoppingViewer.requestFocus();
-         } catch (ClassNotFoundException cnfe) {
-           JOptionPane.showMessageDialog(null, "Couldn't find file");
-         } catch (IOException io) {
-           JOptionPane.showMessageDialog(null, "Invalid file");
-          }
+
+      // Get the selected file path
+      String filePath = fileDialog.getDirectory() + File.separator + fileDialog.getFile();
+      if (fileDialog.getFile() == null || fileDialog.getDirectory() == null)
+      {
+        return;
+      }
+
+      try
+      {
+        Cuisine c = FileUtils.read(filePath);
+        @SuppressWarnings("unused")
+        ShoppingListViewer shoppingViewer = new ShoppingListViewer(c);
+        shoppingViewer.requestFocus();
+      }
+      catch (ClassNotFoundException cnfe)
+      {
+        JOptionPane.showMessageDialog(null, "Couldn't find file");
+      }
+      catch (IOException io)
+      {
+        JOptionPane.showMessageDialog(null, "Invalid file");
+      }
     }
     else if (command.equals("PROCESS"))
     {
-    
-     fileDialog.setFilenameFilter(fileFilter); // pass the file filter to the file dialog
-     fileDialog.setVisible(true); // Show the dialog
-      
-    // Get the selected file path
-    String filePath = fileDialog.getDirectory() + File.separator + fileDialog.getFile();
-    if (fileDialog.getFile() == null || fileDialog.getDirectory() == null) {
-      return;
-    }
-    
-    try {
-          Cuisine c = FileUtils.read(filePath);
-          @SuppressWarnings("unused")
-          ProcessViewer processViewer = new ProcessViewer(c);
-          processViewer.requestFocus();
-        } catch (ClassNotFoundException cnfe) {
-          JOptionPane.showMessageDialog(null, "Couldn't find file");
-        } catch (IOException io) {
-          JOptionPane.showMessageDialog(null, "Invalid file");
-         }
+
+      fileDialog.setFilenameFilter(fileFilter); // pass the file filter to the file dialog
+      fileDialog.setVisible(true); // Show the dialog
+
+      // Get the selected file path
+      String filePath = fileDialog.getDirectory() + File.separator + fileDialog.getFile();
+      if (fileDialog.getFile() == null || fileDialog.getDirectory() == null)
+      {
+        return;
+      }
+
+      try
+      {
+        Cuisine c = FileUtils.read(filePath);
+        @SuppressWarnings("unused")
+        ProcessViewer processViewer = new ProcessViewer(c);
+        processViewer.requestFocus();
+      }
+      catch (ClassNotFoundException cnfe)
+      {
+        JOptionPane.showMessageDialog(null, "Couldn't find file");
+      }
+      catch (IOException io)
+      {
+        JOptionPane.showMessageDialog(null, "Invalid file");
+      }
     }
     else if (command.equals("CALCALC"))
     {
@@ -120,6 +133,19 @@ public class MainWindowController implements ActionListener
     {
       toolsFrame = UnitConverterWindow.createInstance();
       toolsFrame.setVisible(true);
+    }
+    else if (command.equals("USERGUIDE"))
+    {
+      String htmlFilePath = "User_guide_en_US.html";
+      File htmlFile = new File(htmlFilePath);
+      try
+      {
+        Desktop.getDesktop().browse(htmlFile.toURI());//opens user guide in default web browser
+      }
+      catch (IOException e1)
+      {
+        e1.printStackTrace();
+      }
     }
   }
 }
