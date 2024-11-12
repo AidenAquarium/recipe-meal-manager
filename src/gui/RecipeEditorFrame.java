@@ -8,6 +8,8 @@ import java.awt.event.ActionEvent;
 import java.io.File;
 import java.io.IOException;
 import java.util.List;
+import java.util.Locale;
+import java.util.ResourceBundle;
 
 import javax.swing.JFileChooser;
 import javax.swing.Box;
@@ -32,6 +34,8 @@ import utilities.Utensil;
  */
 public class RecipeEditorFrame extends AbstractEditorFrame
 {
+  static final ResourceBundle STRINGS = ResourceBundle.getBundle("gui.Language.Strings");
+  static final Locale         LOCALE  = Locale.getDefault();
   private static final long serialVersionUID = 1L;
   
   // Panels 
@@ -45,15 +49,22 @@ public class RecipeEditorFrame extends AbstractEditorFrame
   // Where the user inputs the number of people recipe is serving
   private JTextField recipeServesTextField;
   
+//  private final String close = STRINGS.getString("Close");
+//  private final String newStr = STRINGS.getString("New");
+//  private final String save = STRINGS.getString("Save");
+//  private final String saveAs = STRINGS.getString("Save_As");
+//  private final String open = STRINGS.getString("Open");
   private final String close = "Close";
   private final String newStr = "New";
   private final String save = "Save";
   private final String saveAs = "Save_As";
   private final String open = "Open";
+  private final String nameStr = STRINGS.getString("Name");
   
   private final String dot = ".";
   private final String rcp = "rcp";
-  private final String noSuch = "No Such File Found";
+  private final String colonStr = ": ";
+  private final String noSuch = STRINGS.getString("No_Such_File_Found");
   /**
    * Constructs a recipe editor frame.
    */
@@ -61,10 +72,10 @@ public class RecipeEditorFrame extends AbstractEditorFrame
   {
     super();
     
-    setTitle("KiLowBites Recipe Editor");
+    setTitle(STRINGS.getString("KiLowBites_Recipe_Editor"));
 
     // Formatting all of the center elements.
-    setPreferredSize(new Dimension(650, 650));
+    setPreferredSize(new Dimension(700, 700));
     setMinimumSize(getPreferredSize());
     Container centerContainer = new Container();
     centerContainer.setLayout(new BoxLayout(centerContainer, BoxLayout.Y_AXIS));
@@ -105,7 +116,7 @@ public class RecipeEditorFrame extends AbstractEditorFrame
     recipeInfoContainer.setLayout(new FlowLayout(FlowLayout.LEFT));
     
     // Recipe Name Container
-    JLabel recipeNameLabel = new JLabel("Name: "); // Recipe Name Label
+    JLabel recipeNameLabel = new JLabel(nameStr + colonStr); // Recipe Name Label
     recipeNameTextField = new JTextField(); // Field where user inputs recipe name label
     recipeNameTextField.setPreferredSize(new Dimension(getPreferredSize().width/2,
           recipeNameLabel.getPreferredSize().height)); // Set the size of the text field
@@ -113,7 +124,8 @@ public class RecipeEditorFrame extends AbstractEditorFrame
         recipeNameTextField)); // add the name and its field container
     
     // Recipe Serves Container
-    JLabel recipeServesLabel = new JLabel("Serves: "); // Recipe Name Label
+    JLabel recipeServesLabel = new JLabel(STRINGS.getString("Serves") + colonStr); 
+        // Recipe Name Label
     // Field where user inputs recipe name label
     recipeServesTextField = new JTextField();
     recipeServesTextField.setPreferredSize(new Dimension(getPreferredSize().width/12,
@@ -151,7 +163,7 @@ public class RecipeEditorFrame extends AbstractEditorFrame
      */
     if (recipeNameTextField.getText().strip().length() == 0) 
     {
-      invalid += "Name";
+      invalid += nameStr;
     }
 
     /*
@@ -163,9 +175,9 @@ public class RecipeEditorFrame extends AbstractEditorFrame
     } catch (NumberFormatException e) 
     {
       if (invalid.length() != 0) 
-        invalid += " and Number the Recipe Serves";
+        invalid += " " + STRINGS.getString("and_Number_the_Recipe_Serves");
       else
-        invalid += "Number that the Recipe Serves";
+        invalid += STRINGS.getString("Number_that_the_Recipe_Serves");
     }
     
     
@@ -174,7 +186,8 @@ public class RecipeEditorFrame extends AbstractEditorFrame
      */
     if (invalid.length() != 0) 
     {
-      JOptionPane.showMessageDialog(this, "Please Input a Valid: " + invalid);
+      JOptionPane.showMessageDialog(this, 
+            STRINGS.getString("Please_Input_a_valid") + colonStr + invalid);
       return true;
     }
     return false;
@@ -233,7 +246,7 @@ public class RecipeEditorFrame extends AbstractEditorFrame
       numServes = Integer.valueOf(recipeServesTextField.getText());
     } catch (NumberFormatException e) 
     {
-      JOptionPane.showMessageDialog(this, "Input the Serving Size");
+      JOptionPane.showMessageDialog(this, STRINGS.getString("Input_the_Serving_Size"));
       return;
     }
     
@@ -257,7 +270,7 @@ public class RecipeEditorFrame extends AbstractEditorFrame
     catch (IOException e)
     {
       // Shouldnt happen
-      System.out.println("fail");
+      System.out.println(STRINGS.getString("Fail"));
     }
   }
 
@@ -336,7 +349,7 @@ public class RecipeEditorFrame extends AbstractEditorFrame
      */
     addComonalities(parsedRecipe);
     recipeNameTextField.setText(parsedRecipe.getName());
-    recipeServesTextField.setText( "" + parsedRecipe.getNumServes());
+    recipeServesTextField.setText("" + parsedRecipe.getNumServes());
     List<Step> steps = parsedRecipe.getSteps();
     for (Step step : steps) 
     {

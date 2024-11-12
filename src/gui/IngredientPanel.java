@@ -6,6 +6,8 @@ import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.event.ActionEvent;
 import java.util.ArrayList;
+import java.util.Locale;
+import java.util.ResourceBundle;
 import java.util.Vector;
 
 import javax.swing.BorderFactory;
@@ -29,6 +31,9 @@ import utilities.Unit;
  */
 public class IngredientPanel extends AbstractEditorPanel
 {
+  static final ResourceBundle STRINGS = ResourceBundle.getBundle("gui.Language.Strings");
+  static final Locale         LOCALE  = Locale.getDefault();
+  
   private static final long serialVersionUID = 1L;
   
   /*
@@ -36,7 +41,7 @@ public class IngredientPanel extends AbstractEditorPanel
    */
   private ArrayList<JTextField> textFields = new ArrayList<JTextField>();
   private JTextField ingredientNameTextField; // Ingredients Name input field
-  private  JTextField ingredientDetailsTextField; // Ingredients Details input field
+  private JTextField ingredientDetailsTextField; // Ingredients Details input field
   private JTextField ingredientAmountTextField; // Ingredients Amount input field
   private JComboBox<Unit> unitsCombo; // Ingredients Amount's unit of measurement input box
   
@@ -51,11 +56,13 @@ public class IngredientPanel extends AbstractEditorPanel
   /*
    * Repeat Strings
    */
-  private final String nameStr = "Name";
-  private final String detailsStr = "Details";
-  private final String amountStr = "Amount";
-  private final String addStr = "Add";
-  private final String deleteStr = "Delete";
+  private final String nameStr = STRINGS.getString("Name");
+  private final String detailsStr = STRINGS.getString("Details");
+  private final String amountStr = STRINGS.getString("Amount");
+  private final String addStr = STRINGS.getString("Add");
+  private final String deleteStr = STRINGS.getString("Delete");
+  private final String space = " ";
+  private final String colonStr = ": ";
 
   /**
    * Constructs an IngredientPanel.
@@ -74,7 +81,7 @@ public class IngredientPanel extends AbstractEditorPanel
     
     // Setting Border for the Panel
     setBorder(BorderFactory.createTitledBorder(
-        BorderFactory.createLineBorder(Color.BLACK), "Ingredients"));
+        BorderFactory.createLineBorder(Color.BLACK), STRINGS.getString("Ingredients")));
     setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
 
     /*
@@ -83,9 +90,7 @@ public class IngredientPanel extends AbstractEditorPanel
     Container topContainer = new Container();
     topContainer.setLayout(new FlowLayout(FlowLayout.LEFT));
     add(topContainer);
-    
-    String colonStr = ": ";
-    
+        
     // Name Field
     JLabel ingredientLabelTemp = new JLabel(nameStr + colonStr);
     ingredientNameTextField = new JTextField();
@@ -121,7 +126,7 @@ public class IngredientPanel extends AbstractEditorPanel
     }
     
     // Units Combo Box
-    ingredientLabelTemp = new JLabel("Units");
+    ingredientLabelTemp = new JLabel(STRINGS.getString("Units"));
     unitsCombo = new JComboBox<Unit>();
     populateUnitComboBox(unitsCombo);
     unitsCombo.setPreferredSize(new Dimension(frameDimension.width / 7,
@@ -230,7 +235,7 @@ public class IngredientPanel extends AbstractEditorPanel
       Ingredient addIngredient = new Ingredient(name, details, amount, unitParse);
       if (items.contains(addIngredient.toString())) 
       {
-        JOptionPane.showMessageDialog(this, "Item already inserted.");
+        JOptionPane.showMessageDialog(this, STRINGS.getString("Item_already_inserted"));
         return;
       }
       
@@ -273,7 +278,7 @@ public class IngredientPanel extends AbstractEditorPanel
     {
       if (invalid.length() != 0) 
         invalid += commaStr;
-      invalid += "Unit";
+      invalid += STRINGS.getString("Unit");
     }
    
     try 
@@ -284,12 +289,13 @@ public class IngredientPanel extends AbstractEditorPanel
       if (invalid.length() != 0) 
         invalid += commaStr;
       
-      invalid += "Amount (Must be a decimal number)";
+      invalid += STRINGS.getString("Amount_(Must_be_a_decimal_number)");
     }
     
     if (invalid.length() != 0) 
     {
-      JOptionPane.showMessageDialog(this, "Please Input a valid: " + invalid);
+      JOptionPane.showMessageDialog(this, 
+            STRINGS.getString("Please_Input_a_valid") + colonStr + invalid);
       return invalid.length() != 0;
     }
     return invalid.length() != 0;
@@ -330,7 +336,7 @@ public class IngredientPanel extends AbstractEditorPanel
     // if there are none selected, tell the user to select items and dont delete
     if (indices.length == 0 || items.size() == 0)
     {
-      JOptionPane.showMessageDialog(this, "No Selected Items to Delete.");
+      JOptionPane.showMessageDialog(this, STRINGS.getString("No_Selected_Items_to_Delete"));
       return;
     }
     
@@ -346,6 +352,5 @@ public class IngredientPanel extends AbstractEditorPanel
     itemsList.setSelectedIndex(0);
     itemsList.updateUI();
   }
-  
   
 }

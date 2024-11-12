@@ -6,6 +6,8 @@ import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.event.ActionEvent;
 import java.util.ArrayList;
+import java.util.Locale;
+import java.util.ResourceBundle;
 import java.util.Vector;
 
 import javax.swing.BorderFactory;
@@ -27,6 +29,9 @@ import utilities.Utensil;
  */
 public class UtensilsPanel extends AbstractEditorPanel
 {
+  static final ResourceBundle STRINGS = ResourceBundle.getBundle("gui.Language.Strings");
+  static final Locale         LOCALE  = Locale.getDefault();
+  
   private static final long serialVersionUID = 1L;
   
   JTextField utensilsNameTextField; // Where the user inputs the utensil's name
@@ -44,10 +49,13 @@ public class UtensilsPanel extends AbstractEditorPanel
   
   private RecipeEditorFrame frame;
   //Repeat Strings
-  private final String nameStr = "Name";
-  private final String detailsStr = "Details";
-  private final String addStr = "Add";
-  private final String deleteStr = "Delete";
+  private final String nameStr = STRINGS.getString("Name");
+  private final String detailsStr = STRINGS.getString("Details");
+  private final String addStr = STRINGS.getString("Add");
+  private final String deleteStr = STRINGS.getString("Delete");
+  private final String space = " ";
+  private final String colonStr = ": ";
+
   
   /**
    * Constructs a UtensilsPanel.
@@ -60,7 +68,7 @@ public class UtensilsPanel extends AbstractEditorPanel
     this.frame = recipeFrame;
     utensils = new ArrayList<Utensil>();
     setBorder(BorderFactory.createTitledBorder(
-        BorderFactory.createLineBorder(Color.BLACK), "Utensils"));
+        BorderFactory.createLineBorder(Color.BLACK), STRINGS.getString("Utensils")));
     setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
     
     // Name, Details, Add Button container
@@ -73,7 +81,6 @@ public class UtensilsPanel extends AbstractEditorPanel
     /*
      * Name
      */
-    String colonStr = ": ";
     JLabel utensilsNameLabel = new JLabel(nameStr + colonStr); // Name Label
     utensilsNameTextField = new JTextField(); // Where user inputs recipe name label
     utensilsNameTextField.setPreferredSize(new Dimension(frameDimensions.width / 4,
@@ -167,9 +174,9 @@ public class UtensilsPanel extends AbstractEditorPanel
       if (testInvalid)
         return;
       
-      if (items.contains(details + " " + name)) 
+      if (items.contains(details + space + name)) 
       {
-        JOptionPane.showMessageDialog(this, "Item already inserted.");
+        JOptionPane.showMessageDialog(this, STRINGS.getString("Item_already_inserted"));
         return;
       }
       
@@ -186,7 +193,7 @@ public class UtensilsPanel extends AbstractEditorPanel
     
     if (indices.length == 0 || items.size() == 0)
     {
-      JOptionPane.showMessageDialog(this, "No Selected Items to Delete.");
+      JOptionPane.showMessageDialog(this, STRINGS.getString("No_Selected_Items_to_Delete"));
       return;
     }
     
@@ -208,7 +215,7 @@ public class UtensilsPanel extends AbstractEditorPanel
    */
   public void addItem(final Utensil utensil) 
   {
-    String utensilString = utensil.getDetails() + " " + utensil.getName();
+    String utensilString = utensil.getDetails() + space + utensil.getName();
     if (items.contains(utensilString)) 
       return;
     
@@ -222,7 +229,7 @@ public class UtensilsPanel extends AbstractEditorPanel
   /**
    * Get the utensils in this panel.
    * 
-   * @return An arraylist with the utensils inputted into this panel
+   * @return An arraylist with the utensils inputed into this panel
    */
   public ArrayList<Utensil> getUtensils() 
   {
@@ -240,7 +247,8 @@ public class UtensilsPanel extends AbstractEditorPanel
     
     if (invalid.length() != 0) 
     {
-      JOptionPane.showMessageDialog(this, "Please Input a valid: " + invalid);
+      JOptionPane.showMessageDialog(this, 
+            STRINGS.getString("Please_Input_a_valid") + colonStr + invalid);
       return invalid.length() != 0;
     }
     return invalid.length() != 0;
