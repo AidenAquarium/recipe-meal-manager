@@ -1,10 +1,11 @@
 package gui;
 
-import java.awt.Container;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.Locale;
+import java.util.ResourceBundle;
 
 import javax.swing.BoxLayout;
 import javax.swing.JComboBox;
@@ -14,11 +15,23 @@ import javax.swing.JPanel;
 import javax.swing.JTextField;
 
 import utilities.CalorieCalculator;
-import utilities.Nutrition;
+import utilities.IngredientFile;
 import utilities.Unit;
 
+/**
+ * A GUI that allows users to utilize the CalorieCalculator class functionality.
+ */
 public class CalorieCalculatorWindow extends ToolsFrame
 {
+  /**
+   * 
+   */
+  private static final long serialVersionUID = 1L;
+  private static CalorieCalculatorWindow calorieCalculatorWindow;
+  private static String emptyCalorieOutputText = "____________";
+  static final ResourceBundle STRINGS = ResourceBundle.getBundle("gui.Language.Strings");
+  static final Locale         LOCALE  = Locale.getDefault();
+
   private String[] units = {"", "Pinches", 
       "Teaspoons",
       "Tablespoons",
@@ -33,85 +46,85 @@ public class CalorieCalculatorWindow extends ToolsFrame
       "Pound",
       "Gram"};
   
-  private String[] ingredients = {"", "Alcohol",
-      "Almond",
-      "American_cheese",
-      "Apple",
-      "Apple_juice",
-      "Banana",
-      "Bean",
-      "Beef",
-      "Blackberry",
-      "Black_pepper",
-      "Bread",
-      "Broccoli",
-      "Brown_sugar",
-      "Butter",
-      "Cabbage",
-      "Carrot",
-      "Cashew",
-      "Cauliflower",
-      "Celery",
-      "Cheddar_cheese",
-      "Cherry",
-      "Chicken",
-      "Chocolate",
-      "Cinnamon",
-      "Cod",
-      "Corn",
-      "Cornflake",
-      "Cottage_cheese",
-      "Crab",
-      "Creme_de_cacao",
-      "Cucumber",
-      "Egg",
-      "Flour",
-      "Garlic",
-      "Grapefruit",
-      "Grape",
-      "Grape_juice",
-      "Green_bean",
-      "Haddock",
-      "Ham",
-      "Honey",
-      "Ice_cream",
-      "Kidney_bean",
-      "Lamb",
-      "Lemon",
-      "Lentil",
-      "Lettuce",
-      "Macaroni",
-      "Milk",
-      "Mushroom",
-      "Oil",
-      "Olive",
-      "Onion",
-      "Orange",
-      "Paprika",
-      "Pasta",
-      "Peach",
-      "Peanut",
-      "Pear",
-      "Peas",
-      "Pepper",
-      "Pineapple",
-      "Plum",
-      "Pork",
-      "Rum",
-      "Salmon",
-      "Salt",
-      "Saltine_crackers",
-      "Spaghetti",
-      "Spinach",
-      "Strawberries",
-      "Sugar",
-      "Sweet_potato",
-      "Syrup",
-      "Thyme",
-      "Tomato",
-      "Wine"
-  };
-  
+//  private String[] ingredients = {"", "Alcohol",
+//      "Almond",
+//      "American_cheese",
+//      "Apple",
+//      "Apple_juice",
+//      "Banana",
+//      "Bean",
+//      "Beef",
+//      "Blackberry",
+//      "Black_pepper",
+//      "Bread",
+//      "Broccoli",
+//      "Brown_sugar",
+//      "Butter",
+//      "Cabbage",
+//      "Carrot",
+//      "Cashew",
+//      "Cauliflower",
+//      "Celery",
+//      "Cheddar_cheese",
+//      "Cherry",
+//      "Chicken",
+//      "Chocolate",
+//      "Cinnamon",
+//      "Cod",
+//      "Corn",
+//      "Cornflake",
+//      "Cottage_cheese",
+//      "Crab",
+//      "Creme_de_cacao",
+//      "Cucumber",
+//      "Egg",
+//      "Flour",
+//      "Garlic",
+//      "Grapefruit",
+//      "Grape",
+//      "Grape_juice",
+//      "Green_bean",
+//      "Haddock",
+//      "Ham",
+//      "Honey",
+//      "Ice_cream",
+//      "Kidney_bean",
+//      "Lamb",
+//      "Lemon",
+//      "Lentil",
+//      "Lettuce",
+//      "Macaroni",
+//      "Milk",
+//      "Mushroom",
+//      "Oil",
+//      "Olive",
+//      "Onion",
+//      "Orange",
+//      "Paprika",
+//      "Pasta",
+//      "Peach",
+//      "Peanut",
+//      "Pear",
+//      "Peas",
+//      "Pepper",
+//      "Pineapple",
+//      "Plum",
+//      "Pork",
+//      "Rum",
+//      "Salmon",
+//      "Salt",
+//      "Saltine_crackers",
+//      "Spaghetti",
+//      "Spinach",
+//      "Strawberries",
+//      "Sugar",
+//      "Sweet_potato",
+//      "Syrup",
+//      "Thyme",
+//      "Tomato",
+//      "Wine"
+//  };
+ 
   // General formatting panels for the window
   private JPanel allPanel; // Will contain both the top and bottom panels
   private JPanel topPanel; // Has the ingredient drop down, unit drop down, and amount text field
@@ -123,29 +136,17 @@ public class CalorieCalculatorWindow extends ToolsFrame
   
   
   // Values from the dropdowns
-  private Nutrition ingredient = null;
+  private String ingredient = null;
   private Unit unit = null;
   private Double amount = null;
   private JLabel calorieOutput; // The final calorie value
   
-  // The singleton pattern is used here to ensure only one CalorieCalculatorWindow can exist
-  private static CalorieCalculatorWindow calorieCalculatorWindow;
-  
-  public static CalorieCalculatorWindow createInstance()
-  {
-    if (calorieCalculatorWindow == null)
-    {
-      calorieCalculatorWindow = new CalorieCalculatorWindow();
-    }
-    return calorieCalculatorWindow;
-  }
-  
   /*
-   * The constructor (not finished)
+   * The constructor for the CalorieCalculatorWindow object.
    */
   private CalorieCalculatorWindow()
   {
-    super("KiLowBites Calorie Calculator");
+    super(STRINGS.getString("KiLowBites_Calorie_Calculator"));
     allPanel = new JPanel();
     allPanel.setLayout(new BoxLayout(allPanel, BoxLayout.Y_AXIS));
     
@@ -161,58 +162,65 @@ public class CalorieCalculatorWindow extends ToolsFrame
   }
   
   /**
-   * Formats the top panel and creates the ingredient, amount, and unit input display
+   * The singleton pattern is used here to ensure only one CalorieCalculatorWindow can exist.
+   * @return the instance of CalorieCalculatorWindow
+   */
+  public static CalorieCalculatorWindow createInstance()
+  {
+    if (calorieCalculatorWindow == null)
+    {
+      calorieCalculatorWindow = new CalorieCalculatorWindow();
+    }
+    return calorieCalculatorWindow;
+  }
+  
+  /**
+   * Formats the top panel and creates the ingredient, amount, and unit input display.
    */
   private void createPanelTop()
   {
     topPanel.setLayout(new FlowLayout(FlowLayout.LEFT));
     
     // Create the JLabel to denote the ingredient drop-down box
-    JLabel ingredientLabel = new JLabel("Ingredient:");
+    JLabel ingredientLabel = new JLabel(STRINGS.getString("Ingredient") + ":");
     
     // Create the ingredient drop-down box
     ingredientDropDown = new JComboBox<>(ingredients);
     ingredientDropDown.setPreferredSize(new Dimension(100, 20));
     ingredientDropDown.setMaximumSize(new Dimension(100, 20));
-    ingredientDropDown.addActionListener(new ActionListener() {
-      public void actionPerformed(ActionEvent e)
+    ingredientDropDown.addActionListener(new ActionListener()
+    {
+      public void actionPerformed(final ActionEvent e)
       {
-        ingredient = Nutrition.contains((String) ingredientDropDown.getSelectedItem());
+        ingredient = (String) ingredientDropDown.getSelectedItem();
       }
     });
     
     // Create the JLabel to denote the "amount" text field
-    JLabel amountLabel = new JLabel("Amount:");
+    JLabel amountLabel = new JLabel(STRINGS.getString("Amount") + ":");
     
     // Create the "amount" text field
     amountTextField = new JTextField();
     amountTextField.setPreferredSize(new Dimension(100, 20));
     amountTextField.setMaximumSize(new Dimension(100,20));
-    amountTextField.addActionListener(new ActionListener() {
-      // TODO amount is only updated if you click enter after entering a number. change this
-      public void actionPerformed(ActionEvent e)
+    amountTextField.addActionListener(new ActionListener()
+    {
+      public void actionPerformed(final ActionEvent e)
       {
-        try
-        {
-          amount = Double.parseDouble(amountTextField.getText());
-        }
-        catch (NumberFormatException nfe)
-        {
-          JOptionPane.showMessageDialog(null, "Must enter a valid number.");
-          amount = null;
-        }
+        updateAmount();
       }
     });
     
     // Create the JLabel to denote the unit drop-down box
-    JLabel unitLabel = new JLabel("Units:");
+    JLabel unitLabel = new JLabel(STRINGS.getString("Units") + ":");
     
     // Create the unit drop-down box
     unitDropDown = new JComboBox<>(units);
     unitDropDown.setPreferredSize(new Dimension(100, 20));
     unitDropDown.setMaximumSize(new Dimension(100, 20));
-    unitDropDown.addActionListener(new ActionListener() {
-      public void actionPerformed(ActionEvent e)
+    unitDropDown.addActionListener(new ActionListener()
+    {
+      public void actionPerformed(final ActionEvent e)
       {
         unit = Unit.contains((String) unitDropDown.getSelectedItem());
       }
@@ -234,22 +242,22 @@ public class CalorieCalculatorWindow extends ToolsFrame
   }
   
   /**
-   * Formats the bottom panel and creates the calorie output display
+   * Formats the bottom panel and creates the calorie output display.
    */
   private void createPanelBottom()
   {
     bottomPanel.setLayout(new FlowLayout(FlowLayout.LEFT));
     
-    JLabel calorieLabel = new JLabel("Calories:");
+    JLabel calorieLabel = new JLabel(STRINGS.getString("Calories") + ":");
     
-    calorieOutput = new JLabel("____________");
+    calorieOutput = new JLabel(emptyCalorieOutputText);
     
     bottomPanel.add(calorieLabel);
     bottomPanel.add(calorieOutput);
   }
   
   @Override
-  protected void onButtonClicked(ActionEvent e)
+  protected void onButtonClicked(final ActionEvent e)
   {
     String command = e.getActionCommand();
     
@@ -258,7 +266,7 @@ public class CalorieCalculatorWindow extends ToolsFrame
       ingredient = null;
       unit = null;
       amount = null;
-      calorieOutput.setText("____________");
+      calorieOutput.setText(emptyCalorieOutputText);
       
       ingredientDropDown.setSelectedIndex(0);
       unitDropDown.setSelectedIndex(0);
@@ -266,7 +274,9 @@ public class CalorieCalculatorWindow extends ToolsFrame
     }
     else if (command.equals("CALC"))
     {
-      if (ingredient == null || unit == null || amount == null)
+      updateAmount();
+      if (ingredient == null || IngredientFile.ingredients.get(ingredient)[0] == -1 || unit == null
+          || amount == null)
       {
         JOptionPane.showMessageDialog(null, "All fields must be filled to calculate.");
       }
@@ -278,7 +288,7 @@ public class CalorieCalculatorWindow extends ToolsFrame
       {
         try
         {
-          Double calories = CalorieCalculator.getCalories(ingredient.name(), amount, unit);
+          Double calories = CalorieCalculator.getCalories(ingredient, amount, unit);
           calorieOutput.setText(calories.toString());
         }
         catch (NumberFormatException nfe)
@@ -286,6 +296,22 @@ public class CalorieCalculatorWindow extends ToolsFrame
           JOptionPane.showMessageDialog(null, "Must enter a valid number.");
         }
       }
+    }
+  }
+  
+  /**
+   * Sets the amount variable to be the numerical content of the String in the amountTextField.
+   */
+  private void updateAmount()
+  {
+    try
+    {
+      amount = Double.parseDouble(amountTextField.getText());
+    }
+    catch (NumberFormatException nfe)
+    {
+      JOptionPane.showMessageDialog(null, "Must enter a valid number.");
+      amount = null;
     }
   }
 }
