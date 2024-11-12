@@ -21,7 +21,7 @@ public class GUIUtils
    *          The icon to use on the JButton
    * @return a JButton that uses the provided Icon.
    */
-  public static JButton createIconButton(ImageIcon icon)
+  public static JButton createIconButton(final ImageIcon icon)
   {
     JButton button = new JButton(icon);
     button.setBorderPainted(false);
@@ -32,6 +32,11 @@ public class GUIUtils
     return button;
   }
 
+  /**
+   * Method for return Locale of user.
+   * 
+   * @return the locale of the user with US as the default.
+   */
   public static Locale getUserLocale()
   {
     Locale defaultLocale = Locale.getDefault();
@@ -39,16 +44,12 @@ public class GUIUtils
     String countryCode = defaultLocale.getCountry();
 
     if (languageCode.equals("es") && countryCode.equals("MX"))
-    {
-      return Locale.forLanguageTag("es-MX");
-    }
+      return Locale.of("es", "MX");
 
     if (languageCode.equals("it") && countryCode.equals("IT"))
-    {
-      return Locale.forLanguageTag("it-IT");
-    }
+      return Locale.of("it", "IT");
 
-    return Locale.US;
+    return Locale.of("en", "US");
   }
 
 }
