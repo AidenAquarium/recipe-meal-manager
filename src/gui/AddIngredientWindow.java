@@ -1,0 +1,152 @@
+package gui;
+
+import java.awt.BorderLayout;
+import java.awt.Dimension;
+import java.awt.FlowLayout;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.util.Locale;
+import java.util.ResourceBundle;
+
+import javax.swing.BoxLayout;
+import javax.swing.JButton;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.JTextField;
+
+import utilities.IngredientFile;
+
+/**
+ * The window for adding an ingredient to the list of usable ingredients.
+ * 
+ * @author Patrick Jabalee-Farrell
+ * @version sprint 2
+ */
+public class AddIngredientWindow extends JFrame
+{
+  private static final long serialVersionUID = 1L;
+  
+  static final ResourceBundle STRINGS = ResourceBundle.getBundle("gui.Language.Strings");
+  static final Locale         LOCALE  = Locale.getDefault();
+  
+  private String newIngredient = ""; //going to set this to what is typed into the recipe editor initially
+  private Double calorieInfo = null;
+  private Double densityInfo = null;
+  
+  public AddIngredientWindow() {
+    initializeFrame();
+  }
+  
+  /**
+   * Puts all parts of the window together.
+   */
+  private void initializeFrame() {
+    setTitle(STRINGS.getString("Add_New_Ingredient"));
+    setSize(400, 150);
+    setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+    setLayout(new BorderLayout());
+    add(createPanel());
+  }
+  
+  /**
+   * Creates the panel with which to add all the information to.
+   */
+  private JPanel createPanel() {
+    JPanel panel = new JPanel();
+    panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS)); //the panel to be returned
+    JPanel topPanel = new JPanel(new FlowLayout(FlowLayout.CENTER)); // create the top panel with the textfields
+    JPanel bottomPanel = new JPanel(new FlowLayout(FlowLayout.CENTER)); // create the bottom panel with the add button
+    
+    //Create label for the name of the ingredient
+    JLabel name = new JLabel(STRINGS.getString("Name") + ": ");
+    
+    //Create the textfield to enter the name in
+    JTextField nameField = new JTextField(newIngredient);
+    nameField.setPreferredSize(new Dimension(60, 20));
+    nameField.setMaximumSize(new Dimension(60, 20));
+    
+    //Create the label for the calorie information
+    JLabel calories = new JLabel(STRINGS.getString("Calories") + ": ");
+    
+    //Create the textfield to enter the calorie information
+    JTextField calorieField = new JTextField();
+    calorieField.setPreferredSize(new Dimension(60, 20));
+    calorieField.setMaximumSize(new Dimension(60, 20));
+    
+    //Create the label for the density 
+    JLabel density = new JLabel(STRINGS.getString("Density") + ": ");
+    
+    //Create the textfield for the density
+    JTextField densityField = new JTextField();
+    densityField.setPreferredSize(new Dimension(60, 20));
+    densityField.setMaximumSize(new Dimension(60, 20));
+    
+    //Create the button for adding the new ingredient
+    JButton addButton = new JButton(STRINGS.getString("Add"));
+    
+    //Add an actionListener to the button
+    addButton.addActionListener(new ActionListener() 
+    {
+      public void actionPerformed(ActionEvent e) {
+        
+        String cals = calorieField.getText();
+        String dens = densityField.getText();
+        
+        //Set calorieInformation to its correct value
+        if (cals.equals("")) {
+          calorieInfo = (double) -1;
+        } else {
+          try {
+            calorieInfo = Double.parseDouble(cals);
+          } catch (NumberFormatException nfe) {
+            JOptionPane.showMessageDialog(null, STRINGS.getString("Must_enter_a_valid_number"));
+            return;
+          }
+        }
+        
+        //Set densityInfo to its correct value
+        if (dens.equals("")) {
+          densityInfo = (double) -1;
+        } else {
+          try {
+            densityInfo = Double.parseDouble(cals);
+          } catch (NumberFormatException nfe) {
+            JOptionPane.showMessageDialog(null, STRINGS.getString("Must_enter_a_valid_number"));
+            return;
+          }
+        }
+        
+        //Set the new ingredient name
+        newIngredient = nameField.getText().toUpperCase(); //Make all letters upper case
+        newIngredient = newIngredient.replace(" ", "_"); //turn all spaces to underscores
+        
+        //Add to the hashmap and close window
+        double[] info = {calorieInfo, densityInfo};
+        IngredientFile.ingredients.put(newIngredient, info);
+        dispose();
+      }
+    });
+    
+    //Add everything to the panel
+    topPanel.add(name);
+    topPanel.add(nameField);
+    topPanel.add(calories);
+    topPanel.add(calorieField);
+    topPanel.add(density);
+    topPanel.add(densityField);
+    bottomPanel.add(addButton);
+    
+    panel.add(topPanel);
+    panel.add(bottomPanel);
+    
+    return panel;
+  }
+  
+//  public static void main(String[] args) {
+//    // Create an instance of AddIngredientWindow and make it visible
+//    AddIngredientWindow window = new AddIngredientWindow();
+//    window.setVisible(true);
+//  }
+}
