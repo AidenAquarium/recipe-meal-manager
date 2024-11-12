@@ -10,6 +10,8 @@ import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
+import java.util.ResourceBundle;
 import java.util.Vector;
 
 import javax.swing.BorderFactory;
@@ -39,6 +41,8 @@ import utilities.Meal;
  */
 public class MealEditorFrame extends AbstractEditorFrame
 {
+  static final ResourceBundle STRINGS = ResourceBundle.getBundle("gui.Language.Strings");
+  static final Locale         LOCALE  = Locale.getDefault();
   private static final long serialVersionUID = 1L;
   
   /*
@@ -62,13 +66,13 @@ public class MealEditorFrame extends AbstractEditorFrame
   private final String save = "Save";
   private final String saveAs = "Save_As";
   private final String open = "Open";
-  private final String delete = "Delete";
+  private final String delete = STRINGS.getString("Delete");
   private final String add = "Add";
-  private final String noSuch = "No Such File Found";
+  private final String noSuch = STRINGS.getString("No_Such_File_Found");
   private final String rcp = "rcp";
   private final String mel = "mel";
   private final String mealFiles = ".mels";
-  
+  private final String colonStr = ": "; 
   
   /**
    * Ctor.
@@ -77,7 +81,7 @@ public class MealEditorFrame extends AbstractEditorFrame
   public MealEditorFrame() 
   {
     super(); // Call "Base Functionality"
-    setTitle("KiLowBites Meal Editor");
+    setTitle(STRINGS.getString("KiLowBites_Meal_Editor"));
 
     // Instantiate element GUI elements
     recipes = new ArrayList<Recipe>();
@@ -90,7 +94,7 @@ public class MealEditorFrame extends AbstractEditorFrame
     centerContainer.add(Box.createVerticalGlue());
     
     // Create name container
-    JLabel nameLabel = new JLabel("Name: ");
+    JLabel nameLabel = new JLabel(STRINGS.getString("Name") + colonStr);
     nameTextField = new JTextField();
     nameTextField.setPreferredSize(new Dimension(300, nameLabel.getPreferredSize().height));
     Container nameContainer = formatTextInputContainer(nameLabel, nameTextField);
@@ -138,7 +142,7 @@ public class MealEditorFrame extends AbstractEditorFrame
     Container recipeButtonContainer = new Container(); // Container formats button to the left
     recipeButtonContainer.setLayout(new FlowLayout(FlowLayout.LEFT));
     
-    JButton addRecipeButton = new JButton("Add Recipe"); // Add Recipe Button
+    JButton addRecipeButton = new JButton(STRINGS.getString("Add_Recipe")); // Add Recipe Button
     addRecipeButton.setActionCommand(add);
     addRecipeButton.addActionListener(this);
     formatButton(addRecipeButton);
@@ -217,7 +221,8 @@ public class MealEditorFrame extends AbstractEditorFrame
       invalid += "Name";
     
     if (invalid.length() != 0) 
-      JOptionPane.showMessageDialog(this, "Please Input a Valid: " + invalid);
+      JOptionPane.showMessageDialog(this, 
+            STRINGS.getString("Please_Input_a_Valid") + colonStr + invalid);
 
     return invalid.length() != 0;
   }
@@ -387,7 +392,7 @@ public class MealEditorFrame extends AbstractEditorFrame
       
       if (indices.length == 0 || items.size() == 0) 
       {
-        JOptionPane.showMessageDialog(this, "No Selected Item to Delete");
+        JOptionPane.showMessageDialog(this, STRINGS.getString("No_Selected_Item_to_Delete"));
         return;
       }
       
@@ -434,7 +439,8 @@ public class MealEditorFrame extends AbstractEditorFrame
     
     if (items.contains(parsedRecipe.getName())) 
     {
-      JOptionPane.showMessageDialog(this, "Recipe Already Inserted or Equivalent");
+      JOptionPane.showMessageDialog(this,
+            STRINGS.getString("Recipe_Already_Inserted_or_Equivalent"));
       return;
     }
     recipes.add(parsedRecipe);
