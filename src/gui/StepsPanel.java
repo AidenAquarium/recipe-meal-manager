@@ -25,9 +25,7 @@ import javax.swing.JOptionPane;
 import javax.swing.JScrollPane;
 import javax.swing.JTextField;
 
-import utilities.Ingredient;
-import utilities.Step;
-import utilities.Utensil;
+import utilities.*;
 
 /**
  * Steps Panel Used in RecipeEditor.
@@ -39,7 +37,7 @@ public class StepsPanel extends AbstractEditorPanel implements MouseListener
 {
   
   static final ResourceBundle STRINGS = ResourceBundle.getBundle("gui.Language.Strings");
-  static final Locale         LOCALE  = Locale.getDefault();
+  static final Locale         LOCALE  = GUIUtils.getUserLocale();
   
   private static final long serialVersionUID = 1L;
   

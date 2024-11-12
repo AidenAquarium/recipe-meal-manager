@@ -17,6 +17,7 @@ import javax.swing.JMenuItem;
 import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
 
+import utilities.GUIUtils;
 import utilities.IngredientFile;
 
 
@@ -29,7 +30,7 @@ import utilities.IngredientFile;
 public class MainWindow implements Runnable
 {
   static final ResourceBundle STRINGS = ResourceBundle.getBundle("gui.Language.Strings");
-  static final Locale         LOCALE  = Locale.getDefault();
+  static final Locale         LOCALE  = GUIUtils.getUserLocale();
   
   @SuppressWarnings("unused")
   private String[] args;

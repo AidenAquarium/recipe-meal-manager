@@ -19,6 +19,7 @@ import javax.swing.JOptionPane;
 import javax.swing.JScrollPane;
 import javax.swing.JTextField;
 
+import utilities.GUIUtils;
 import utilities.Utensil;
 
 /**
@@ -30,7 +31,7 @@ import utilities.Utensil;
 public class UtensilsPanel extends AbstractEditorPanel
 {
   static final ResourceBundle STRINGS = ResourceBundle.getBundle("gui.Language.Strings");
-  static final Locale         LOCALE  = Locale.getDefault();
+  static final Locale         LOCALE  = GUIUtils.getUserLocale();
   
   private static final long serialVersionUID = 1L;
   

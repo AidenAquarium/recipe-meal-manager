@@ -27,10 +27,7 @@ import javax.swing.JScrollPane;
 import javax.swing.JTextField;
 import javax.swing.filechooser.FileNameExtensionFilter;
 
-import utilities.Cuisine;
-import utilities.FileUtils;
-import utilities.Recipe;
-import utilities.Meal;
+import utilities.*;
 
 
 /**
@@ -42,7 +39,7 @@ import utilities.Meal;
 public class MealEditorFrame extends AbstractEditorFrame
 {
   static final ResourceBundle STRINGS = ResourceBundle.getBundle("gui.Language.Strings");
-  static final Locale         LOCALE  = Locale.getDefault();
+  static final Locale         LOCALE  = GUIUtils.getUserLocale();
   private static final long serialVersionUID = 1L;
   
   /*

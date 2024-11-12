@@ -15,6 +15,7 @@ import javax.swing.JPanel;
 import javax.swing.JTextField;
 
 import utilities.CalorieCalculator;
+import utilities.GUIUtils;
 import utilities.IngredientFile;
 import utilities.Unit;
 
@@ -30,7 +31,7 @@ public class CalorieCalculatorWindow extends ToolsFrame
   private static CalorieCalculatorWindow calorieCalculatorWindow;
   private static String emptyCalorieOutputText = "____________";
   static final ResourceBundle STRINGS = ResourceBundle.getBundle("gui.Language.Strings");
-  static final Locale         LOCALE  = Locale.getDefault();
+  static final Locale         LOCALE  = GUIUtils.getUserLocale();
 
   private String[] units = {"", "Pinches", 
       "Teaspoons",
