@@ -8,6 +8,7 @@ import java.awt.FlowLayout;
 import java.awt.Window;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.io.IOException;
 import java.util.List;
 
 import javax.swing.BorderFactory;
@@ -114,9 +115,25 @@ public abstract class AbstractSearchWindow extends JFrame
           return;
         } else {
           if (containsBox.getSelectedItem().equals("Yes")) {
-            //recipes = FileUtils.searchRecipe(path, ingredientField.getText(), true);
+            try
+            {
+              recipes = FileUtils.searchRecipe(path, ingredientField.getText(), true);
+            }
+            catch (IOException e1)
+            {
+              // TODO Auto-generated catch block
+              e1.printStackTrace();
+            }
           } else {
-            //recipes = FileUtils.searchRecipe(path, ingredientField.getText(), false);
+            try
+            {
+              recipes = FileUtils.searchRecipe(path, ingredientField.getText(), false);
+            }
+            catch (IOException e1)
+            {
+              // TODO Auto-generated catch block
+              e1.printStackTrace();
+            }
           }
           if (recipes == null) {
             return;
