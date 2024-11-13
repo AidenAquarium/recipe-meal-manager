@@ -189,10 +189,10 @@ public class FileUtils
     return recipes;
   }
   
-  public static List<Recipe> searchMeal(String path, String ingredient, boolean include)
+  public static List<Meal> searchMeal(String path, String ingredient, boolean include)
       throws IOException
   {
-    List<Recipe> recipes = new ArrayList<>();
+    List<Meal> meals = new ArrayList<>();
     Files.walk(Paths.get(path)).filter(Files::isRegularFile)
         .filter(file -> file.toString().endsWith(".mel")).forEach(file -> {
           try
@@ -203,7 +203,7 @@ public class FileUtils
               for (Ingredient i : recipe.getIngredients()) {
                 boolean hasIngredient = i.getName().toLowerCase().equals(ingredient.toLowerCase());
                 if (include && hasIngredient || !include && !hasIngredient) {
-                  recipes.add(recipe);
+                  meals.add(meal);
                 }
               }
             }
@@ -214,7 +214,7 @@ public class FileUtils
           }
         });
 
-    return recipes;
+    return meals;
   }
 
 }
