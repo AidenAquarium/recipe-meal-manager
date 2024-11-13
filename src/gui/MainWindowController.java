@@ -18,6 +18,8 @@ import javax.swing.filechooser.FileSystemView;
 import utilities.Cuisine;
 import utilities.FileUtils;
 
+
+
 /**
  * The controller for the main window that handles all the action listeners
  * 
@@ -40,33 +42,91 @@ public class MainWindowController implements ActionListener
   };
   FileDialog fileDialog = new FileDialog((JFrame) null); // the file dialog
 
+  
+  
+  
+  
+  /**
+   * Deals with all actions performed on the main window.
+   */
   public void actionPerformed(ActionEvent e)
   {
 
     String command = e.getActionCommand();
 
+    
+    //Deals with the exit button
     if (command.equals("EXIT"))
     {
       System.exit(0);
     }
+    
+    
+    //Deals with the recipe button
     else if (command.equals("RECIPE"))
     {
       AbstractEditorFrame recipeEditor = new RecipeEditorFrame();
       recipeEditor.setVisible(true);
     }
+    
+    
+    //Deals with the meal button
     else if (command.equals("MEAL"))
     {
       AbstractEditorFrame mealEditor = new MealEditorFrame();
       mealEditor.setVisible(true);
     }
+    
+    
+    //Deals with the recipes button
     else if (command.equals("RECIPES"))
     {
-      // Not this sprint
+      // Create a file chooser instance
+      JFileChooser directoryChooser = new JFileChooser();
+
+      // Set the file selection mode to directories only
+      directoryChooser.setFileSelectionMode(JFileChooser.DIRECTORIES_ONLY);
+
+      // Optionally, disable the selection of the 'All Files' option
+      directoryChooser.setAcceptAllFileFilterUsed(false);
+
+      // Show the dialog and wait for the user to select a directory
+      int returnValue = directoryChooser.showOpenDialog(null);
+      if (returnValue == JFileChooser.APPROVE_OPTION) {
+          File selectedDirectory = directoryChooser.getSelectedFile();
+          AbstractSearchWindow recipeWindow= new RecipeSearch(selectedDirectory.getAbsolutePath());
+          recipeWindow.setVisible(true);
+      } else {
+        JOptionPane.showMessageDialog(null, "No directory selected");
+      }
     }
+    
+    
+    //Deals with the meals button
     else if (command.equals("MEALS"))
     {
-      // Not this sprint
+      // Create a file chooser instance
+      JFileChooser directoryChooser = new JFileChooser();
+
+      // Set the file selection mode to directories only
+      directoryChooser.setFileSelectionMode(JFileChooser.DIRECTORIES_ONLY);
+
+      // Optionally, disable the selection of the 'All Files' option
+      directoryChooser.setAcceptAllFileFilterUsed(false);
+
+      // Show the dialog and wait for the user to select a directory
+      int returnValue = directoryChooser.showOpenDialog(null);
+      if (returnValue == JFileChooser.APPROVE_OPTION) {
+          File selectedDirectory = directoryChooser.getSelectedFile();
+          AbstractSearchWindow mealWindow = new MealSearch(selectedDirectory.getAbsolutePath());
+          mealWindow.setVisible(true);
+      } else {
+        JOptionPane.showMessageDialog(null, "No directory selected");
+      }
     }
+    
+    
+    //Deals with the shopping button
     else if (command.equals("SHOPPING"))
     {
       fileDialog.setFilenameFilter(fileFilter); // pass the file filter to the file dialog
@@ -95,6 +155,9 @@ public class MainWindowController implements ActionListener
         JOptionPane.showMessageDialog(null, "Invalid file");
       }
     }
+    
+    
+    //Deals with the process button
     else if (command.equals("PROCESS"))
     {
 
@@ -124,16 +187,25 @@ public class MainWindowController implements ActionListener
         JOptionPane.showMessageDialog(null, "Invalid file");
       }
     }
+    
+    
+    //Deals with the calorie calculator button
     else if (command.equals("CALCALC"))
     {
       toolsFrame = CalorieCalculatorWindow.createInstance();
       toolsFrame.setVisible(true);
     }
+    
+    
+    //Deals with the unit converter button
     else if (command.equals("UNITSCONV"))
     {
       toolsFrame = UnitConverterWindow.createInstance();
       toolsFrame.setVisible(true);
     }
+    
+    
+    //Deals with the user guide button
     else if (command.equals("USERGUIDE"))
     {
       String htmlFilePath = "User_guide_en_US.html";

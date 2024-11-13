@@ -49,7 +49,6 @@ public class AddIngredientWindow extends JFrame
   {
     setTitle(STRINGS.getString("Add_New_Ingredient"));
     setSize(400, 150);
-    setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
     setLayout(new BorderLayout());
     add(createPanel());
   }
