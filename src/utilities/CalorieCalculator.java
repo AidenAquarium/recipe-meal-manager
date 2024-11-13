@@ -31,6 +31,7 @@ public class CalorieCalculator
     {
       throw new IllegalArgumentException("Amount parameter cannot be negative");
     }
-    return UnitConversion.convert(unit, amount, Unit.GRAM, food);
+    double grams =  UnitConversion.convert(unit, amount, Unit.GRAM, food);
+    return (grams * IngredientFile.ingredients.get(food)[0]) / 100;
   }
 }

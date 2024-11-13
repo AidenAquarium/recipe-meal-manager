@@ -23,6 +23,8 @@ class RecipeTest
   
   List<Ingredient> ingredientListEmpty = new ArrayList<Ingredient>();
   List<Ingredient> ingredientList1 = new ArrayList<Ingredient>();
+  List<Ingredient> ingredientListCalTest = new ArrayList<Ingredient>();
+  
   
   Utensil utensil1 = new Utensil("spoon");
   Utensil utensil2 = new Utensil("spatula");
@@ -36,6 +38,9 @@ class RecipeTest
   Ingredient ingredient3 = new Ingredient("milk", "", 1.0, Unit.CUP);
   Ingredient ingredient4 = new Ingredient("butter", "melted", 8.0, Unit.TABLESPOONS);
   
+  Ingredient ingredientCalTest1 = new Ingredient("alcohol", "", 100.0, Unit.GRAM);
+  Ingredient ingredientCalTest2 = new Ingredient("tomato", "", 20.0, Unit.GRAM);
+  
   Step step1 = new Step(ingredient1, utensil1, "saute", "tender but not brown", 1);
   Step step2 = new Step (ingredient3, utensil3, "put", "", 2);
   Step step3 = new Step(ingredient2, utensil4, "grind", "until fine", 3);
@@ -45,6 +50,7 @@ class RecipeTest
   Recipe r1 = new Recipe();
   Recipe r2 = new Recipe("Casserole", 4, stepList1, ingredientList1, utensilList1);
   Recipe r3 = new Recipe("Pot Pie", 6, stepListOutOfOrder, ingredientList1, utensilList1);
+  Recipe r4 = new Recipe("Calorie Test", 1, stepList1, ingredientListCalTest, utensilList1);
   
   @BeforeEach
   void setup()
@@ -60,6 +66,9 @@ class RecipeTest
     ingredientList1.add(ingredient3);
     ingredientList1.add(ingredient2);
     ingredientList1.add(ingredient1);
+    
+    ingredientListCalTest.add(ingredientCalTest1);
+    ingredientListCalTest.add(ingredientCalTest2);
     
     utensilList1.add(utensil1);
     utensilList1.add(utensil2);
@@ -140,6 +149,12 @@ class RecipeTest
     
     r2.removeUtensil(utensil1);
     assertEquals(5, utensilList1.size());
+  }
+  
+  @Test
+  void testGetCalories()
+  {
+    assertEquals(120, r4.getCalories());
   }
   
   @Test
