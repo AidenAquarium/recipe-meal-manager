@@ -8,6 +8,7 @@ import java.io.IOException;
 import javax.swing.JButton;
 import javax.swing.JOptionPane;
 
+import utilities.Cuisine;
 import utilities.FileUtils;
 import utilities.Recipe;
 
@@ -66,7 +67,7 @@ public class RecipeSearch extends AbstractSearchWindow
             return;
           }
           recipesField.setText("");
-          for (Recipe recipe : recipes) {
+          for (Cuisine recipe : recipes) {
             recipesField.append(recipe.getName() + "\n");
           }
         }
