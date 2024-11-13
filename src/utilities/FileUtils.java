@@ -162,7 +162,7 @@ public class FileUtils
       return (Meal) in.readObject();
     }
   }
-  
+
   public static List<Recipe> searchRecipe(String path, String ingredient, boolean include)
       throws IOException
   {
@@ -173,9 +173,11 @@ public class FileUtils
           {
             String filePath = file.toString();
             Recipe recipe = readRecipe(filePath);
-            for (Ingredient i : recipe.getIngredients()) {
+            for (Ingredient i : recipe.getIngredients())
+            {
               boolean hasIngredient = i.getName().toLowerCase().equals(ingredient.toLowerCase());
-              if (include && hasIngredient || !include && !hasIngredient) {
+              if (include && hasIngredient || !include && !hasIngredient)
+              {
                 recipes.add(recipe);
               }
             }
@@ -188,7 +190,7 @@ public class FileUtils
 
     return recipes;
   }
-  
+
   public static List<Meal> searchMeal(String path, String ingredient, boolean include)
       throws IOException
   {
@@ -199,10 +201,13 @@ public class FileUtils
           {
             String filePath = file.toString();
             Meal meal = readMeal(filePath);
-            for (Recipe recipe : meal.getCuisines()) {
-              for (Ingredient i : recipe.getIngredients()) {
+            for (Recipe recipe : meal.getCuisines())
+            {
+              for (Ingredient i : recipe.getIngredients())
+              {
                 boolean hasIngredient = i.getName().toLowerCase().equals(ingredient.toLowerCase());
-                if (include && hasIngredient || !include && !hasIngredient) {
+                if (include && hasIngredient || !include && !hasIngredient)
+                {
                   meals.add(meal);
                 }
               }
