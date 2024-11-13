@@ -31,7 +31,7 @@ import utilities.Utensil;
 public class UtensilsPanel extends AbstractEditorPanel
 {
   static final ResourceBundle STRINGS = ResourceBundle.getBundle("gui.Language.Strings");
-  static final Locale         LOCALE  = GUIUtils.getUserLocale();
+  static final Locale         LOCALE  = Locale.getDefault();
   
   private static final long serialVersionUID = 1L;
   
