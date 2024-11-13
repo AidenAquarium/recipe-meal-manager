@@ -4,10 +4,20 @@ import javax.swing.*;
 import javax.swing.border.TitledBorder;
 import utilities.Cuisine;
 import utilities.GUIUtils;
+import utilities.Ingredient;
+import utilities.Meal;
 import utilities.Recipe;
+import utilities.Step;
+import utilities.Unit;
+import utilities.Utensil;
+
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.event.KeyAdapter;
+import java.awt.event.KeyEvent;
+import java.util.ArrayList;
+import java.util.List;
 
 public class ShoppingListViewer extends AbstractViewer
 {
@@ -23,6 +33,39 @@ public class ShoppingListViewer extends AbstractViewer
   {
     this.cuisine = cuisine;
     setup(cuisine.getName());
+  }
+
+  private void updateShoppingListTextArea(int numServes)
+  {
+    StringBuilder shoppingListText = new StringBuilder();
+    double scaleFactor = numServes / (double) cuisine.getNumServes();
+
+    if (cuisine instanceof Recipe)
+    {
+      for (Ingredient i : ((Recipe) cuisine).getIngredients())
+      {
+        double scaledAmount = i.getIngredientAmount() * scaleFactor;
+        shoppingListText.append(scaledAmount).append(" ")
+            .append(i.getUnitOfMeasurement().toString().toLowerCase()).append(" ")
+            .append(i.getDetails().isEmpty() ? "" : "(" + i.getDetails() + ") ").append(i.getName())
+            .append("\n");
+      }
+    }
+    else if (cuisine instanceof Meal)
+    {
+      for (Recipe recipe : ((Meal) cuisine).getCuisines())
+      {
+        for (Ingredient i : recipe.getIngredients())
+        {
+          double scaledAmount = i.getIngredientAmount() * scaleFactor;
+          shoppingListText.append(scaledAmount).append(" ")
+              .append(i.getUnitOfMeasurement().toString().toLowerCase()).append(" ")
+              .append(i.getDetails().isEmpty() ? "" : "(" + i.getDetails() + ") ")
+              .append(i.getName()).append("\n");
+        }
+      }
+    }
+    shoppingListTextArea.setText(shoppingListText.toString());
   }
 
   @Override
@@ -44,10 +87,51 @@ public class ShoppingListViewer extends AbstractViewer
 
     // Initialize number of people field and shopping list area
     numberOfPeopleField = new JTextField(5);
+    numberOfPeopleField.setText(cuisine.getNumServes() + "");
+
+    numberOfPeopleField.addKeyListener(new KeyAdapter() {
+      @Override
+      public void keyPressed(KeyEvent e) {
+          if (e.getKeyCode() == KeyEvent.VK_ENTER) {
+              try {
+                  int numServes = Integer.parseInt(numberOfPeopleField.getText().trim());
+                  if (numServes > 0) {
+                    updateShoppingListTextArea(numServes);
+                  }else {
+                    JOptionPane.showMessageDialog(null, "Number of people must be at least 1");
+                  }
+                  
+              } catch (NumberFormatException ex) {
+                  JOptionPane.showMessageDialog(null, "Field must be a number");
+              }
+          }
+      }
+  });
     shoppingListTextArea = new JTextArea(10, 30);
     shoppingListTextArea.setEditable(false);
 
+    String shoppingListText = "";
+    if (cuisine instanceof Recipe)
+    {
+      for (Ingredient i : ((Recipe) cuisine).getIngredients())
+      {
+        shoppingListText += i.toString() + "\n";
+      }
+    }
+    else if (cuisine instanceof Meal)
+    {
+      for (Recipe recipe : ((Meal) cuisine).getCuisines())
+      {
+        for (Ingredient i : recipe.getIngredients())
+        {
+          shoppingListText += i.toString() + "\n";
+        }
+      }
+    }
+    shoppingListTextArea.setText(shoppingListText);
+
     shoppingListScrollPane = createScrollPane(shoppingListTextArea, "Shopping List");
+    System.out.println("Working Initialize");
   }
 
   @Override
@@ -71,6 +155,7 @@ public class ShoppingListViewer extends AbstractViewer
     // Add components to main layout
     add(topPanel, BorderLayout.NORTH);
     add(shoppingListScrollPane, BorderLayout.CENTER);
+    System.out.println("Working Layout");
   }
 
   private JScrollPane createScrollPane(JTextArea textArea, String title)
@@ -86,12 +171,42 @@ public class ShoppingListViewer extends AbstractViewer
    */
   private void printShoppingList()
   {
-    // Here we can define actual printing logic
     System.out.println("Printing shopping list...");
+    //FileUtils.print(this);
   }
 
   public static void main(String[] args)
   {
-    ShoppingListViewer v = new ShoppingListViewer(new Recipe());
+    List<Step> stepListEmpty = new ArrayList<Step>();
+    List<Step> stepList1 = new ArrayList<Step>();
+    List<Step> stepListOutOfOrder = new ArrayList<Step>();
+
+    List<Utensil> utensilListEmpty = new ArrayList<Utensil>();
+    List<Utensil> utensilList1 = new ArrayList<Utensil>();
+
+    List<Ingredient> ingredientListEmpty = new ArrayList<Ingredient>();
+    List<Ingredient> ingredientList1 = new ArrayList<Ingredient>();
+
+    Utensil utensil1 = new Utensil("spoon");
+    Utensil utensil2 = new Utensil("spatula");
+    Utensil utensil3 = new Utensil("small bowl");
+    Utensil utensil4 = new Utensil("grinder");
+    Utensil utensil5 = new Utensil("ladle");
+    Utensil utensil6 = new Utensil("colander");
+
+    Ingredient ingredient1 = new Ingredient();
+    Ingredient ingredient2 = new Ingredient("cinnamon", "ground", 0.25, Unit.TEASPOONS);
+    Ingredient ingredient3 = new Ingredient("milk", "", 1.0, Unit.CUP);
+    Ingredient ingredient4 = new Ingredient("butter", "melted", 8.0, Unit.TABLESPOONS);
+
+    Step step1 = new Step(ingredient1, utensil1, "saute", "tender but not brown", 1);
+    Step step2 = new Step(ingredient3, utensil3, "put", "", 2);
+    Step step3 = new Step(ingredient2, utensil4, "grind", "until fine", 3);
+    Step step4 = new Step(utensil3, utensil5, "slap", "until satisfied", 4);
+
+    Recipe r1 = new Recipe();
+    Recipe r2 = new Recipe("Casserole", 4, stepList1, ingredientList1, utensilList1);
+    Recipe r3 = new Recipe("Pot Pie", 6, stepListOutOfOrder, ingredientList1, utensilList1);
+    ShoppingListViewer v = new ShoppingListViewer(r3);
   }
 }

@@ -2,9 +2,11 @@ package gui;
 
 import utilities.Cuisine;
 import utilities.GUIUtils;
+import utilities.Ingredient;
 import utilities.Meal;
 import utilities.Recipe;
 import utilities.Step;
+import utilities.Unit;
 import utilities.Utensil;
 
 import javax.swing.*;
@@ -12,6 +14,8 @@ import javax.swing.border.TitledBorder;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * ProcessViewer is a GUI component that displays the utensils and steps required
@@ -133,6 +137,43 @@ public class ProcessViewer extends AbstractViewer {
    */
   private void printProcess() {
     // Logic to print process goes here
+  }
+  
+  public static void main(String[] args) {
+    List<Step> stepListEmpty = new ArrayList<Step>();
+    List<Step> stepList1 = new ArrayList<Step>();
+    List<Step> stepListOutOfOrder = new ArrayList<Step>();
+
+    
+    List<Utensil> utensilListEmpty = new ArrayList<Utensil>();
+    List<Utensil> utensilList1 = new ArrayList<Utensil>();
+    
+    List<Ingredient> ingredientListEmpty = new ArrayList<Ingredient>();
+    List<Ingredient> ingredientList1 = new ArrayList<Ingredient>();
+    
+    Utensil utensil1 = new Utensil("spoon");
+    Utensil utensil2 = new Utensil("spatula");
+    Utensil utensil3 = new Utensil("small bowl");
+    Utensil utensil4 = new Utensil("grinder");
+    Utensil utensil5 = new Utensil("ladle");
+    Utensil utensil6 = new Utensil("colander");
+    
+    Ingredient ingredient1 = new Ingredient();
+    Ingredient ingredient2 = new Ingredient("cinnamon", "ground", 0.25, Unit.TEASPOONS);
+    Ingredient ingredient3 = new Ingredient("milk", "", 1.0, Unit.CUP);
+    Ingredient ingredient4 = new Ingredient("butter", "melted", 8.0, Unit.TABLESPOONS);
+    
+    Step step1 = new Step(ingredient1, utensil1, "saute", "tender but not brown", 1);
+    Step step2 = new Step (ingredient3, utensil3, "put", "", 2);
+    Step step3 = new Step(ingredient2, utensil4, "grind", "until fine", 3);
+    Step step4 = new Step (utensil3, utensil5, "slap", "until satisfied", 4);
+    
+    
+    Recipe r1 = new Recipe();
+    Recipe r2 = new Recipe("Casserole", 4, stepList1, ingredientList1, utensilList1);
+    Recipe r3 = new Recipe("Pot Pie", 6, stepListOutOfOrder, ingredientList1, utensilList1);
+    
+    ProcessViewer v = new ProcessViewer(r3);
   }
 
 }

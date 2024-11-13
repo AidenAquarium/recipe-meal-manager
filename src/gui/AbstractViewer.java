@@ -27,7 +27,6 @@ public abstract class AbstractViewer extends JFrame implements Viewer
   {
     setTitle("KiLowBites Viewer - " + title);
     setSize(500, 400);
-    setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
     setLayout(new BorderLayout());
   }
 
