@@ -163,7 +163,7 @@ public class FileUtils
     }
   }
   
-  public static List<Recipe> searchRecipe(String path, Ingredient ingredient, boolean include)
+  public static List<Recipe> searchRecipe(String path, String ingredient, boolean include)
       throws IOException
   {
     List<Recipe> recipes = new ArrayList<>();
@@ -173,10 +173,11 @@ public class FileUtils
           {
             String filePath = file.toString();
             Recipe recipe = readRecipe(filePath);
-            boolean hasIngredient = recipe.getIngredients().contains(ingredient);
-            if (include && hasIngredient || !include && !hasIngredient)
-            {
-              recipes.add(recipe);
+            for (Ingredient i : recipe.getIngredients()) {
+              boolean hasIngredient = i.getName().toLowerCase().equals(ingredient.toLowerCase());
+              if (include && hasIngredient || !include && !hasIngredient) {
+                recipes.add(recipe);
+              }
             }
           }
           catch (IOException | ClassNotFoundException e)
