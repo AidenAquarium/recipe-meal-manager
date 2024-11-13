@@ -28,7 +28,8 @@ import utilities.IngredientFile;
  */
 public class MainWindow implements Runnable
 {
-  static final Locale LOCALE = GUIUtils.getUserLocale();
+  static final boolean test = GUIUtils.getUserLocale();
+  static final Locale LOCALE = Locale.getDefault();
   static final ResourceBundle STRINGS = ResourceBundle.getBundle("gui.Language.Strings");
 
   @SuppressWarnings("unused")

@@ -31,7 +31,7 @@ public class CalorieCalculatorWindow extends ToolsFrame
   private static CalorieCalculatorWindow calorieCalculatorWindow;
   private static String emptyCalorieOutputText = "____________";
   static final ResourceBundle STRINGS = ResourceBundle.getBundle("gui.Language.Strings");
-  static final Locale         LOCALE  = GUIUtils.getUserLocale();
+  static final Locale         LOCALE  = Locale.getDefault();
 
   private String[] units = {"", "Pinches", 
       "Teaspoons",

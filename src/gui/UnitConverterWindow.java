@@ -35,7 +35,7 @@ import utilities.UnitConversion;
  */
 public class UnitConverterWindow extends ToolsFrame
 {
-  static final Locale LOCALE = GUIUtils.getUserLocale();
+  static final Locale LOCALE = Locale.getDefault();
   static final ResourceBundle STRINGS = ResourceBundle.getBundle("gui.Language.Strings");
   private static final long serialVersionUID = 1L;
 
