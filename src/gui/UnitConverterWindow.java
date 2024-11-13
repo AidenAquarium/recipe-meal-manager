@@ -43,18 +43,18 @@ public class UnitConverterWindow extends ToolsFrame
    * All the necessary units and ingredients for the drop downs.
    */
   private String[] units = {"", STRINGS.getString("Pinches"), 
-      STRINGS.getString("Teaspoons"),
-      STRINGS.getString("Tablespoons"),
-      STRINGS.getString("Fluid_ounce"),
-      STRINGS.getString("Cup"),
-      STRINGS.getString("Pint"),
-      STRINGS.getString("Quart"),
-      STRINGS.getString("Gallon"),
-      STRINGS.getString("Millileters"),
-      STRINGS.getString("Dram"),
-      STRINGS.getString("Ounce"),
-      STRINGS.getString("Pound"),
-      STRINGS.getString("Gram")};
+      "Teaspoons",
+      "Tablespoons",
+      "Fluid_ounce",
+      "Cup",
+      "Pint",
+      "Quart",
+      "Gallon",
+      "Millileters",
+      "Dram",
+      "Ounce",
+      "Pound",
+      "Gram"};
   
   private final String colonStr = ": ";
   

@@ -103,7 +103,55 @@ public abstract class AbstractSearchWindow extends JFrame
     containsBox.setPreferredSize(new Dimension(80, 30));
     containsBox.setMaximumSize(new Dimension(80, 30));
     
+<<<<<<< HEAD
     JButton search = createSearchButton();
+=======
+    //Create the search button
+    JButton search = new JButton("Search");
+    search.setPreferredSize(new Dimension(80, 30));
+    search.setMaximumSize(new Dimension(80, 30));
+    
+    //Add action listener to the search button
+    search.addActionListener(new ActionListener() {
+      public void actionPerformed(ActionEvent e) {
+        if (containsBox.getSelectedItem().equals("")) {
+          JOptionPane.showMessageDialog(null, "Must fill out everything");
+          return;
+        } else if (ingredientField.getText().equals("")) {
+          JOptionPane.showMessageDialog(null, "Must fill out everything");
+          return;
+        } else {
+          if (containsBox.getSelectedItem().equals("Yes")) {
+            try
+            {
+              recipes = FileUtils.searchRecipe(path, ingredientField.getText(), true);
+            }
+            catch (IOException e1)
+            {
+              // TODO Auto-generated catch block
+              e1.printStackTrace();
+            }
+          } else {
+            try
+            {
+              recipes = FileUtils.searchRecipe(path, ingredientField.getText(), false);
+            }
+            catch (IOException e1)
+            {
+              // TODO Auto-generated catch block
+              e1.printStackTrace();
+            }
+          }
+          if (recipes == null) {
+            return;
+          }
+          for (Recipe recipe : recipes) {
+            recipesField.append(recipe.getName() + "\n");
+          }
+        }
+      }
+    });
+>>>>>>> branch 'main' of https://github.com/bernstdh/f24team4e.git
     
     topPanel.add(ingredientLabel);
     topPanel.add(ingredientField);
