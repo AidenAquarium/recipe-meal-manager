@@ -43,21 +43,27 @@ public class GUIUtils
   /**
    * Method for return Locale of user.
    * 
-   * @return the locale of the user with US as the default.
+   * @return true
    */
-  public static Locale getUserLocale()
+  public static boolean getUserLocale()
   {
     Locale defaultLocale = Locale.getDefault();
     String languageCode = defaultLocale.getLanguage();
     String countryCode = defaultLocale.getCountry();
 
-    if (languageCode.equals("es") && countryCode.equals("MX"))
-      return Locale.of("es", "MX");
+    if (languageCode.equals("es") && countryCode.equals("MX")) {
+      Locale.setDefault(Locale.of("es", "MX"));
+      return true;
+    }
 
-    if (languageCode.equals("it") && countryCode.equals("IT"))
-      return Locale.of("it", "IT");
+    if (languageCode.equals("it") && countryCode.equals("IT")){
+      Locale.setDefault(Locale.ITALY);
+      return true;
+    }
 
-    return Locale.of("en", "US");
+    Locale.setDefault(Locale.US);
+    return true;
+    
   }
 
 }
