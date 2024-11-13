@@ -1,5 +1,16 @@
 package gui;
 
+import java.awt.Dimension;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.io.IOException;
+
+import javax.swing.JButton;
+import javax.swing.JOptionPane;
+
+import utilities.FileUtils;
+import utilities.Recipe;
+
 /**
  * Creates the search window for the recipe search.
  * 
@@ -10,7 +21,58 @@ public class RecipeSearch extends AbstractSearchWindow
 {
   private static final long serialVersionUID = 1L;
   
-  public RecipeSearch(String path) {
+  public RecipeSearch(String path) throws IOException {
     super(path, "Search for a Recipe");
+  }
+  
+  public JButton createSearchButton() {
+  //Create the search button
+    JButton search = new JButton("Search");
+    search.setPreferredSize(new Dimension(80, 30));
+    search.setMaximumSize(new Dimension(80, 30));
+    
+    //Add action listener to the search button
+    search.addActionListener(new ActionListener() {
+      public void actionPerformed(ActionEvent e) {
+        if (containsBox.getSelectedItem().equals("")) {
+          JOptionPane.showMessageDialog(null, "Must fill out everything");
+          return;
+        } else if (ingredientField.getText().equals("")) {
+          JOptionPane.showMessageDialog(null, "Must fill out everything");
+          return;
+        } else {
+          if (containsBox.getSelectedItem().equals("Yes")) {
+            try
+            {
+              recipes = FileUtils.searchRecipe(path, ingredientField.getText(), true);
+            }
+            catch (IOException e1)
+            {
+              // TODO Auto-generated catch block
+              e1.printStackTrace();
+            }
+          } else {
+            try
+            {
+              recipes = FileUtils.searchRecipe(path, ingredientField.getText(), false);
+            }
+            catch (IOException e1)
+            {
+              // TODO Auto-generated catch block
+              e1.printStackTrace();
+            }
+          }
+          if (recipes == null) {
+            return;
+          }
+          recipesField.setText("");
+          for (Recipe recipe : recipes) {
+            recipesField.append(recipe.getName() + "\n");
+          }
+        }
+      }
+    });
+    
+    return search;
   }
 }

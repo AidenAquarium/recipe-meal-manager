@@ -94,8 +94,18 @@ public class MainWindowController implements ActionListener
       int returnValue = directoryChooser.showOpenDialog(null);
       if (returnValue == JFileChooser.APPROVE_OPTION) {
           File selectedDirectory = directoryChooser.getSelectedFile();
-          AbstractSearchWindow recipeWindow= new RecipeSearch(selectedDirectory.getAbsolutePath());
-          recipeWindow.setVisible(true);
+          AbstractSearchWindow recipeWindow;
+          try
+          {
+            recipeWindow = new RecipeSearch(selectedDirectory.getAbsolutePath());
+            recipeWindow.setVisible(true);
+          }
+          catch (IOException e1)
+          {
+            // TODO Auto-generated catch block
+            e1.printStackTrace();
+          }
+          //recipeWindow.setVisible(true);
       } else {
         JOptionPane.showMessageDialog(null, "No directory selected");
       }
@@ -118,8 +128,18 @@ public class MainWindowController implements ActionListener
       int returnValue = directoryChooser.showOpenDialog(null);
       if (returnValue == JFileChooser.APPROVE_OPTION) {
           File selectedDirectory = directoryChooser.getSelectedFile();
-          AbstractSearchWindow mealWindow = new MealSearch(selectedDirectory.getAbsolutePath());
-          mealWindow.setVisible(true);
+          AbstractSearchWindow mealWindow;
+          try
+          {
+            mealWindow = new MealSearch(selectedDirectory.getAbsolutePath());
+            mealWindow.setVisible(true);
+          }
+          catch (IOException e1)
+          {
+            // TODO Auto-generated catch block
+            e1.printStackTrace();
+          }
+          //mealWindow.setVisible(true);
       } else {
         JOptionPane.showMessageDialog(null, "No directory selected");
       }

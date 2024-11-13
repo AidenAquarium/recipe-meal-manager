@@ -8,6 +8,7 @@ import java.awt.FlowLayout;
 import java.awt.Window;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.io.IOException;
 import java.util.List;
 
 import javax.swing.BorderFactory;
@@ -36,17 +37,20 @@ public abstract class AbstractSearchWindow extends JFrame
   
   private static final long serialVersionUID = 1L;
   
-  private String path;
-  private List<Recipe> recipes;
-  private JTextArea recipesField;
+  protected String path;
+  protected List<Recipe> recipes;
+  protected JTextArea recipesField;
+  protected JTextField ingredientField;
+  protected JComboBox<String> containsBox;
   
   /**
    * Basic public constructor.
    * 
    * @param path the path to the directory
    * @param title the title of the window
+   * @throws IOException 
    */
-  public AbstractSearchWindow(final String path, final String title) {
+  public AbstractSearchWindow(final String path, final String title) throws IOException {
     this.path = path;
     intializeFrame(path, title);
   }
@@ -56,8 +60,9 @@ public abstract class AbstractSearchWindow extends JFrame
    * 
    * @param path the path to the directory
    * @param title the title of the window
+   * @throws IOException 
    */
-  private void intializeFrame(final String path, final String title) {
+  private void intializeFrame(final String path, final String title) throws IOException {
     setTitle(title);
     setLayout(new BorderLayout());
     JPanel allPanel = new JPanel();
@@ -73,7 +78,7 @@ public abstract class AbstractSearchWindow extends JFrame
    * 
    * @return the top panel
    */
-  private JPanel createTopPanel() {
+  private JPanel createTopPanel() throws IOException {
     
     //Create the top panel
     JPanel topPanel = new JPanel();
@@ -83,7 +88,7 @@ public abstract class AbstractSearchWindow extends JFrame
     JLabel ingredientLabel = new JLabel("Ingredient: ");
     
     //Create the text field for the ingredient
-    JTextField ingredientField = new JTextField();
+    ingredientField = new JTextField();
     ingredientField.setPreferredSize(new Dimension(80, 30));
     ingredientField.setMaximumSize(new Dimension(80, 30));
     
@@ -91,42 +96,14 @@ public abstract class AbstractSearchWindow extends JFrame
     JLabel containsLabel = new JLabel("Contains?: ");
     
     //Create the dropdown for the contains or not contains field
-    JComboBox<String> containsBox = new JComboBox<String>();
+    containsBox = new JComboBox<String>();
     containsBox.addItem("");
     containsBox.addItem("Yes");
     containsBox.addItem("No");
     containsBox.setPreferredSize(new Dimension(80, 30));
     containsBox.setMaximumSize(new Dimension(80, 30));
     
-    //Create the search button
-    JButton search = new JButton("Search");
-    search.setPreferredSize(new Dimension(80, 30));
-    search.setMaximumSize(new Dimension(80, 30));
-    
-    //Add action listener to the search button
-    search.addActionListener(new ActionListener() {
-      public void actionPerformed(ActionEvent e) {
-        if (containsBox.getSelectedItem().equals("")) {
-          JOptionPane.showMessageDialog(null, "Must fill out everything");
-          return;
-        } else if (ingredientField.getText().equals("")) {
-          JOptionPane.showMessageDialog(null, "Must fill out everything");
-          return;
-        } else {
-          if (containsBox.getSelectedItem().equals("Yes")) {
-            //recipes = FileUtils.searchRecipe(path, ingredientField.getText(), true);
-          } else {
-            //recipes = FileUtils.searchRecipe(path, ingredientField.getText(), false);
-          }
-          if (recipes == null) {
-            return;
-          }
-          for (Recipe recipe : recipes) {
-            recipesField.append(recipe.getName() + "\n");
-          }
-        }
-      }
-    });
+    JButton search = createSearchButton();
     
     topPanel.add(ingredientLabel);
     topPanel.add(ingredientField);
@@ -158,5 +135,7 @@ public abstract class AbstractSearchWindow extends JFrame
     //return the bottom panel
     return bottomPanel;
   }
+  
+  public abstract JButton createSearchButton();
   
 }
