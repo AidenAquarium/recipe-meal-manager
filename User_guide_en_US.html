@@ -4,5 +4,201 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>User Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            line-height: 1.6;
+            background-color: #f4f4f9;
+            color: #333;
+            padding: 20px;
+        }
+
+        header, nav, main, footer {
+            max-width: 3000px;
+            margin: 100px;
+        }
+
+        header {
+            padding: 10px 0;
+            text-align: center;
+        }
+
+        nav {
+            margin: 20px 0;
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: space-around;
+            list-style-type: none;
+            background: #333;
+            padding: 10px;
+            border-radius: 5px;
+        }
+
+        nav ul li {
+            margin: 0 10px;
+        }
+
+        nav ul li a {
+            color: #fff;
+            text-decoration: none;
+        }
+
+        section {
+            margin-bottom: 30px;
+        }
+
+        h1, h2 {
+            color: #333;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9em;
+            color: #555;
+        }
+
+    </style>
 </head>
+<body>
+
+    <header>
+        <h1>User Guide for KiloBites</h1>
+        <p>Your comprehensive guide to using KiloBites effectively.</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#introduction">Introduction</a></li>
+            <li><a href="#getting-started">Getting Started</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section id="introduction">
+            <h2>Introduction</h2>
+            <p>Welcome to the KiLowBites User Guide! This guide provides all the information you need to get started with KiLowBites, understand its features, and troubleshoot common issues.</p>
+        </section>
+
+        <section id="getting-started">
+            <h2>Getting Started</h2>
+            <p>This section covers the basics of the Main Window.</p>
+            <ul>
+				<img src="src/gui/Language/User_Guide_Screen_Shots/mainwindowss.png" alt="Main Window Screen Shot">
+                <li><strong>File:</strong> Exit Closes the Program.</li>
+                <li><strong>Edit:</strong>  <a href="#recipeEditor">Recipe</a> Allows you to re-edit or create a new recipe and <a href="#mealeditor">Meal</a> does the same thing but for Meals.</li>
+                <li><strong><a href="#searcher">Search</a>:</strong> Recipe Allows you to search for a certain recipe and Meal does the same thing but for Meals.</li>
+                <li><strong>View:</strong> <a href="#shoppinglistviewer">Shopping List</a> Allows you to create a shopping list for a list of Meals and Recipes and the <a href="#processviewer">Process</a> allows you to look at a Meal or Recipe.</li>
+                <li><strong>Tools:</strong> <a href="#calorieconverter">Calorie Converter</a> Allows you to calculate how many calories are in a certain food and <a href="#unitconverter">UnitConverter</a> Allow you to convert into different Units.</li>
+                <li><strong>Help:</strong> User Guide opens this document.</li>
+            </ul>
+        </section>
+
+        <section id="recipeeditor">
+            <h2>Recipe Editor</h2>
+            <p>In this section, we provide step-by-step guides for Recipe Editing:</p>
+            <ul>
+                <li><strong>Top Left Buttons:</strong> They are New, Open, Save, Save As, and Close respectfully and each doing there name.</li>
+                <li><strong>Name and Severs:</strong> This is where you input the Name of recipe and amount of people it serves.</li>
+                <li><strong>Utensils:</strong> You can add utensils to the recipe. There is also a delete feature.</li>
+                <li><strong>Ingredients:</strong> You can add ingredients to the recipe. There is also a delete feature.</li>
+                <li><strong>Steps:</strong> You can add steps to the recipe. There is also a delete feature and a swapping feature with the up and down arrows on the left if you would like to reorder the steps.</li>
+            </ul>
+        </section>
+
+        <section id="mealeditor">
+          <h2>Meal Editor</h2>
+          <p>In this section, we provide step-by-step guides for Meal Editing:</p>
+          <ul>
+              <li><strong>Top Left Buttons:</strong> They are New, Open, Save, Save As, and Close respectfully and each doing there name.</li>
+              <li><strong>Recipe Adding:</strong> You add recipes with the add recipe button. Though you cannot add duplicate recipes.</li>
+          </ul>
+        </section>
+
+        <section id="searcher">
+          <h2>Recipe/Meal Searching</h2>
+          <p>In this section, we provide step-by-step guides for Searching:</p>
+          <ul>
+              <li><strong>Feature 1:</strong> How to use Feature 1 effectively.DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO</li><!--need to finish after functionality is finished-->
+              <li><strong>Feature 2:</strong> Step-by-step guide to setting up Feature 2.</li>
+              <li><strong>Feature 3:</strong> Tips and tricks for Feature 3.</li>
+          </ul>
+        </section>
+
+        <section id="shoppinglistviewer">
+          <h2>Shopping List Viewer</h2>
+          <p>In this section, we provide step-by-step guides for the Shopping List Viewer:</p>
+          <ul>
+              <li><strong>File Open:</strong> First when the menu item is selected it will pop up with a file hub this is where the you pick the recipe or meal that you would like to see the shopping list for.</li>
+              <li><strong>Number of People:</strong> Select the amount of people that you will be serving and it will calculate the amount of ingredients needed.</li>
+              <li><strong>Print Button:</strong> Pressing this button will allow you to print the recipe or meal that you have selected.</li>
+              <li><strong>List:</strong> It then lists out the things that you need to buy for that selected meal or recipe.</li>
+          </ul>
+        </section>
+
+        <section id="processviewer">
+          <h2>Process Viewer</h2>
+          <p>In this section, we provide step-by-step guides for the Process Viewer:</p>
+          <ul>
+            <li><strong>File Open:</strong> First when the menu item is selected it will pop up with a file hub this is where the you pick the recipe or meal that you would like to see the shopping list for.</li>
+            <li><strong>Print Button:</strong> Pressing this button will allow you to print the recipe or meal that you have selected.</li>
+            <li><strong>Utensils and Steps:</strong> Below is the utensils and steps that you created for the selected recipe.</li>
+          </ul>
+        </section>
+
+        <section id="calorieconverter">
+          <h2>Calorie Converter</h2>
+          <p>In this section, we provide step-by-step guides for the Calorie Converter:</p>
+          <ul>
+              <li><strong>Top Left Buttons:</strong> These are the calculate and reset buttons respectfully.</li>
+              <li><strong>Inputs:</strong> Ingredient, Amount, and Units are where you input those specific information for the calculations make sure to input them all before converting.</li>
+              <li><strong>Output:</strong> Once the input fields are full and the calculate button is clicked then the answer will show up next to Calories.</li>
+          </ul>
+        </section>
+
+        <section id="unitconverter">
+          <h2>Unit Converter</h2>
+          <p>In this section, we provide step-by-step guides for Unit Conversion:</p>
+          <ul>
+            <li><strong>Top Left Buttons:</strong> These are the calculate and reset buttons respectfully.</li>
+            <li><strong>Inputs:</strong> From Units, To Units, and From Amount are where you input those specific information. Ingredient is only needed when going from a weight to volume unit or vice versa</li>
+            <li><strong>Output:</strong> Once the needed input fields are full and the calculate button is clicked then the answer will show up next to To Amount.</li>
+          </ul>
+      </section>
+
+        <section id="faq">
+            <h2>Frequently Asked Questions (FAQ)</h2>
+            <p>Find answers to common questions:</p>
+            <dl>
+                <dt>Question 1: How do I cook?</dt>
+                <dd>Answer: Just lock in brother.</dd>
+                <dt>Question 2: What do I do if I lost the file of a saved recipe?</dt>
+                <dd>Answer: Unlucky.</dd>
+            </dl>
+        </section>
+
+        <section id="contact">
+            <h2>Contact Us</h2>
+            <p>If you need further assistance, please contact our support team.</p>
+            <ul>
+                <li><strong>Email:</strong> support@kilowbites.com</li>
+                <li><strong>Phone:</strong> +1-800-KiLowBites</li>
+            </ul>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 KitchIntel.</p>
+    </footer>
+</body>
 </html>
