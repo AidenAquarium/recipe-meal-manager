@@ -51,19 +51,21 @@ public class GUIUtils
     String languageCode = defaultLocale.getLanguage();
     String countryCode = defaultLocale.getCountry();
 
-    if (languageCode.equals("es") && countryCode.equals("MX")) {
+    if (languageCode.equals("es") && countryCode.equals("MX"))
+    {
       Locale.setDefault(Locale.of("es", "MX"));
       return true;
     }
 
-    if (languageCode.equals("it") && countryCode.equals("IT")){
+    if (languageCode.equals("it") && countryCode.equals("IT"))
+    {
       Locale.setDefault(Locale.ITALY);
       return true;
     }
 
     Locale.setDefault(Locale.US);
     return true;
-    
+
   }
 
 }

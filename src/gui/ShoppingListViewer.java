@@ -16,6 +16,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
+import java.text.DecimalFormat;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -35,17 +36,20 @@ public class ShoppingListViewer extends AbstractViewer
     setup(cuisine.getName());
   }
 
+  // TODO: Handle location and prices
   private void updateShoppingListTextArea(int numServes)
   {
     StringBuilder shoppingListText = new StringBuilder();
     double scaleFactor = numServes / (double) cuisine.getNumServes();
 
+    DecimalFormat numberFormat = new DecimalFormat("#.00");
+
     if (cuisine instanceof Recipe)
     {
       for (Ingredient i : ((Recipe) cuisine).getIngredients())
       {
-        double scaledAmount = i.getIngredientAmount() * scaleFactor;
-        shoppingListText.append(scaledAmount).append(" ")
+        Double scaledAmount = i.getIngredientAmount() * scaleFactor;
+        shoppingListText.append(numberFormat.format(scaledAmount)).append(" ")
             .append(i.getUnitOfMeasurement().toString().toLowerCase()).append(" ")
             .append(i.getDetails().isEmpty() ? "" : "(" + i.getDetails() + ") ").append(i.getName())
             .append("\n");
@@ -89,24 +93,33 @@ public class ShoppingListViewer extends AbstractViewer
     numberOfPeopleField = new JTextField(5);
     numberOfPeopleField.setText(cuisine.getNumServes() + "");
 
-    numberOfPeopleField.addKeyListener(new KeyAdapter() {
+    numberOfPeopleField.addKeyListener(new KeyAdapter()
+    {
       @Override
-      public void keyPressed(KeyEvent e) {
-          if (e.getKeyCode() == KeyEvent.VK_ENTER) {
-              try {
-                  int numServes = Integer.parseInt(numberOfPeopleField.getText().trim());
-                  if (numServes > 0) {
-                    updateShoppingListTextArea(numServes);
-                  }else {
-                    JOptionPane.showMessageDialog(null, "Number of people must be at least 1");
-                  }
-                  
-              } catch (NumberFormatException ex) {
-                  JOptionPane.showMessageDialog(null, "Field must be a number");
-              }
+      public void keyPressed(KeyEvent e)
+      {
+        if (e.getKeyCode() == KeyEvent.VK_ENTER)
+        {
+          try
+          {
+            int numServes = Integer.parseInt(numberOfPeopleField.getText().trim());
+            if (numServes > 0)
+            {
+              updateShoppingListTextArea(numServes);
+            }
+            else
+            {
+              JOptionPane.showMessageDialog(null, "Number of people must be at least 1");
+            }
+
           }
+          catch (NumberFormatException ex)
+          {
+            JOptionPane.showMessageDialog(null, "Field must be a number");
+          }
+        }
       }
-  });
+    });
     shoppingListTextArea = new JTextArea(10, 30);
     shoppingListTextArea.setEditable(false);
 
@@ -172,7 +185,7 @@ public class ShoppingListViewer extends AbstractViewer
   private void printShoppingList()
   {
     System.out.println("Printing shopping list...");
-    //FileUtils.print(this);
+    // FileUtils.print(this);
   }
 
   public static void main(String[] args)
