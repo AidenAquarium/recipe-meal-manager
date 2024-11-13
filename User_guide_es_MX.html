@@ -1,8 +1,204 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>User Guide but Spanish</title>
+    <title>Guía del Usuario</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            line-height: 1.6;
+            background-color: #f4f4f9;
+            color: #333;
+            padding: 20px;
+        }
+
+        header, nav, main, footer {
+            max-width: 3000px;
+            margin: 100px;
+        }
+
+        header {
+            padding: 10px 0;
+            text-align: center;
+        }
+
+        nav {
+            margin: 20px 0;
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: space-around;
+            list-style-type: none;
+            background: #333;
+            padding: 10px;
+            border-radius: 5px;
+        }
+
+        nav ul li {
+            margin: 0 10px;
+        }
+
+        nav ul li a {
+            color: #fff;
+            text-decoration: none;
+        }
+
+        section {
+            margin-bottom: 30px;
+        }
+
+        h1, h2 {
+            color: #333;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9em;
+            color: #555;
+        }
+
+    </style>
 </head>
+<body>
+
+    <header>
+        <h1>Guía del Usuario de KiloBites</h1>
+        <p>Tu guía completa para usar KiloBites eficazmente.</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#introduction">Introducción</a></li>
+            <li><a href="#getting-started">Primeros Pasos</a></li>
+            <li><a href="#faq">Preguntas Frecuentes</a></li>
+            <li><a href="#contact">Contacto</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section id="introduction">
+            <h2>Introducción</h2>
+            <p>¡Bienvenido a la Guía del Usuario de KiLowBites! Esta guía proporciona toda la información que necesitas para empezar con KiLowBites, entender sus funciones y resolver problemas comunes.</p>
+        </section>
+
+        <section id="getting-started">
+            <h2>Primeros Pasos</h2>
+            <p>Esta sección cubre los aspectos básicos de la ventana principal.</p>
+            <ul>
+                <li><strong>Archivo:</strong> Salir Cierra el programa.</li>
+                <li><strong>Editar:</strong> <a href="#recipeEditor">Receta</a> te permite re-editar o crear una nueva receta y <a href="#mealeditor">Comida</a> hace lo mismo para comidas.</li>
+                <li><strong><a href="#searcher">Buscar</a>:</strong> Receta te permite buscar una receta específica y Comida hace lo mismo para comidas.</li>
+                <li><strong>Ver:</strong> <a href="#shoppinglistviewer">Lista de Compras</a> te permite crear una lista de compras para una lista de comidas y recetas y el <a href="#processviewer">Proceso</a> te permite ver una comida o receta.</li>
+                <li><strong>Herramientas:</strong> <a href="#calorieconverter">Convertidor de Calorías</a> te permite calcular cuántas calorías tiene un alimento específico y <a href="#unitconverter">Convertidor de Unidades</a> permite convertir entre diferentes unidades.</li>
+                <li><strong>Ayuda:</strong> La Guía del Usuario abre este documento.</li>
+            </ul>
+        </section>
+
+        <section id="recipeeditor">
+            <h2>Editor de Recetas</h2>
+            <p>En esta sección, proporcionamos guías paso a paso para editar recetas:</p>
+            <ul>
+                <li><strong>Botones en la Esquina Superior Izquierda:</strong> Son Nuevo, Abrir, Guardar, Guardar Como, y Cerrar, cada uno hace lo que indica su nombre.</li>
+                <li><strong>Nombre y Porciones:</strong> Aquí ingresas el nombre de la receta y la cantidad de personas que sirve.</li>
+                <li><strong>Utensilios:</strong> Puedes agregar utensilios a la receta. También hay una función para eliminar.</li>
+                <li><strong>Ingredientes:</strong> Puedes agregar ingredientes a la receta. También hay una función para eliminar.</li>
+                <li><strong>Pasos:</strong> Puedes agregar pasos a la receta. También hay una función para eliminar y una función de intercambio con las flechas hacia arriba y hacia abajo si deseas reordenar los pasos.</li>
+            </ul>
+        </section>
+
+        <section id="mealeditor">
+          <h2>Editor de Comidas</h2>
+          <p>En esta sección, proporcionamos guías paso a paso para editar comidas:</p>
+          <ul>
+              <li><strong>Botones en la Esquina Superior Izquierda:</strong> Son Nuevo, Abrir, Guardar, Guardar Como, y Cerrar, cada uno hace lo que indica su nombre.</li>
+              <li><strong>Añadir Receta:</strong> Añades recetas con el botón de añadir receta. No puedes añadir recetas duplicadas.</li>
+          </ul>
+        </section>
+
+        <section id="searcher">
+          <h2>Búsqueda de Recetas/Comidas</h2>
+          <p>En esta sección, proporcionamos guías paso a paso para la búsqueda:</p>
+          <ul>
+			  <li><strong>Abrir Archivo:</strong> Cuando se selecciona el elemento del menú, aparecerá un explorador de archivos donde seleccionas el directorio en el que deseas buscar.</li>
+              <li><strong>Ingrediente:</strong> Escribe el ingrediente que deseas buscar. Asegúrate de escribirlo correctamente.</li>
+			  <li><strong>Contiene:</strong> Aquí decides si permitir o excluir ese ingrediente. Si permites, solo aparecerán recetas con ese ingrediente, y viceversa si excluyes.</li>
+			  <li><strong>Buscar:</strong> Presiona el botón de buscar y todas las recetas según tus entradas aparecerán.</li>
+          </ul>
+        </section>
+
+        <section id="shoppinglistviewer">
+          <h2>Visor de Lista de Compras</h2>
+          <p>En esta sección, proporcionamos guías paso a paso para el visor de la lista de compras:</p>
+          <ul>
+              <li><strong>Abrir Archivo:</strong> Cuando se selecciona el elemento del menú, aparecerá un explorador de archivos donde seleccionas la receta o comida que deseas ver en la lista de compras.</li>
+              <li><strong>Número de Personas:</strong> Selecciona la cantidad de personas a las que servirás y calculará la cantidad de ingredientes necesarios.</li>
+              <li><strong>Botón de Imprimir:</strong> Presionar este botón te permitirá imprimir la receta o comida seleccionada.</li>
+              <li><strong>Lista:</strong> Luego se enumeran las cosas que necesitas comprar para esa comida o receta seleccionada.</li>
+          </ul>
+        </section>
+
+        <section id="processviewer">
+          <h2>Visor de Procesos</h2>
+          <p>En esta sección, proporcionamos guías paso a paso para el visor de procesos:</p>
+          <ul>
+            <li><strong>Abrir Archivo:</strong> Al seleccionar el elemento del menú, aparecerá un explorador de archivos donde seleccionas la receta o comida que deseas ver.</li>
+            <li><strong>Botón de Imprimir:</strong> Presionando este botón te permitirá imprimir la receta o comida seleccionada.</li>
+            <li><strong>Utensilios y Pasos:</strong> A continuación se encuentran los utensilios y pasos que creaste para la receta seleccionada.</li>
+          </ul>
+        </section>
+
+        <section id="calorieconverter">
+          <h2>Convertidor de Calorías</h2>
+          <p>En esta sección, proporcionamos guías paso a paso para el convertidor de calorías:</p>
+          <ul>
+              <li><strong>Botones en la Esquina Superior Izquierda:</strong> Estos son los botones de calcular y reiniciar, respectivamente.</li>
+              <li><strong>Entradas:</strong> Ingrediente, Cantidad y Unidades son los campos donde ingresas la información específica para los cálculos. Asegúrate de ingresar todo antes de convertir.</li>
+              <li><strong>Salida:</strong> Una vez que los campos de entrada están completos y el botón de calcular es presionado, la respuesta aparecerá junto a Calorías.</li>
+          </ul>
+        </section>
+
+        <section id="unitconverter">
+          <h2>Convertidor de Unidades</h2>
+          <p>En esta sección, proporcionamos guías paso a paso para la conversión de unidades:</p>
+          <ul>
+            <li><strong>Botones en la Esquina Superior Izquierda:</strong> Estos son los botones de calcular y reiniciar, respectivamente.</li>
+            <li><strong>Entradas:</strong> Unidades de Origen, Unidades de Destino y Cantidad de Origen son los campos donde ingresas esa información específica. El ingrediente solo es necesario al convertir de peso a volumen o viceversa.</li>
+            <li><strong>Salida:</strong> Una vez que los campos necesarios están completos y el botón de calcular es presionado, la respuesta aparecerá junto a Cantidad de Destino.</li>
+          </ul>
+      </section>
+
+        <section id="faq">
+            <h2>Preguntas Frecuentes (FAQ)</h2>
+            <p>Encuentra respuestas a preguntas comunes:</p>
+            <dl>
+                <dt>Pregunta 1: ¿Cómo cocino?</dt>
+                <dd>Respuesta: Solo enfócate.</dd>
+                <dt>Pregunta 2: ¿Qué hago si perdí el archivo de una receta guardada?</dt>
+                <dd>Respuesta: Mala suerte.</dd>
+            </dl>
+        </section>
+
+        <section id="contact">
+            <h2>Contáctanos</h2>
+            <p>Si necesitas más ayuda, contacta a nuestro equipo de soporte.</p>
+            <ul>
+                <li><strong>Email:</strong> support@kilowbites.com</li>
+                <li><strong>Teléfono:</strong> +1-800-KiLowBites</li>
+            </ul>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 KitchIntel.</p>
+    </footer>
+</body>
 </html>
