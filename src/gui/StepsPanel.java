@@ -572,7 +572,7 @@ public class StepsPanel extends AbstractEditorPanel implements MouseListener
     if (invalid.length() != 0) 
     {
       JOptionPane.showMessageDialog(this, 
-            STRINGS.getString("Please Input Values in") + colonspace + invalid);
+            STRINGS.getString("Please_Input_Values_in") + colonspace + invalid);
       return invalid.length() != 0;
     }
     return invalid.length() != 0;

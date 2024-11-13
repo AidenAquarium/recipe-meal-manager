@@ -190,7 +190,7 @@ public class UtensilsPanel extends AbstractEditorPanel
       
       if (items.contains(details + spaceStr + name)) 
       {
-        JOptionPane.showMessageDialog(this, STRINGS.getString("Item_already_inserted"));
+        JOptionPane.showMessageDialog(this, STRINGS.getString("Item_Already_Inserted"));
         return;
       }
       
