@@ -188,10 +188,6 @@ public class MainWindow implements Runnable
     JMenuItem userGuide = new JMenuItem(STRINGS.getString("User_Guide"));
     // The UnitsConverterWindow is opened
 
-    // adds action listener to calorieCalc
-    // calorieCalc.setActionCommand("CALCALC"); LATER
-    // calorieCalc.addActionListener(control); SPRINT
-
     // adds action listener to unitsConv
     userGuide.setActionCommand("USERGUIDE");
     userGuide.addActionListener(control);

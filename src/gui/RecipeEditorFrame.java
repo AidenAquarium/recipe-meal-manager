@@ -108,7 +108,7 @@ public class RecipeEditorFrame extends AbstractEditorFrame
     
     
     // Creates Steps Panel
-    stepsPanel = new StepsPanel(getPreferredSize());
+    stepsPanel = new StepsPanel(getPreferredSize(), this);
     centerContainer.add(stepsPanel);
 
     // allContainer sides formatting
@@ -276,20 +276,13 @@ public class RecipeEditorFrame extends AbstractEditorFrame
     try
     {
       FileUtils.save(path, saveRecipe);
+      deactivateButtons();
     }
     catch (IOException e)
     {
       // Shouldnt happen
       System.out.println(STRINGS.getString("Fail"));
     }
-  }
-  
-  /**
-   * Updates the saved states in all the panels.
-   */
-  private void updateSavedStates()
-  {
-    
   }
   
   @Override
@@ -315,6 +308,7 @@ public class RecipeEditorFrame extends AbstractEditorFrame
     {
       FileUtils.read(path);
       saveCurrent(path);
+      deactivateButtons();
     }
     catch (IOException | ClassNotFoundException e)
     {
@@ -410,6 +404,7 @@ public class RecipeEditorFrame extends AbstractEditorFrame
     } else if(command.equals(open)) 
     {
       open();
+      newButton.setEnabled(true);
     } else if (command.equals(save)) 
     {
       save();
@@ -424,9 +419,8 @@ public class RecipeEditorFrame extends AbstractEditorFrame
    */
   public void add() 
   {
-    //TODO
-    RecipeEditorFrame ref = new RecipeEditorFrame();
-    ref.setVisible(true);
+    reset();
+    deactivateButtons();
   }
   
   /**
@@ -457,5 +451,46 @@ public class RecipeEditorFrame extends AbstractEditorFrame
   public StepsPanel getStepsPanel() 
   {
     return stepsPanel;
+  }
+  /**
+   * Adds an ingredient into the editor frame.
+   * 
+   * @param ingredient Ingredient to be added
+   */
+  public void addIngredient(final Ingredient ingredient) 
+  {
+    getIngredientPanel().addItem(ingredient);
+    if (!getIngredientPanel().getSavedState()) 
+      activateButtons();
+  }
+  
+  /**
+   * Adds a utensil into the editor frame.
+   * 
+   * @param utensil Utensil to be added
+   */
+  public void addUtensil(final Utensil utensil) 
+  {
+    getUtensilsPanel().addItem(utensil);
+    if (!getUtensilsPanel().getSavedState())
+      activateButtons();
+  }
+  
+  /**
+   * Adds a Step into the editor frame.
+   * 
+   * @param sourceUtensil
+   * @param destinationUtensil
+   * @param action
+   * @param details
+   */
+  public void addStep(final Utensil sourceUtensil, final Utensil destinationUtensil,
+      final String action, final String details) 
+  {
+    getStepsPanel().addItem(sourceUtensil, destinationUtensil,   
+        action, details);
+    
+    if (!getStepsPanel().getSavedState())
+      activateButtons();
   }
 }

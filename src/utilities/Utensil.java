@@ -10,7 +10,7 @@ import java.util.ArrayList;
  * @author Griffin Mahoney
  * @version Sprint 1
  */
-public class Utensil implements Serializable
+public class Utensil implements Serializable, Comparable<Object>
 {
   private static final long serialVersionUID = 1L;
   private String name;
@@ -160,10 +160,10 @@ public class Utensil implements Serializable
     {
       if (i < otherCast.getName().length()
           && name.charAt(i) > otherCast.getName().charAt(i)) 
-        return -1;
+        return 1;
       else if (i < otherCast.getName().length()
           && name.charAt(i) < otherCast.getName().charAt(i)) 
-        return 1;
+        return -1;
     }
     
     /*
@@ -171,9 +171,9 @@ public class Utensil implements Serializable
      */
     int returnInt = 0;
     if (name.length() > otherCast.getName().length()) 
-      returnInt = 1;
-    else if (name.length() < otherCast.getName().length())
       returnInt = -1;
+    else if (name.length() < otherCast.getName().length())
+      returnInt = 1;
     
     return returnInt;
   }

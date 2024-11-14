@@ -58,6 +58,8 @@ public class StepsPanel extends AbstractEditorPanel implements MouseListener
   ArrayList<Utensil> utensils;
   ArrayList<Step> steps;
   
+  private RecipeEditorFrame frame;
+  
   /*
    * Command Strings
    */
@@ -90,9 +92,11 @@ public class StepsPanel extends AbstractEditorPanel implements MouseListener
    * Constructs a StepsPanel.
    * 
    * @param frameDimension dimension of the frame its getting added to.
+   * @param frame frame this panel is on
    */
-  public StepsPanel(final Dimension frameDimension) 
+  public StepsPanel(final Dimension frameDimension, final RecipeEditorFrame frame) 
   {
+    this.frame = frame;
     
     utensils = new ArrayList<Utensil>();
     steps = new ArrayList<Step>();
@@ -256,6 +260,7 @@ public class StepsPanel extends AbstractEditorPanel implements MouseListener
   {
     stepsUtensilCombo.removeItem(utensil);
     stepsOnCombo.removeItem(utensil);
+    frame.activateButtons();
     stepsUtensilCombo.updateUI();
   }
   
@@ -374,7 +379,6 @@ public class StepsPanel extends AbstractEditorPanel implements MouseListener
         return;
       }
       
-      addItem(sourceUtensil, destinationUtensil, action, details);
       stepsAdd();
     } else if (command.equals(deleteStr)) 
     {
@@ -471,7 +475,7 @@ public class StepsPanel extends AbstractEditorPanel implements MouseListener
     }
     
     // Add Item
-    addItem(sourceUtensil, destinationUtensil, action, details);
+    frame.addStep(sourceUtensil, destinationUtensil, action, details);
   }
 
   /**
@@ -488,9 +492,6 @@ public class StepsPanel extends AbstractEditorPanel implements MouseListener
     
     String contents = space + thecontentsoftheStr + space;    
     String stepsStrTemp = "";
-    
-    if (testInvalid())
-      return;
     
     if (sourceUtensil.toString().equals(destinationUtensil.toString())) 
     {
@@ -512,7 +513,6 @@ public class StepsPanel extends AbstractEditorPanel implements MouseListener
     
     steps.add(addedStep);
     items.add(stepsStrTemp);
-    items.add(stepsStr);
     itemsList.setSelectedValue(null, getFocusTraversalKeysEnabled());
     reset();
     itemsList.updateUI();
@@ -545,6 +545,7 @@ public class StepsPanel extends AbstractEditorPanel implements MouseListener
     
     itemsList.setSelectedIndex(0);
     itemsList.updateUI();
+    frame.activateButtons();
   }
   
   private boolean testInvalid()
@@ -572,7 +573,7 @@ public class StepsPanel extends AbstractEditorPanel implements MouseListener
     if (invalid.length() != 0) 
     {
       JOptionPane.showMessageDialog(this, 
-            STRINGS.getString("Please Input Values in") + colonspace + invalid);
+            STRINGS.getString("Please_Input_Values_in") + colonspace + invalid);
       return invalid.length() != 0;
     }
     return invalid.length() != 0;

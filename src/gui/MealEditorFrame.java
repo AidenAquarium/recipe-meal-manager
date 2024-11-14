@@ -389,7 +389,7 @@ public class MealEditorFrame extends AbstractEditorFrame
       
       if (indices.length == 0 || items.size() == 0) 
       {
-        JOptionPane.showMessageDialog(this, STRINGS.getString("No_Selected_Item_to_Delete"));
+        JOptionPane.showMessageDialog(this, STRINGS.getString("No_Selected_Items_to_Delete"));
         return;
       }
       

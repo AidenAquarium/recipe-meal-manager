@@ -6,6 +6,8 @@ import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.event.ActionEvent;
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 import java.util.Locale;
 import java.util.ResourceBundle;
 import java.util.Vector;
@@ -190,11 +192,11 @@ public class UtensilsPanel extends AbstractEditorPanel
       
       if (items.contains(details + spaceStr + name)) 
       {
-        JOptionPane.showMessageDialog(this, STRINGS.getString("Item_already_inserted"));
+        JOptionPane.showMessageDialog(this, STRINGS.getString("Item_Already_Inserted"));
         return;
       }
       
-      addItem(new Utensil(name, details));
+      frame.addUtensil(new Utensil(name, details));
     } else if (command.equals(deleteStr)) 
     {
       deleteItems();
@@ -228,6 +230,7 @@ public class UtensilsPanel extends AbstractEditorPanel
     itemsList.setSelectedIndex(0);
     itemsList.updateUI();
     
+    frame.activateButtons();
     setSavedState(false);
   }
   
@@ -237,15 +240,20 @@ public class UtensilsPanel extends AbstractEditorPanel
    * @param utensil
    */
   public void addItem(final Utensil utensil) 
-  {
-    String utensilString = utensil.getDetails() + space + utensil.getName();
-    if (items.contains(utensilString)) 
-      return;
+  { 
     
     utensils.add(utensil);
+    utensils.sort(null);
     frame.getStepsPanel().addUtensil(utensil);
     reset();
-    items.add(utensilString);
+    
+    items.clear();
+    for (Utensil tempUtensil: utensils)
+    {
+      String utensilString = tempUtensil.getDetails() + spaceStr + tempUtensil.getName();
+      
+      items.add(utensilString);
+    }
     itemsList.updateUI();
     
     setSavedState(false);

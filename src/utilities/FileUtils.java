@@ -163,10 +163,10 @@ public class FileUtils
     }
   }
   
-  public static List<Recipe> searchRecipe(String path, String ingredient, boolean include)
+  public static List<Cuisine> searchRecipe(String path, String ingredient, boolean include)
       throws IOException
   {
-    List<Recipe> recipes = new ArrayList<>();
+    List<Cuisine> recipes = new ArrayList<>();
     Files.walk(Paths.get(path)).filter(Files::isRegularFile)
         .filter(file -> file.toString().endsWith(".rcp")).forEach(file -> {
           try
@@ -187,6 +187,34 @@ public class FileUtils
         });
 
     return recipes;
+  }
+  
+  public static List<Cuisine> searchMeal(String path, String ingredient, boolean include)
+      throws IOException
+  {
+    List<Cuisine> meals = new ArrayList<>();
+    Files.walk(Paths.get(path)).filter(Files::isRegularFile)
+        .filter(file -> file.toString().endsWith(".mel")).forEach(file -> {
+          try
+          {
+            String filePath = file.toString();
+            Meal meal = readMeal(filePath);
+            for (Recipe recipe : meal.getCuisines()) {
+              for (Ingredient i : recipe.getIngredients()) {
+                boolean hasIngredient = i.getName().toLowerCase().equals(ingredient.toLowerCase());
+                if (include && hasIngredient || !include && !hasIngredient) {
+                  meals.add(meal);
+                }
+              }
+            }
+          }
+          catch (IOException | ClassNotFoundException e)
+          {
+            e.printStackTrace();
+          }
+        });
+
+    return meals;
   }
 
 }
