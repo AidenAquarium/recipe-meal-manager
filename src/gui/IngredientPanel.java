@@ -65,11 +65,7 @@ public class IngredientPanel extends AbstractEditorPanel
   private final String space = " ";
   private final String colonStr = ": ";
   
-  /*
-   * Save stuff
-   */
-  private int lastSavedLength = 0;
-  
+
   /**
    * Constructs an IngredientPanel.
    *
@@ -246,7 +242,7 @@ public class IngredientPanel extends AbstractEditorPanel
       }
       
       // Add the Item
-      addItem(addIngredient);
+      recipeFrame.addIngredient(addIngredient);
      
     } else if (e.getActionCommand().equals(deleteStr)) 
     {      
@@ -357,6 +353,7 @@ public class IngredientPanel extends AbstractEditorPanel
     // Set the selected index to 0 for cleanliness
     itemsList.setSelectedIndex(0);
     itemsList.updateUI();
+    recipeFrame.activateButtons();
   }
   
 }

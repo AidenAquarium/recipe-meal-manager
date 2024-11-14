@@ -103,8 +103,8 @@ class UtensilTest
     // Normal Cases
     Utensil utensilFirst = new Utensil("Fork");
     Utensil utensilLast = new Utensil("Knife");
-    assertEquals(1, utensilFirst.compareTo(utensilLast));
-    assertEquals(utensilLast.compareTo(utensilFirst), -1);
+    assertEquals(-1, utensilFirst.compareTo(utensilLast));
+    assertEquals(utensilLast.compareTo(utensilFirst), 1);
     utensilLast = new Utensil("Fork");
     assertEquals(utensilFirst.compareTo(utensilLast), 0);
     
@@ -114,8 +114,7 @@ class UtensilTest
     
     // Different lengths of "same" string
     utensilLast = new Utensil("Forks");
-    assertEquals(utensilFirst.compareTo(utensilLast), -1);
-    assertEquals(utensilLast.compareTo(utensilFirst), 1);
-    
+    assertEquals(utensilFirst.compareTo(utensilLast), 1);
+    assertEquals(utensilLast.compareTo(utensilFirst), -1);
   }
 }

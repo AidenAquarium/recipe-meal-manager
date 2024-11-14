@@ -38,6 +38,12 @@ public abstract class AbstractEditorFrame extends JFrame implements Editor, Acti
   protected ArrayList<AbstractEditorPanel> panels;
   protected final Container allContainer;
   
+  protected JButton openButton;
+  protected JButton newButton;
+  protected JButton saveButton;
+  protected JButton saveAsButton;
+  protected JButton closeButton;
+  
   /**
    * Default Ctor for EditorPanel.
    */
@@ -149,45 +155,48 @@ public abstract class AbstractEditorFrame extends JFrame implements Editor, Acti
     URL iconURL = getClass().getResource("/icons/add_24dp_434343.png"); // Creating icon
     ImageIcon imageIcon = new ImageIcon(iconURL);
     
-    JButton button = createButton(imageIcon); // Creating button
-    button.setActionCommand("New");
-    buttonContainer.add(button);
+    newButton = createButton(imageIcon); // Creating button
+    newButton.setActionCommand("New");
+    newButton.setEnabled(false);
+    buttonContainer.add(newButton);
     
     
     // Create the file open button
     iconURL = getClass().getResource("/icons/file_open_24dp_434343.png");
     imageIcon = new ImageIcon(iconURL);
     
-    button = createButton(imageIcon);
-    button.setActionCommand("Open");
-    buttonContainer.add(button);
+    openButton = createButton(imageIcon);
+    openButton.setActionCommand("Open");
+    buttonContainer.add(openButton);
     
     
     // Create the save button
     iconURL = getClass().getResource("/icons/save_24dp_434343.png");
     imageIcon = new ImageIcon(iconURL);
     
-    button = createButton(imageIcon);
-    button.setActionCommand("Save");
-    buttonContainer.add(button);
+    saveButton = createButton(imageIcon);
+    saveButton.setActionCommand("Save");
+    buttonContainer.add(saveButton);
+    saveButton.setEnabled(false);
     
     
     // Create the save as button
     iconURL = getClass().getResource("/icons/save_as_24dp_434343.png");
     imageIcon = new ImageIcon(iconURL);
     
-    button = createButton(imageIcon);
-    button.setActionCommand("Save_As");
-    buttonContainer.add(button);
+    saveAsButton = createButton(imageIcon);
+    saveAsButton.setActionCommand("Save_As");
+    saveAsButton.setEnabled(false);
+    buttonContainer.add(saveAsButton);
     
     
     // Create the close button
     iconURL = getClass().getResource("/icons/close_24dp_434343.png");
     imageIcon = new ImageIcon(iconURL);
     
-    button = createButton(imageIcon);
-    button.setActionCommand("Close");
-    buttonContainer.add(button);
+    closeButton = createButton(imageIcon);
+    closeButton.setActionCommand("Close");
+    buttonContainer.add(closeButton);
     
     
     basePanel.add(buttonContainer);
@@ -234,4 +243,20 @@ public abstract class AbstractEditorFrame extends JFrame implements Editor, Acti
   {
     dispatchEvent(new WindowEvent(this, WindowEvent.WINDOW_CLOSING));
   }
+  
+  
+  protected void activateButtons()
+  {
+    newButton.setEnabled(true);
+    saveButton.setEnabled(true);
+    saveAsButton.setEnabled(true);
+  }
+  
+  protected void deactivateButtons() 
+  {
+    newButton.setEnabled(false);
+    saveButton.setEnabled(false);
+    saveAsButton.setEnabled(false);
+  }
+  
 }
