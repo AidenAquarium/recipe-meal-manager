@@ -34,7 +34,9 @@ public class AddIngredientWindow extends JDialog
   private static final long serialVersionUID = 1L;
   
   private String newIngredient = ""; // going to set this to what is typed into the recipe editor
-                                     // initially
+                   
+  
+  private JTextField nameField;
   private Double calorieInfo = null;
   private Double densityInfo = null;
 
@@ -71,9 +73,10 @@ public class AddIngredientWindow extends JDialog
     JLabel name = new JLabel(STRINGS.getString("Name") + ": ");
 
     // Create the textfield to enter the name in
-    JTextField nameField = new JTextField(newIngredient);
+    nameField = new JTextField(newIngredient);
     nameField.setPreferredSize(new Dimension(60, 20));
     nameField.setMaximumSize(new Dimension(60, 20));
+    nameField.setEditable(false);
 
     // Create the label for the calorie information
     JLabel calories = new JLabel(STRINGS.getString("Calories") + ": ");
@@ -166,7 +169,7 @@ public class AddIngredientWindow extends JDialog
   }
   
   public void setName(String name) {
-    newIngredient = name;
+    nameField.setText(name);
   }
 
 //   public static void main(String[] args) {
