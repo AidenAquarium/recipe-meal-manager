@@ -10,6 +10,7 @@ import java.util.ResourceBundle;
 
 import javax.swing.BoxLayout;
 import javax.swing.JButton;
+import javax.swing.JDialog;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
@@ -25,7 +26,7 @@ import utilities.IngredientFile;
  * @author Patrick Jabalee-Farrell
  * @version sprint 2
  */
-public class AddIngredientWindow extends JFrame
+public class AddIngredientWindow extends JDialog
 {
   static final ResourceBundle STRINGS = ResourceBundle.getBundle("gui.Language.Strings");
   static final Locale LOCALE = Locale.getDefault();
@@ -51,6 +52,7 @@ public class AddIngredientWindow extends JFrame
     setSize(400, 150);
     setLayout(new BorderLayout());
     add(createPanel());
+    setModal(true);
   }
 
   /**
