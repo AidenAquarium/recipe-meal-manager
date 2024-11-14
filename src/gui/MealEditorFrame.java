@@ -367,7 +367,9 @@ public class MealEditorFrame extends AbstractEditorFrame
       close();
     } else if (command.equals(newStr)) 
     {
-      open();
+      reset();
+      deactivateButtons();
+      newButton.setEnabled(false);
     } else if(command.equals(open)) 
     {
       openReset();
@@ -442,6 +444,7 @@ public class MealEditorFrame extends AbstractEditorFrame
     }
     recipes.add(parsedRecipe);
     items.add(parsedRecipe.getName());
+    activateButtons();
     itemsList.updateUI();
   }
 }

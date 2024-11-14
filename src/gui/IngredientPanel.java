@@ -22,6 +22,7 @@ import javax.swing.JTextField;
 
 import utilities.GUIUtils;
 import utilities.Ingredient;
+import utilities.IngredientFile;
 import utilities.Unit;
 
 /**
@@ -303,7 +304,6 @@ public class IngredientPanel extends AbstractEditorPanel
     return invalid.length() != 0;
   }
   
-  
   /**
    * Add an Ingredient to the Ingredient Panel.
    * 
@@ -311,6 +311,23 @@ public class IngredientPanel extends AbstractEditorPanel
    */
   public void addItem(final Ingredient item) 
   {
+    String castedStr = item.getName().toUpperCase().replace(" ", "_");
+    if (!IngredientFile.ingredients.keySet().contains(castedStr)) 
+    {
+      int keySetLength = IngredientFile.ingredients.size();
+
+      AddIngredientWindow ingredientWindow = new AddIngredientWindow();
+      ingredientWindow.setName(item.getName());
+      ingredientWindow.setVisible(true);
+      
+      if (keySetLength == IngredientFile.ingredients.size()) 
+      {
+        return;
+      }
+      
+    }
+    
+    System.out.println(IngredientFile.ingredients.keySet());
     // Parse the ingredient to add to the JList
     String itemStr = item.toString();
     // if the lists contains the ingredient already, declare its already inserted 

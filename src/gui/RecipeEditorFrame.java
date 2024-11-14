@@ -404,7 +404,6 @@ public class RecipeEditorFrame extends AbstractEditorFrame
     } else if(command.equals(open)) 
     {
       open();
-      newButton.setEnabled(true);
     } else if (command.equals(save)) 
     {
       save();

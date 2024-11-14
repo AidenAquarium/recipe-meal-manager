@@ -35,37 +35,37 @@ import utilities.*;
  */
 public class StepsPanel extends AbstractEditorPanel implements MouseListener
 {
-  
+
   static final ResourceBundle STRINGS = ResourceBundle.getBundle("gui.Language.Strings");
-  static final Locale         LOCALE  = Locale.getDefault();
-  
+  static final Locale LOCALE = Locale.getDefault();
+
   private static final long serialVersionUID = 1L;
-  
+
   JComboBox<String> stepsActionCombo; // Steps Action input Box
   JComboBox<String> stepsOnCombo; // Steps "On" input box
   JComboBox<String> stepsUtensilCombo; // Steps Utensil Combo
   JTextField stepsDetailsTextField; // Steps Details input field
-  
+
   JButton stepsAddButton; // Add Button
   JButton deleteButton; // Delete Button
   JScrollPane scrollPane; // Scroll Pane with elements
   JButton moveUpButton; // Button that indicates a step to move up
   JButton moveDownButton; // Button that indicates a step to move down
-  
+
   JList<String> itemsList;
   Vector<String> items;
-  
+
   ArrayList<Utensil> utensils;
   ArrayList<Step> steps;
-  
+
   private RecipeEditorFrame frame;
-  
+
   /*
    * Command Strings
    */
   private final String upStr = "Up";
   private final String downStr = "Down";
-  
+
   // Repeat Strings
   private final String colonspace = ": ";
   private final String space = " ";
@@ -83,109 +83,109 @@ public class StepsPanel extends AbstractEditorPanel implements MouseListener
   private final String intheStr = STRINGS.getString("in_the");
   private final String thecontentsoftheStr = STRINGS.getString("the_contents_of_the");
 
-
   private final String commaStr = ", ";
   private final String spaceStr = " ";
   private final String inThe = " in the ";
-  
+
   /**
    * Constructs a StepsPanel.
    * 
-   * @param frameDimension dimension of the frame its getting added to.
-   * @param frame frame this panel is on
+   * @param frameDimension
+   *          dimension of the frame its getting added to.
+   * @param frame
+   *          frame this panel is on
    */
-  public StepsPanel(final Dimension frameDimension, final RecipeEditorFrame frame) 
+  public StepsPanel(final Dimension frameDimension, final RecipeEditorFrame frame)
   {
     this.frame = frame;
-    
+
     utensils = new ArrayList<Utensil>();
     steps = new ArrayList<Step>();
     items = new Vector<String>();
     itemsList = new JList<String>(items);
     itemsList.addMouseListener(this);
-    
+
     // Panel Layout Stuff
-    setBorder(BorderFactory.createTitledBorder(
-        BorderFactory.createLineBorder(Color.BLACK), stepsStr));
+    setBorder(
+        BorderFactory.createTitledBorder(BorderFactory.createLineBorder(Color.BLACK), stepsStr));
     setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
 
     // Create the Container that has Action, On, Utensil Details fields + add button
     Container topContainer = new Container();
     topContainer.setLayout(new FlowLayout(FlowLayout.LEFT));
     add(topContainer);
-    
+
     // Creating the Action Container
     JLabel stepsLabelTemp = new JLabel(actionStr + colonspace);
     stepsActionCombo = new JComboBox<String>(); // Combo Box where the user inputs data
     populateActionCombo(stepsActionCombo);
-    stepsActionCombo.setPreferredSize(new Dimension(frameDimension.width / 7,
-        stepsLabelTemp.getPreferredSize().height));
+    stepsActionCombo.setPreferredSize(
+        new Dimension(frameDimension.width / 7, stepsLabelTemp.getPreferredSize().height));
     Container actionContainer = formatTextComboBox(stepsLabelTemp, stepsActionCombo);
     topContainer.add(actionContainer);
-    
+
     // Creating the On Container
     stepsLabelTemp = new JLabel(onStr + colonspace);
     stepsOnCombo = new JComboBox<String>();
-    stepsOnCombo.setPreferredSize(new Dimension(frameDimension.width / 10,
-        stepsLabelTemp.getPreferredSize().height));
+    stepsOnCombo.setPreferredSize(
+        new Dimension(frameDimension.width / 10, stepsLabelTemp.getPreferredSize().height));
     Container onContainer = formatTextComboBox(stepsLabelTemp, stepsOnCombo);
     topContainer.add(onContainer);
-    
+
     // Creating the Utensil Container
     stepsLabelTemp = new JLabel(utensilStr + colonspace);
     stepsUtensilCombo = new JComboBox<String>();
-    stepsUtensilCombo.setPreferredSize(new Dimension(frameDimension.width / 9,
-        stepsLabelTemp.getPreferredSize().height));
+    stepsUtensilCombo.setPreferredSize(
+        new Dimension(frameDimension.width / 9, stepsLabelTemp.getPreferredSize().height));
     Container utensilContainer = formatTextComboBox(stepsLabelTemp, stepsUtensilCombo);
     topContainer.add(utensilContainer);
-    
+
     // Creating the Details Container
     stepsLabelTemp = new JLabel(detailsStr);
     stepsDetailsTextField = new JTextField();
-    stepsDetailsTextField.setPreferredSize(new Dimension(frameDimension.width / 12,
-        stepsLabelTemp.getPreferredSize().height));
-    Container ingredientDetailsContainer = formatTextInputContainer(stepsLabelTemp,  
-          stepsDetailsTextField);
+    stepsDetailsTextField.setPreferredSize(
+        new Dimension(frameDimension.width / 12, stepsLabelTemp.getPreferredSize().height));
+    Container ingredientDetailsContainer = formatTextInputContainer(stepsLabelTemp,
+        stepsDetailsTextField);
     topContainer.add(ingredientDetailsContainer);
-    
+
     // Creating the Add Button
     stepsAddButton = new JButton(addStr);
     stepsAddButton.setActionCommand(addStr);
     stepsAddButton.addActionListener(this);
-    
-    stepsAddButton.setPreferredSize(new Dimension(frameDimension.width / 10,
-          stepsLabelTemp.getPreferredSize().height));
+
+    stepsAddButton.setPreferredSize(
+        new Dimension(frameDimension.width / 10, stepsLabelTemp.getPreferredSize().height));
     formatButton(stepsAddButton);
     topContainer.add(stepsAddButton);
-    
-    
+
     // Creating the Container with the scrollable interface and delete button
     Container deleteReorderContainer = new Container();
     deleteReorderContainer.setLayout(new FlowLayout(FlowLayout.LEFT));
-    
+
     URL iconURL = getClass().getResource("/icons/keyboard_arrow_up_24dp_434343.png");
     ImageIcon imageIcon = new ImageIcon(iconURL);
     Image scaledImage = imageIcon.getImage().getScaledInstance(20, 20, Image.SCALE_FAST);
     ImageIcon scaledIcon = new ImageIcon(scaledImage);
     moveUpButton = new JButton(scaledIcon);
-    
+
     iconURL = getClass().getResource("/icons/keyboard_arrow_down_24dp_434343.png");
     imageIcon = new ImageIcon(iconURL);
     scaledImage = imageIcon.getImage().getScaledInstance(20, 20, Image.SCALE_FAST);
     scaledIcon = new ImageIcon(scaledImage);
     moveDownButton = new JButton(scaledIcon);
-    
+
     Container buttonsContainer = new Container();
     buttonsContainer.setLayout(new BoxLayout(buttonsContainer, BoxLayout.Y_AXIS));
     deleteReorderContainer.add(buttonsContainer);
     moveUpButton.setActionCommand(upStr);
     moveDownButton.setActionCommand(downStr);
-    
+
     moveUpButton.addActionListener(this);
     moveDownButton.addActionListener(this);
-    
+
     deactivateMoveButtons();
-    
+
     formatButton(moveUpButton);
     formatButton(moveDownButton);
     moveUpButton.setPreferredSize(new Dimension(25, 25));
@@ -193,15 +193,15 @@ public class StepsPanel extends AbstractEditorPanel implements MouseListener
 
     buttonsContainer.add(moveUpButton);
     buttonsContainer.add(moveDownButton);
-    
+
     deleteButton = new JButton(deleteStr); // Delete Button
     deleteButton.setActionCommand(deleteStr);
     deleteButton.addActionListener(this);
-    
+
     scrollPane = new JScrollPane(itemsList); // Placeholder Scrollable
-    scrollPane.setPreferredSize(new Dimension(frameDimension.width 
-          - frameDimension.width / 3, frameDimension.height / 7));
-   
+    scrollPane.setPreferredSize(
+        new Dimension(frameDimension.width - frameDimension.width / 3, frameDimension.height / 7));
+
     deleteReorderContainer.add(createScrollDeleteContainer(scrollPane, deleteButton));
     add(deleteReorderContainer);
 
@@ -210,51 +210,55 @@ public class StepsPanel extends AbstractEditorPanel implements MouseListener
   /**
    * Adds an Ingredient to the combo box.
    * 
-   * @param ingredient ingredient
+   * @param ingredient
+   *          ingredient
    */
-  public void addIngredient(final Ingredient ingredient) 
+  public void addIngredient(final Ingredient ingredient)
   {
     Utensil utensil = new Utensil(ingredient.getName(), ingredient.getDetails());
     stepsOnCombo.addItem(utensil.toString());
     utensils.add(utensil);
     stepsOnCombo.setSelectedItem(null);
-    
+
   }
-  
+
   /**
    * Adds an Ingredient to the combo box.
    * 
-   * @param utensil utensil
+   * @param utensil
+   *          utensil
    */
-  public void addUtensil(final Utensil utensil) 
+  public void addUtensil(final Utensil utensil)
   {
     stepsOnCombo.addItem(utensil.toString());
     stepsUtensilCombo.addItem(utensil.toString());
     stepsUtensilCombo.setSelectedItem(null);
     stepsOnCombo.setSelectedItem(null);
-    
+
     utensils.add(utensil);
   }
-  
+
   /**
    * Deletes an Ingredient to the combo box.
    * 
-   * @param ingredient ingredient
+   * @param ingredient
+   *          ingredient
    */
-  public void deleteIngredient(final Ingredient ingredient) 
+  public void deleteIngredient(final Ingredient ingredient)
   {
-    
+
     Utensil parsedIngredient = new Utensil(ingredient.getName(), ingredient.getDetails());
-    
+
     deleteUtensil(parsedIngredient.toString());
     stepsOnCombo.setSelectedItem(null);
     stepsOnCombo.updateUI();
   }
-  
+
   /**
    * Deletes an Ingredient to the combo box.
    * 
-   * @param utensil utensil
+   * @param utensil
+   *          utensil
    */
   public void deleteUtensil(final String utensil)
   {
@@ -263,165 +267,169 @@ public class StepsPanel extends AbstractEditorPanel implements MouseListener
     frame.activateButtons();
     stepsUtensilCombo.updateUI();
   }
-  
-  private void populateActionCombo(final JComboBox<String> actionCombo) 
+
+  private void populateActionCombo(final JComboBox<String> actionCombo)
   {
-    String[] actionStuff = {STRINGS.getString("put"), STRINGS.getString("saute"), 
-        STRINGS.getString("melt"), STRINGS.getString("simer"), STRINGS.getString("heat"), 
-        STRINGS.getString("ignite"), STRINGS.getString("boil"), STRINGS.getString("drain"), 
+    String[] actionStuff = {STRINGS.getString("put"), STRINGS.getString("saute"),
+        STRINGS.getString("melt"), STRINGS.getString("simer"), STRINGS.getString("heat"),
+        STRINGS.getString("ignite"), STRINGS.getString("boil"), STRINGS.getString("drain"),
         STRINGS.getString("cook"), STRINGS.getString("bake"), STRINGS.getString("dip")};
-    for (String currStr : actionStuff) 
+    for (String currStr : actionStuff)
     {
       actionCombo.addItem(currStr);
     }
     actionCombo.setSelectedItem(null);
   }
-  
+
   /**
    * If full is true it resets everything, if full is false, it resets only the text fields.
    * 
-   * @param full whether it wants a full reset or not.
+   * @param full
+   *          whether it wants a full reset or not.
    */
-  public void reset(final boolean full) 
+  public void reset(final boolean full)
   {
-    if (full) 
+    if (full)
     {
       items.clear();
       itemsList.updateUI();
     }
-    
+
     stepsActionCombo.setSelectedItem(null);
-    stepsOnCombo.setSelectedItem(null); 
+    stepsOnCombo.setSelectedItem(null);
     stepsUtensilCombo.setSelectedItem(null);
     stepsDetailsTextField.setText(null);
     deactivateMoveButtons();
   }
-  
+
   @Override
   public void reset()
   {
     reset(false);
   }
 
-  
-  private boolean checkInvalid() 
+  private boolean checkInvalid()
   {
     String invalid = "";
-    
-    if (stepsActionCombo.getSelectedItem() == null) 
+
+    if (stepsActionCombo.getSelectedItem() == null)
       invalid += actionStr + space + valueStr;
 
     if (stepsOnCombo.getSelectedItem() == null)
     {
-      if (invalid.length() != 0) 
+      if (invalid.length() != 0)
         invalid += commaspace;
       invalid += onStr + space + valueStr;
     }
-    
-    if (stepsUtensilCombo.getSelectedItem() == null) 
+
+    if (stepsUtensilCombo.getSelectedItem() == null)
     {
-      if (invalid.length() != 0) 
+      if (invalid.length() != 0)
         invalid += commaspace;
       invalid += utensilStr + space + valueStr;
     }
-    
-    if (invalid.length() != 0) 
+
+    if (invalid.length() != 0)
     {
-      JOptionPane.showMessageDialog(this, 
-            STRINGS.getString("Please_Input_a_valid") + colonspace + invalid);
+      JOptionPane.showMessageDialog(this,
+          STRINGS.getString("Please_Input_a_valid") + colonspace + invalid);
       return invalid.length() != 0;
     }
     return invalid.length() != 0;
   }
-  
+
   @Override
   public void actionPerformed(final ActionEvent e)
   {
     String command = e.getActionCommand();
-    if (command.equals(addStr)) 
+    if (command.equals(addStr))
     {
-     
+
       if (checkInvalid())
         return;
-      
+
       Utensil sourceUtensil = null;
       Utensil destinationUtensil = null;
       String action = (String) stepsActionCombo.getSelectedItem();
       String details = (String) stepsDetailsTextField.getText();
-      
-      for (Utensil currUtensil : utensils) 
+
+      for (Utensil currUtensil : utensils)
       {
-        if (stepsOnCombo.getSelectedItem().equals(currUtensil.toString())) 
+        if (stepsOnCombo.getSelectedItem().equals(currUtensil.toString()))
         {
           sourceUtensil = currUtensil;
         }
-        
-        if (stepsUtensilCombo.getSelectedItem().equals(currUtensil.toString())) 
+
+        if (stepsUtensilCombo.getSelectedItem().equals(currUtensil.toString()))
         {
           destinationUtensil = currUtensil;
         }
       }
-      
+
       String stepsStrTemp = "";
       String contents = space + thecontentofStr + space;
-      if (sourceUtensil.toString().equals(destinationUtensil.toString())) 
+      if (sourceUtensil.toString().equals(destinationUtensil.toString()))
       {
         stepsStrTemp = action + contents + sourceUtensil.toString() + space + details;
-      } else 
+      }
+      else
       {
         stepsStrTemp = action + contents + sourceUtensil.toString() + space + intheStr
             + destinationUtensil.toString() + space + details;
       }
-      
+
       if (items.contains(stepsStrTemp))
       {
         JOptionPane.showMessageDialog(this, STRINGS.getString("Item Already Inserted"));
         return;
       }
-      
+
       stepsAdd();
-    } else if (command.equals(deleteStr)) 
+    }
+    else if (command.equals(deleteStr))
     {
       // Delete Item
       deleteItems();
-    } else if (command.equals(upStr)) 
+    }
+    else if (command.equals(upStr))
     {
       moveStepsUp();
-    }  else if (command.equals(downStr)) 
+    }
+    else if (command.equals(downStr))
     {
       moveStepsDown();
     }
   }
-  
-  private void moveStepsUp() 
+
+  private void moveStepsUp()
   {
     int[] indices = itemsList.getSelectedIndices();
-    
-    for (int i = 0; i < indices.length; i++) 
+
+    for (int i = 0; i < indices.length; i++)
     {
       String currStep = items.get(indices[i]);
       items.remove(indices[i]);
       items.add(indices[i] - 1, currStep);
       indices[i]--;
     }
-    
+
     itemsList.setSelectedIndices(indices);
     updateMoveButtons();
     itemsList.updateUI();
   }
-  
-  private void moveStepsDown() 
+
+  private void moveStepsDown()
   {
     int[] indices = itemsList.getSelectedIndices();
-    
-    for (int i = 0; i < indices.length; i++) 
+
+    for (int i = 0; i < indices.length; i++)
     {
       String currStep = items.get(indices[i]);
       items.remove(indices[i]);
       items.add(indices[i] + 1, currStep);
       indices[i]++;
     }
-    
+
     itemsList.setSelectedIndices(indices);
     updateMoveButtons();
     itemsList.updateUI();
@@ -432,48 +440,49 @@ public class StepsPanel extends AbstractEditorPanel implements MouseListener
     // Checks if all needed fields have a value
     if (checkInvalid())
       return;
-    
+
     Utensil sourceUtensil = null;
     Utensil destinationUtensil = null;
     String action = (String) stepsActionCombo.getSelectedItem();
     String details = (String) stepsDetailsTextField.getText();
-    
+
     /*
      * Get the destination utensil and source utensil.
      */
-    for (Utensil currUtensil : utensils) 
+    for (Utensil currUtensil : utensils)
     {
       if (stepsOnCombo.getSelectedItem().equals(currUtensil.toString()))
       {
         sourceUtensil = currUtensil;
       }
-      
-      if (stepsUtensilCombo.getSelectedItem().equals(currUtensil.toString())) 
+
+      if (stepsUtensilCombo.getSelectedItem().equals(currUtensil.toString()))
       {
         destinationUtensil = currUtensil;
       }
     }
-    
+
     /*
      * Format the string based on if the source and destination utensil are the same or not.
      */
     String stepsStr = "";
     String contents = " the contents of ";
-    if (sourceUtensil.toString().equals(destinationUtensil.toString())) 
+    if (sourceUtensil.toString().equals(destinationUtensil.toString()))
     {
       stepsStr = action + contents + sourceUtensil.toString() + spaceStr + details;
-    } else 
+    }
+    else
     {
       stepsStr = action + contents + sourceUtensil.toString() + spaceStr + inThe
           + destinationUtensil.toString() + spaceStr + details;
     }
-    
+
     if (items.contains(stepsStr))
     {
       JOptionPane.showMessageDialog(this, "Item Already Inserted");
       return;
     }
-    
+
     // Add Item
     frame.addStep(sourceUtensil, destinationUtensil, action, details);
   }
@@ -488,92 +497,92 @@ public class StepsPanel extends AbstractEditorPanel implements MouseListener
    */
   public void addItem(final Utensil sourceUtensil, final Utensil destinationUtensil,
       final String action, final String details)
-  { 
-    
-    String contents = space + thecontentsoftheStr + space;    
+  {
+
+    String contents = space + thecontentsoftheStr + space;
     String stepsStrTemp = "";
-    
-    if (sourceUtensil.toString().equals(destinationUtensil.toString())) 
+
+    if (sourceUtensil.toString().equals(destinationUtensil.toString()))
     {
       stepsStrTemp = action + contents + sourceUtensil.toString() + space + details;
-    } else 
+    }
+    else
     {
       stepsStrTemp = action + contents + sourceUtensil.toString() + space + intheStr + space
           + destinationUtensil.toString() + space + details;
     }
-    
-    Step addedStep = new Step(sourceUtensil, destinationUtensil, action,
-        details, steps.size() + 1); 
-    
+
+    Step addedStep = new Step(sourceUtensil, destinationUtensil, action, details, steps.size() + 1);
+
     if (items.contains(stepsStrTemp))
     {
       JOptionPane.showMessageDialog(this, "Item already Inserted.");
       return;
     }
-    
+
     steps.add(addedStep);
     items.add(stepsStrTemp);
     itemsList.setSelectedValue(null, getFocusTraversalKeysEnabled());
     reset();
     itemsList.updateUI();
   }
-  
+
   /**
    * Gets the Steps currently input in this panel.
    * 
    * @return steps array
    */
-  public ArrayList<Step> getSteps() 
+  public ArrayList<Step> getSteps()
   {
     return steps;
   }
-  
+
   private void deleteItems()
   {
     int[] indices = itemsList.getSelectedIndices();
-    
+
     if (indices.length == 0 || items.size() == 0)
     {
       JOptionPane.showMessageDialog(this, STRINGS.getString("No_Selected_Items_to_Delete"));
       return;
     }
-    for (int i = indices.length - 1; i >= 0; i--) 
+    for (int i = indices.length - 1; i >= 0; i--)
     {
       items.remove(i);
       steps.remove(i);
     }
-    
+
     itemsList.setSelectedIndex(0);
     itemsList.updateUI();
     frame.activateButtons();
   }
-  
+
   private boolean testInvalid()
   {
     String invalid = "";
-    if (stepsActionCombo.getSelectedItem() == null) 
+    if (stepsActionCombo.getSelectedItem() == null)
     {
       invalid += actionStr;
     }
-    
-    if (stepsOnCombo.getSelectedItem() == null) 
+
+    if (stepsOnCombo.getSelectedItem() == null)
     {
-      if (invalid.length() != 0) 
+      if (invalid.length() != 0)
         invalid += commaStr;
       invalid += onStr;
     }
-    
-    if (stepsUtensilCombo.getSelectedItem() == null) 
+
+    if (stepsUtensilCombo.getSelectedItem() == null)
     {
-      if (invalid.length() != 0) 
+      if (invalid.length() != 0)
         invalid += commaStr;
       invalid += utensilStr;
     }
-    
-    if (invalid.length() != 0) 
+
+    if (invalid.length() != 0)
     {
-      JOptionPane.showMessageDialog(this, 
-            STRINGS.getString("Please_Input_Values_in") + colonspace + invalid);
+      JOptionPane.showMessageDialog(this,
+          STRINGS.getString("Please_Input_Values_in") + colonspace + invalid);
       return invalid.length() != 0;
     }
     return invalid.length() != 0;
@@ -589,17 +598,17 @@ public class StepsPanel extends AbstractEditorPanel implements MouseListener
   {
     deactivateMoveButtons();
     int[] selectedIndices = itemsList.getSelectedIndices();
-    if (selectedIndices.length > 0 && selectedIndices.length != items.size()) 
+    if (selectedIndices.length > 0 && selectedIndices.length != items.size())
     {
-      for (int index : selectedIndices) 
+      for (int index : selectedIndices)
       {
-        if (index == 0) 
+        if (index == 0)
         {
           moveDownButton.setEnabled(true);
           return;
         }
-        
-        if (index == items.size() - 1) 
+
+        if (index == items.size() - 1)
         {
           moveUpButton.setEnabled(true);
           return;
@@ -608,19 +617,19 @@ public class StepsPanel extends AbstractEditorPanel implements MouseListener
       activateMoveButtons();
     }
   }
-  
-  private void activateMoveButtons() 
+
+  private void activateMoveButtons()
   {
     moveUpButton.setEnabled(true);
     moveDownButton.setEnabled(true);
   }
 
-  private void deactivateMoveButtons() 
+  private void deactivateMoveButtons()
   {
     moveUpButton.setEnabled(false);
     moveDownButton.setEnabled(false);
   }
-  
+
   @Override
   public void mousePressed(final MouseEvent e)
   {
@@ -630,20 +639,20 @@ public class StepsPanel extends AbstractEditorPanel implements MouseListener
   @Override
   public void mouseReleased(final MouseEvent e)
   {
-    return;    
+    return;
   }
 
   @Override
   public void mouseEntered(final MouseEvent e)
   {
-    return; 
+    return;
   }
 
   @Override
   public void mouseExited(final MouseEvent e)
   {
     return;
-    
+
   }
 
 }

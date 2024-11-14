@@ -254,7 +254,6 @@ public abstract class AbstractEditorFrame extends JFrame implements Editor, Acti
   
   protected void deactivateButtons() 
   {
-    newButton.setEnabled(false);
     saveButton.setEnabled(false);
     saveAsButton.setEnabled(false);
   }
