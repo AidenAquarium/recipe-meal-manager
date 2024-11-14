@@ -3,7 +3,11 @@ package gui;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Image;
+import java.io.BufferedReader;
 import java.io.File;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
 import java.lang.reflect.InvocationTargetException;
 import java.util.Locale;
 import java.util.ResourceBundle;
@@ -78,8 +82,16 @@ public class MainWindow implements Runnable
    */
   public void run()
   {
-    File ingredientFile = new File("Ingredients.txt");
-    IngredientFile.readIngredients(ingredientFile);
+    try (InputStream in = getClass().getResourceAsStream("/utilities/Ingredients.txt")) {
+      BufferedReader reader = new BufferedReader(new InputStreamReader(in));
+      IngredientFile.readIngredients(reader);
+    } catch (IOException e) {
+      e.getMessage();
+    }
+    
+    
+//    File ingredientFile = new File("Ingredients.txt");
+//    IngredientFile.readIngredients(ingredientFile);
 
     // Set up the frame
     JFrame frame = new JFrame(STRINGS.getString("KiLowBites_Main_Window"));
