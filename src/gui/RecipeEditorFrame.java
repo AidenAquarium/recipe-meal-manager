@@ -5,6 +5,8 @@ import java.awt.Container;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.event.ActionEvent;
+import java.awt.event.KeyEvent;
+import java.beans.PropertyChangeEvent;
 import java.io.File;
 import java.io.IOException;
 import java.util.List;
@@ -130,6 +132,7 @@ public class RecipeEditorFrame extends AbstractEditorFrame
     recipeNameTextField = new JTextField(); // Field where user inputs recipe name label
     recipeNameTextField.setPreferredSize(new Dimension(getPreferredSize().width/2,
           recipeNameLabel.getPreferredSize().height)); // Set the size of the text field
+    recipeNameTextField.addKeyListener(this);
     recipeInfoContainer.add(formatTextInputContainer(recipeNameLabel,
         recipeNameTextField)); // add the name and its field container
     
@@ -140,6 +143,7 @@ public class RecipeEditorFrame extends AbstractEditorFrame
     recipeServesTextField = new JTextField();
     recipeServesTextField.setPreferredSize(new Dimension(getPreferredSize().width/12,
           recipeNameLabel.getPreferredSize().height)); // Set the size of the text field
+    recipeServesTextField.addKeyListener(this);
     recipeInfoContainer.add(formatTextInputContainer(recipeServesLabel,
           recipeServesTextField));
     
@@ -491,5 +495,25 @@ public class RecipeEditorFrame extends AbstractEditorFrame
     
     if (!getStepsPanel().getSavedState())
       activateButtons();
+  }
+
+  @Override
+  public void keyTyped(final KeyEvent e)
+  {
+    activateButtons();
+  }
+
+  @Override
+  public void keyPressed(final KeyEvent e)
+  {
+    // TODO Auto-generated method stub
+    
+  }
+
+  @Override
+  public void keyReleased(final KeyEvent e)
+  {
+    // TODO Auto-generated method stub
+    
   }
 }
