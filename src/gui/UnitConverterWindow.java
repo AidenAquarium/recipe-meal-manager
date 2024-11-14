@@ -42,7 +42,9 @@ public class UnitConverterWindow extends ToolsFrame
   /**
    * All the necessary units and ingredients for the drop downs.
    */
-  private String[] units = {"", STRINGS.getString("Pinches"), 
+  private String[] units = {
+      "", 
+      "Pinches", 
       "Teaspoons",
       "Tablespoons",
       "Fluid_ounce",

@@ -114,11 +114,10 @@ public class IngredientFile
    * 
    * @param file the .txt file
    */
-  public static void readIngredients(File file) {
+  public static void readIngredients(BufferedReader reader) throws IOException {
     
-    ingredients = new HashMap<String, double[]>();
+      ingredients = new HashMap<String, double[]>();
     
-    try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
       String line;
       while ((line = reader.readLine()) != null) {
           if (line.equals("")) {
@@ -138,9 +137,6 @@ public class IngredientFile
           double[] nums = {cals, density};
           ingredients.put(ingredientName, nums); //Adding the ingredient with its associated information
       }
-  } catch (IOException e) {
-      System.out.println("An error occurred while reading the file: " + e.getMessage());
-  }
   }
   
   /**

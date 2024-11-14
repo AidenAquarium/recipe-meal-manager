@@ -129,7 +129,7 @@ public abstract class AbstractSearchWindow extends JFrame
     
     //Wrap in JScrollPane
     JScrollPane scrollPane = new JScrollPane(recipesField);
-    //scrollPane.setHorizontalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED);
+    scrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED);
     
     //add scrollpane to the bottom panel
     bottomPanel.add(scrollPane, BorderLayout.CENTER);
@@ -138,6 +138,11 @@ public abstract class AbstractSearchWindow extends JFrame
     return bottomPanel;
   }
   
+  /**
+   * For creating the search button for each different search window.
+   * 
+   * @return the search button
+   */
   public abstract JButton createSearchButton();
   
 }

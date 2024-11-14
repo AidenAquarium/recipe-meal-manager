@@ -63,10 +63,10 @@ public class MealSearch extends AbstractSearchWindow
               e1.printStackTrace();
             }
           }
+          recipesField.setText("");
           if (recipes == null) {
             return;
           }
-          recipesField.setText("");
           for (Cuisine meal : recipes) {
             recipesField.append(meal.getName() + "\n");
           }
