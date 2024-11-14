@@ -201,7 +201,7 @@ public class MainWindow implements Runnable
     menuBar.add(help);
 
     // add the KiLowBites image
-    ImageIcon logo = new ImageIcon(this.getClass().getResource("../icons/KILowBites_Logo.png"));
+    ImageIcon logo = new ImageIcon(this.getClass().getResource("/icons/KILowBites_Logo.png"));
 
     Image orgImg = logo.getImage();
     Image newImg = orgImg.getScaledInstance(orgImg.getWidth(contentPane),
