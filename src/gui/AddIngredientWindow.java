@@ -164,10 +164,14 @@ public class AddIngredientWindow extends JDialog
 
     return panel;
   }
+  
+  public void setName(String name) {
+    newIngredient = name;
+  }
 
-   public static void main(String[] args) {
-   // Create an instance of AddIngredientWindow and make it visible
-   AddIngredientWindow window = new AddIngredientWindow();
-   window.setVisible(true);
-   }
+//   public static void main(String[] args) {
+//   // Create an instance of AddIngredientWindow and make it visible
+//   AddIngredientWindow window = new AddIngredientWindow();
+//   window.setVisible(true);
+//   }
 }
