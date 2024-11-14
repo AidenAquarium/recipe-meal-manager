@@ -10,6 +10,8 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.IOException;
 import java.util.List;
+import java.util.Locale;
+import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
 import javax.swing.BoxLayout;
@@ -35,7 +37,8 @@ import utilities.Recipe;
  */
 public abstract class AbstractSearchWindow extends JFrame
 {
-  
+  static final Locale LOCALE = Locale.getDefault();
+  static final ResourceBundle STRINGS = ResourceBundle.getBundle("gui.Language.Strings");
   private static final long serialVersionUID = 1L;
   
   protected String path;
@@ -86,7 +89,7 @@ public abstract class AbstractSearchWindow extends JFrame
     topPanel.setLayout(new FlowLayout(FlowLayout.CENTER));
     
     //Create the label for the ingredient to check for
-    JLabel ingredientLabel = new JLabel("Ingredient: ");
+    JLabel ingredientLabel = new JLabel(STRINGS.getString("Ingredient") + ": ");
     
     //Create the text field for the ingredient
     ingredientField = new JTextField();
@@ -94,7 +97,7 @@ public abstract class AbstractSearchWindow extends JFrame
     ingredientField.setMaximumSize(new Dimension(80, 30));
     
     //Create the label for the contains or not contains field
-    JLabel containsLabel = new JLabel("Contains?: ");
+    JLabel containsLabel = new JLabel(STRINGS.getString("Contains") + ": ");
     
     //Create the dropdown for the contains or not contains field
     containsBox = new JComboBox<String>();

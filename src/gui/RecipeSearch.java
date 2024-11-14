@@ -4,6 +4,8 @@ import java.awt.Dimension;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.IOException;
+import java.util.Locale;
+import java.util.ResourceBundle;
 
 import javax.swing.JButton;
 import javax.swing.JOptionPane;
@@ -20,15 +22,17 @@ import utilities.Recipe;
  */
 public class RecipeSearch extends AbstractSearchWindow
 {
+  static final Locale LOCALE = Locale.getDefault();
+  static final ResourceBundle STRINGS = ResourceBundle.getBundle("gui.Language.Strings");
   private static final long serialVersionUID = 1L;
   
   public RecipeSearch(String path) throws IOException {
-    super(path, "Search for a Recipe");
+    super(path, STRINGS.getString("Search_for_a_Recipe"));
   }
   
   public JButton createSearchButton() {
   //Create the search button
-    JButton search = new JButton("Search");
+    JButton search = new JButton(STRINGS.getString("Search"));
     search.setPreferredSize(new Dimension(80, 30));
     search.setMaximumSize(new Dimension(80, 30));
     
@@ -36,10 +40,10 @@ public class RecipeSearch extends AbstractSearchWindow
     search.addActionListener(new ActionListener() {
       public void actionPerformed(ActionEvent e) {
         if (containsBox.getSelectedItem().equals("")) {
-          JOptionPane.showMessageDialog(null, "Must fill out everything");
+          JOptionPane.showMessageDialog(null, STRINGS.getString("Must_fill_out_everything"));
           return;
         } else if (ingredientField.getText().equals("")) {
-          JOptionPane.showMessageDialog(null, "Must fill out everything");
+          JOptionPane.showMessageDialog(null, STRINGS.getString("Must_fill_out_everything"));
           return;
         } else {
           if (containsBox.getSelectedItem().equals("Yes")) {
