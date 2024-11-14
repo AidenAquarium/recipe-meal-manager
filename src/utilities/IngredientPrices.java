@@ -8,10 +8,10 @@ import java.io.IOException;
 import java.util.HashMap;
 
 /**
- * Controls the file containing all ingredients.
+ * Holds all the prices and aisle values for all ingredients.
  * 
- * @author Patrick Jabalee-Farrell
- * @version sprint 2
+ * @author Aiden Aquino
+ * @version 11/14/2024
  */
 public class IngredientPrices
 {
