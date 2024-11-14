@@ -19,10 +19,13 @@ import java.awt.event.KeyEvent;
 import java.text.DecimalFormat;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
+import java.util.ResourceBundle;
 
 public class ShoppingListViewer extends AbstractViewer
 {
-
+  static final Locale LOCALE = Locale.getDefault();
+  static final ResourceBundle STRINGS = ResourceBundle.getBundle("gui.Language.Strings");
   private static final long serialVersionUID = 1L;
   private Cuisine cuisine;
   private JTextField numberOfPeopleField;
@@ -109,13 +112,13 @@ public class ShoppingListViewer extends AbstractViewer
             }
             else
             {
-              JOptionPane.showMessageDialog(null, "Number of people must be at least 1");
+              JOptionPane.showMessageDialog(null, STRINGS.getString("Number_of_people_must_be_at_least_1"));
             }
 
           }
           catch (NumberFormatException ex)
           {
-            JOptionPane.showMessageDialog(null, "Field must be a number");
+            JOptionPane.showMessageDialog(null, STRINGS.getString("Field_must_be_a_number"));
           }
         }
       }
@@ -143,7 +146,7 @@ public class ShoppingListViewer extends AbstractViewer
     }
     shoppingListTextArea.setText(shoppingListText);
 
-    shoppingListScrollPane = createScrollPane(shoppingListTextArea, "Shopping List");
+    shoppingListScrollPane = createScrollPane(shoppingListTextArea, STRINGS.getString("Shopping_List"));
     System.out.println("Working Initialize");
   }
 
@@ -161,7 +164,7 @@ public class ShoppingListViewer extends AbstractViewer
 
     // Add "Number of People" label and field below the button, left-aligned
     JPanel peoplePanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
-    peoplePanel.add(new JLabel("Number of People:"));
+    peoplePanel.add(new JLabel(STRINGS.getString("Number_of_People") + ":"));
     peoplePanel.add(numberOfPeopleField);
     topPanel.add(peoplePanel);
 

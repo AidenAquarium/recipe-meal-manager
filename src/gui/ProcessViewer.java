@@ -16,6 +16,8 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
+import java.util.ResourceBundle;
 
 /**
  * ProcessViewer is a GUI component that displays the utensils and steps required
@@ -24,6 +26,8 @@ import java.util.List;
  */
 public class ProcessViewer extends AbstractViewer {
 
+  static final Locale LOCALE = Locale.getDefault();
+  static final ResourceBundle STRINGS = ResourceBundle.getBundle("gui.Language.Strings");
   private static final long serialVersionUID = 1L;
   private Cuisine cuisine;
   private JPanel topPanel;
@@ -79,7 +83,7 @@ public class ProcessViewer extends AbstractViewer {
       }
     }
     utensilsTextArea.setText(utensilText);
-    utensilsScrollPane = createScrollPane(utensilsTextArea, "Utensils");
+    utensilsScrollPane = createScrollPane(utensilsTextArea, STRINGS.getString("Utensils"));
 
     // Initialize steps area
     stepsTextArea = new JTextArea(6, 30);
@@ -97,7 +101,7 @@ public class ProcessViewer extends AbstractViewer {
       }
     }
     stepsTextArea.setText(stepsText);
-    stepsScrollPane = createScrollPane(stepsTextArea, "Steps");
+    stepsScrollPane = createScrollPane(stepsTextArea, STRINGS.getString("Steps"));
   }
 
   /**
