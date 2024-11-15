@@ -32,7 +32,7 @@ public class IngredientPrices
    * 
    * @return A hashmap of ingredient prices.
    */
-  public HashMap<String, double[]> getIngredientPrices() 
+  public static HashMap<String, double[]> getIngredientPrices() 
   {
     return ingredients;
   }
