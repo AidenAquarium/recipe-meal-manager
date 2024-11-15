@@ -54,7 +54,7 @@ public class MainWindowController implements ActionListener
     if (command.equals("EXIT"))
     {
       //File file = new File("src/utilities/Ingredients.txt");
-      IngredientFile.writeIngredients("/utilities/Ingredients.txt");
+      IngredientFile.writeIngredients("Ingredients.txt");
       System.exit(0);
     }
 

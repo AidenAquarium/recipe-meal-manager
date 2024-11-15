@@ -85,7 +85,7 @@ public class MainWindow implements Runnable
   public void run()
   {
     //Reads the .txt to the ingredients hashmap
-    try (InputStream in = getClass().getResourceAsStream("/utilities/Ingredients.txt")) {
+    try (InputStream in = getClass().getResourceAsStream("Ingredients.txt")) {
       BufferedReader reader = new BufferedReader(new InputStreamReader(in));
       IngredientFile.readIngredients(reader);
     } catch (IOException e) {
@@ -105,7 +105,7 @@ public class MainWindow implements Runnable
       @Override
       public void windowClosing(WindowEvent e) {
         //File file = new File("src/utilities/Ingredients.txt");
-        IngredientFile.writeIngredients("/utilities/Ingredients.txt");
+        IngredientFile.writeIngredients("Ingredients.txt");
         System.exit(0);
       }
     });
