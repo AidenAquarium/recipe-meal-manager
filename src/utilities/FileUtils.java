@@ -274,35 +274,35 @@ public class FileUtils
       {
         return Printable.NO_SUCH_PAGE;
       }
-      
-      // FACTOR FOR RESOLUTION (HIGHER NUMBER = HIGHER RESOLUTION) - (NOTE: EXPONENTIALLY SCALES FILE SIZE FOR PDF)
+
+      // FACTOR FOR RESOLUTION (HIGHER NUMBER = HIGHER RESOLUTION) - (NOTE: EXPONENTIALLY SCALES
+      // FILE SIZE FOR PDF)
       double resolutionScale = 4.0;
 
       Dimension frameSize = frame.getContentPane().getSize();
       int width = (int) (frameSize.width * resolutionScale);
       int height = (int) (frameSize.height * resolutionScale);
-      
+
       BufferedImage buffer = new BufferedImage(width, height, BufferedImage.TYPE_INT_RGB);
       Graphics2D g2d = buffer.createGraphics();
       g2d.scale(resolutionScale, resolutionScale);
       frame.getContentPane().printAll(g2d);
-      
-      
+
       // Calculate scale factor based on scaled image
       double scaleX = pageFormat.getImageableWidth() / width;
       double scaleY = pageFormat.getImageableHeight() / height;
       double fitScale = Math.min(scaleX, scaleY);
-      
+
       // Calculator Center of screen
       double x = (pageFormat.getImageableWidth() - fitScale * width) / 2;
       double y = (pageFormat.getImageableHeight() - fitScale * height) / 2;
-      
+
       // Translate, scale and draw image
       Graphics2D g = (Graphics2D) graphics;
       g.translate(pageFormat.getImageableX() + x, pageFormat.getImageableY() + y);
       g.scale(fitScale, fitScale);
       g.drawImage(buffer, 0, 0, null);
-      
+
       g2d.dispose();
       return Printable.PAGE_EXISTS;
     });
@@ -321,4 +321,3 @@ public class FileUtils
   }
 
 }
-
