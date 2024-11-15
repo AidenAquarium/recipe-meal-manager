@@ -105,10 +105,10 @@ public class MainWindow implements Runnable
       @Override
       public void windowClosing(WindowEvent e) {
         //File file = new File("src/utilities/Ingredients.txt");
-        IngredientFile.writeIngredients("src/utilities/Ingredients.txt");
+        IngredientFile.writeIngredients("/utilities/Ingredients.txt");
         System.exit(0);
       }
-  });
+    });
     
 
     // Create the Menu Bar
