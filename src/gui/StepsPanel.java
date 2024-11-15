@@ -513,7 +513,10 @@ public class StepsPanel extends AbstractEditorPanel implements MouseListener
     }
 
     Step addedStep = new Step(sourceUtensil, destinationUtensil, action, details, steps.size() + 1);
-
+    
+    if (items.contains(stepsStrTemp))
+      return;
+    
     if (items.contains(stepsStrTemp))
     {
       JOptionPane.showMessageDialog(this, "Item already Inserted.");
