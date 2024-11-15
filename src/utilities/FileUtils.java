@@ -224,7 +224,7 @@ public class FileUtils
           }
           catch (IOException | ClassNotFoundException e)
           {
-            e.printStackTrace();
+            //e.printStackTrace();
           }
         });
 
@@ -286,7 +286,7 @@ public class FileUtils
           }
           catch (IOException | ClassNotFoundException e)
           {
-            e.printStackTrace();
+            //e.printStackTrace();
           }
         });
 
@@ -352,7 +352,7 @@ public class FileUtils
       }
       catch (PrinterException e)
       {
-        e.printStackTrace();
+        // Do nothing
       }
     }
   }
