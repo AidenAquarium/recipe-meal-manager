@@ -82,6 +82,7 @@ public class MainWindow implements Runnable
    */
   public void run()
   {
+    //Reads the .txt to the ingredients hashmap
     try (InputStream in = getClass().getResourceAsStream("/utilities/Ingredients.txt")) {
       BufferedReader reader = new BufferedReader(new InputStreamReader(in));
       IngredientFile.readIngredients(reader);
@@ -89,9 +90,6 @@ public class MainWindow implements Runnable
       e.getMessage();
     }
     
-    
-//    File ingredientFile = new File("Ingredients.txt");
-//    IngredientFile.readIngredients(ingredientFile);
 
     // Set up the frame
     JFrame frame = new JFrame(STRINGS.getString("KiLowBites_Main_Window"));

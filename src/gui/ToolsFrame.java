@@ -37,20 +37,20 @@ public abstract class ToolsFrame extends JFrame implements ActionListener
   public ToolsFrame(final String title) {
     initializeFrame(title);
     
-    //Create the Ingredient list with the hashmap
-    Set<String> keys = IngredientFile.ingredients.keySet(); // getting the ingredient names
-    
-    ingredients = new String[keys.size() + 1]; // creating the array to put in the drop down
-    
-    ingredients[0] = ""; // Set the first element as an empty string
-
-    // Copy the keys into the array, starting from index 1
-    int index = 1;
-    for (String key : keys) 
-    {
-      ingredients[index++] = key;
-    }
-    Arrays.sort(ingredients);
+//    //Create the Ingredient list with the hashmap
+//    Set<String> keys = IngredientFile.ingredients.keySet(); // getting the ingredient names
+//    
+//    ingredients = new String[keys.size() + 1]; // creating the array to put in the drop down
+//    
+//    ingredients[0] = ""; // Set the first element as an empty string
+//
+//    // Copy the keys into the array, starting from index 1
+//    int index = 1;
+//    for (String key : keys) 
+//    {
+//      ingredients[index++] = key;
+//    }
+//    Arrays.sort(ingredients);
   }
   
   /**
@@ -121,6 +121,9 @@ public abstract class ToolsFrame extends JFrame implements ActionListener
           icon.getIconHeight() + 5));
     return button;
   }
+  public abstract void setIngredientDropDown();
+  
+  
   
   //Abstract method to handle button actions
   protected abstract void onButtonClicked(ActionEvent e);

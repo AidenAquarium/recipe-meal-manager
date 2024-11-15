@@ -4,8 +4,10 @@ import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.Arrays;
 import java.util.Locale;
 import java.util.ResourceBundle;
+import java.util.Set;
 
 import javax.swing.BoxLayout;
 import javax.swing.JComboBox;
@@ -186,7 +188,7 @@ public class CalorieCalculatorWindow extends ToolsFrame
     JLabel ingredientLabel = new JLabel(STRINGS.getString("Ingredient") + ":");
     
     // Create the ingredient drop-down box
-    ingredientDropDown = new JComboBox<>(ingredients);
+    ingredientDropDown = new JComboBox<>();
     ingredientDropDown.setPreferredSize(new Dimension(100, 20));
     ingredientDropDown.setMaximumSize(new Dimension(100, 20));
     ingredientDropDown.addActionListener(new ActionListener()
@@ -276,10 +278,12 @@ public class CalorieCalculatorWindow extends ToolsFrame
     else if (command.equals("CALC"))
     {
       updateAmount();
-      if (ingredient == null || IngredientFile.ingredients.get(ingredient)[0] == -1 || unit == null
-          || amount == null)
+      if (ingredient == null || unit == null || amount == null)
       {
         JOptionPane.showMessageDialog(null, "All fields must be filled to calculate.");
+      } else if (IngredientFile.ingredients.get(ingredient)[0] == -1) {
+        
+        JOptionPane.showMessageDialog(null, "Ingredient has no associated calorie information.");
       }
       else if (amount < 0)
       {
@@ -313,6 +317,29 @@ public class CalorieCalculatorWindow extends ToolsFrame
     {
       JOptionPane.showMessageDialog(null, "Must enter a valid number.");
       amount = null;
+    }
+  }
+  
+  public void setIngredientDropDown() {
+    //Create the Ingredient list with the hashmap
+    Set<String> keys = IngredientFile.ingredients.keySet(); // getting the ingredient names
+    
+    ingredients = new String[keys.size() + 1]; // creating the array to put in the drop down
+    
+    ingredients[0] = ""; // Set the first element as an empty string
+
+    // Copy the keys into the array, starting from index 1
+    int index = 1;
+    for (String key : keys) 
+    {
+      ingredients[index++] = key;
+    }
+    Arrays.sort(ingredients);
+    
+    ingredientDropDown.removeAllItems();
+    
+    for (String ingredient : ingredients) {
+      ingredientDropDown.addItem(ingredient);
     }
   }
 }

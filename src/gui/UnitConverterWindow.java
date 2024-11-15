@@ -8,6 +8,9 @@ import java.awt.FlowLayout;
 import java.awt.Font;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
+import java.util.Arrays;
 import java.util.Locale;
 import java.util.ResourceBundle;
 import java.util.Set;
@@ -195,7 +198,9 @@ public class UnitConverterWindow extends ToolsFrame
     wrapperPanel.add(bottomPanel, BorderLayout.WEST);
     allPanel.add(wrapperPaneltop);
     allPanel.add(wrapperPanel);
-    add(allPanel);
+    setDefaultCloseOperation(DISPOSE_ON_CLOSE);
+
+    add(allPanel); 
   }
 
   /**
@@ -243,7 +248,7 @@ public class UnitConverterWindow extends ToolsFrame
 
     JLabel ingredientLabel = new JLabel(STRINGS.getString("Ingredient") + colonStr); // creates the Ingredient J label
 
-    ingredientDropDown = new JComboBox<String>(super.ingredients); // creates the dropdown for the
+    ingredientDropDown = new JComboBox<String>(); // creates the dropdown for the
                                                                    // ingredients
     ingredientDropDown.setPreferredSize(new Dimension(100, 20)); // sets the size
     ingredientDropDown.setMaximumSize(new Dimension(100, 20));
@@ -340,6 +345,9 @@ public class UnitConverterWindow extends ToolsFrame
           {
             JOptionPane.showMessageDialog(null,
                 STRINGS.getString("Must_have_an_ingredient_to_convert_between_volume_and_weight"));
+          } else if (IngredientFile.ingredients.get(ingredient.toUpperCase().replace(" ", "_"))[1] < 0) {
+            JOptionPane.showMessageDialog(null,
+                "Ingredient_has_no_associated_density");
           }
           else
           {
@@ -398,4 +406,32 @@ public class UnitConverterWindow extends ToolsFrame
       textField.setText("");
     }
   }
+  
+  /**
+   * Sets the ingredient drop down to the current list of ingredients.
+   */
+  public void setIngredientDropDown() {
+  //Create the Ingredient list with the hashmap
+    Set<String> keys = IngredientFile.ingredients.keySet(); // getting the ingredient names
+    
+    ingredients = new String[keys.size() + 1]; // creating the array to put in the drop down
+    
+    ingredients[0] = ""; // Set the first element as an empty string
+
+    // Copy the keys into the array, starting from index 1
+    int index = 1;
+    for (String key : keys) 
+    {
+      ingredients[index++] = key;
+    }
+    Arrays.sort(ingredients);
+    
+    ingredientDropDown.removeAllItems();
+    
+    for (String ingredient : ingredients) {
+      ingredientDropDown.addItem(ingredient);
+    }
+    
+   }
+  
 }

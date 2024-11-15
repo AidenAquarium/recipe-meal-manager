@@ -18,6 +18,7 @@ import javax.swing.filechooser.FileNameExtensionFilter;
 import javax.swing.filechooser.FileSystemView;
 import utilities.Cuisine;
 import utilities.FileUtils;
+import utilities.IngredientFile;
 
 /**
  * The controller for the main window that handles all the action listeners
@@ -52,6 +53,8 @@ public class MainWindowController implements ActionListener
     // Deals with the exit button
     if (command.equals("EXIT"))
     {
+      File file = new File("src/utilities/Ingredients.txt");
+      IngredientFile.writeIngredients(file);
       System.exit(0);
     }
 
@@ -236,6 +239,7 @@ public class MainWindowController implements ActionListener
     else if (command.equals("CALCALC"))
     {
       toolsFrame = CalorieCalculatorWindow.createInstance();
+      toolsFrame.setIngredientDropDown();
       toolsFrame.setVisible(true);
     }
 
@@ -243,6 +247,7 @@ public class MainWindowController implements ActionListener
     else if (command.equals("UNITSCONV"))
     {
       toolsFrame = UnitConverterWindow.createInstance();
+      toolsFrame.setIngredientDropDown();
       toolsFrame.setVisible(true);
     }
 
