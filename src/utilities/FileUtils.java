@@ -23,6 +23,9 @@ import javax.swing.JOptionPane;
  */
 public class FileUtils
 {
+  /**
+   * Empty constructor (Static class)
+   */
   private FileUtils()
   {
 
@@ -170,6 +173,19 @@ public class FileUtils
     }
   }
 
+  /**
+   * Method for searching for recipes
+   * 
+   * @param path
+   *          Path to search
+   * @param ingredient
+   *          String name of ingredient to search for
+   * @param include
+   *          Boolean for whether to check for if it includes or not
+   * @return A list of recipes
+   * @throws IOException
+   *           If failed to read for any reason
+   */
   public static List<Cuisine> searchRecipe(String path, String ingredient, boolean include)
       throws IOException
   {
@@ -215,6 +231,19 @@ public class FileUtils
     return recipes;
   }
 
+  /**
+   * Method for searching for meals
+   * 
+   * @param path
+   *          Path to search
+   * @param ingredient
+   *          String name of ingredient to search for
+   * @param include
+   *          Boolean for whether to check for if it includes or not
+   * @return A list of meals
+   * @throws IOException
+   *           If failed to read for any reason
+   */
   public static List<Cuisine> searchMeal(String path, String ingredient, boolean include)
       throws IOException
   {
@@ -264,6 +293,14 @@ public class FileUtils
     return meals;
   }
 
+  /**
+   * Method for printing a JFrame
+   * 
+   * @param frame
+   *          The frame to print
+   * @param name
+   *          The name to use for the job (usually cuisine's name)
+   */
   public static void print(JFrame frame, String name)
   {
     PrinterJob job = PrinterJob.getPrinterJob();
