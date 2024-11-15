@@ -368,7 +368,6 @@ public class MealEditorFrame extends AbstractEditorFrame
   public void actionPerformed(final ActionEvent e)
   {
     String command = e.getActionCommand();
-    System.out.println(command);
     if (command.equals(close)) 
     {
       close();
