@@ -280,14 +280,14 @@ public class CalorieCalculatorWindow extends ToolsFrame
       updateAmount();
       if (ingredient == null || unit == null || amount == null)
       {
-        JOptionPane.showMessageDialog(null, "All fields must be filled to calculate.");
+        JOptionPane.showMessageDialog(null, STRINGS.getString("All_fields_must_be_filled_to_calculate"));
       } else if (IngredientFile.ingredients.get(ingredient)[0] == -1) {
         
-        JOptionPane.showMessageDialog(null, "Ingredient has no associated calorie information.");
+        JOptionPane.showMessageDialog(null, STRINGS.getString("Ingredient_has_no_associated_calorie_information"));
       }
       else if (amount < 0)
       {
-        JOptionPane.showMessageDialog(null, "Cannot enter a negative number.");
+        JOptionPane.showMessageDialog(null, STRINGS.getString("Cannot_enter_a_negative_number"));
       }
       else
       {
@@ -298,7 +298,7 @@ public class CalorieCalculatorWindow extends ToolsFrame
         }
         catch (NumberFormatException nfe)
         {
-          JOptionPane.showMessageDialog(null, "Must enter a valid number.");
+          JOptionPane.showMessageDialog(null, STRINGS.getString("Must_enter_a_valid_number"));
         }
       }
     }
@@ -315,7 +315,7 @@ public class CalorieCalculatorWindow extends ToolsFrame
     }
     catch (NumberFormatException nfe)
     {
-      JOptionPane.showMessageDialog(null, "Must enter a valid number.");
+      JOptionPane.showMessageDialog(null, STRINGS.getString("Must_enter_a_valid_number"));
       amount = null;
     }
   }
