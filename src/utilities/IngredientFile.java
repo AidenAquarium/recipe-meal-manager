@@ -116,10 +116,10 @@ public class IngredientFile
    * 
    * @param file the .txt file
    */
-  public static void readIngredients(BufferedReader reader) throws IOException {
+  public static void readIngredients(File file) throws IOException {
     
       ingredients = new HashMap<String, double[]>();
-    
+      BufferedReader reader = new BufferedReader(new FileReader(file));
       String line;
       while ((line = reader.readLine()) != null) {
           if (line.equals("")) {
@@ -139,6 +139,7 @@ public class IngredientFile
           double[] nums = {cals, density};
           ingredients.put(ingredientName, nums); //Adding the ingredient with its associated information
       }
+      reader.close();
   }
   
   /**
@@ -151,8 +152,8 @@ public class IngredientFile
    * 
    * @param file the .txt file to write to
    */
-  public static void writeIngredients(String file) {
-    try (BufferedWriter writer = new BufferedWriter(new FileWriter("/utilities/Ingredients.txt", false))) {
+  public static void writeIngredients(File file) {
+    try (BufferedWriter writer = new BufferedWriter(new FileWriter(file, false))) {
       ingredients.forEach((key, value) -> {
           try {
               writer.write(key + " " + value[0] + " " + value[1]);
