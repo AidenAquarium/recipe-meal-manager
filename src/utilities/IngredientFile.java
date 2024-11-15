@@ -152,7 +152,7 @@ public class IngredientFile
    * @param file the .txt file to write to
    */
   public static void writeIngredients(String file) {
-    try (BufferedWriter writer = new BufferedWriter(new FileWriter("Ingredients.txt", false))) {
+    try (BufferedWriter writer = new BufferedWriter(new FileWriter("/utilities/Ingredients.txt", false))) {
       ingredients.forEach((key, value) -> {
           try {
               writer.write(key + " " + value[0] + " " + value[1]);
