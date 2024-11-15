@@ -91,8 +91,14 @@ public class ShoppingListViewer extends AbstractViewer
                                                                             // looking up in maps
         Double scaledAmount = i.getIngredientAmount() * scaleFactor; // Scaled amount for new num
                                                                      // serves
-        Double scaledPriceFactor = UnitConversion.convert(i.getUnitOfMeasurement(),
-            i.getIngredientAmount(), toUnit, formattedName) * scaleFactor; // Price scaling factor
+        Double scaledPriceFactor;
+        
+        if (i.getUnitOfMeasurement() == Unit.INDIVIDUAL) {
+          scaledPriceFactor = i.getIngredientAmount() * scaleFactor;
+        }else {
+          scaledPriceFactor = UnitConversion.convert(i.getUnitOfMeasurement(),
+              i.getIngredientAmount(), toUnit, formattedName) * scaleFactor; // Price scaling factor
+        }
         Double price = IngredientPrices.getIngredientPrices().get(formattedName)[0]
             * scaledPriceFactor; // Ingredient price
         int aisle = Integer.parseInt(
@@ -137,6 +143,7 @@ public class ShoppingListViewer extends AbstractViewer
       for (Recipe recipe : ((Meal) cuisine).getCuisines()) {
           // Scale ingredients for each recipe
           for (Ingredient ingredient : recipe.getIngredients()) {
+              System.out.println(ingredient.getUnitOfMeasurement());
               String formattedName = ingredient.getName().toUpperCase().replace(" ", "_");
 
               // Scale the ingredient amount based on the scale factor
@@ -147,12 +154,18 @@ public class ShoppingListViewer extends AbstractViewer
                   Ingredient existingIngredient = ingredientMap.get(formattedName);
 
                   // Convert the new ingredient amount to match existing units
-                  double convertedAmount = UnitConversion.convert(
-                      ingredient.getUnitOfMeasurement(),
-                      scaledAmount,
-                      existingIngredient.getUnitOfMeasurement(),
-                      formattedName
-                  );
+                  double convertedAmount;
+                  
+                  if (ingredient.getUnitOfMeasurement() == Unit.INDIVIDUAL) {
+                    convertedAmount = ingredient.getIngredientAmount();
+                  }else {
+                    convertedAmount = UnitConversion.convert(
+                        ingredient.getUnitOfMeasurement(),
+                        scaledAmount,
+                        existingIngredient.getUnitOfMeasurement(),
+                        formattedName
+                    );
+                  }
 
                   // Update the ingredient map with the new scaled amount
                   double newAmount = existingIngredient.getIngredientAmount() + convertedAmount;
