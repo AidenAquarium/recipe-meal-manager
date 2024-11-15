@@ -3,10 +3,15 @@ package testing;
 import org.junit.jupiter.api.*;
 import utilities.Cuisine;
 import utilities.FileUtils;
+import utilities.Ingredient;
 import utilities.Meal;
 import utilities.Recipe;
+import utilities.Unit;
+
 import java.io.*;
 import java.util.ArrayList;
+import java.util.List;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
@@ -25,14 +30,19 @@ public class FileUtilsTest
 
   private Meal testMeal;
   private Recipe testRecipe;
+  private Recipe testRecipe2;
 
   @BeforeEach
   public void setUp() throws IOException
   {
     testMeal = new Meal("Chicken Biryani");
     testRecipe = new Recipe("Rice", 3, new ArrayList<>(), new ArrayList<>(), new ArrayList<>());
+    testRecipe2 = new Recipe("Rice", 3, new ArrayList<>(), new ArrayList<>(), new ArrayList<>());
+    testRecipe.addIngredient(new Ingredient("egg", "egg", 2.0, Unit.OUNCE));
+    testRecipe2.addIngredient(new Ingredient("flour", "powder", 1.0, Unit.POUND));
     testMeal.addCuisine(testRecipe);
-    
+    testMeal.addCuisine(testRecipe2);
+
     FileUtils.save(MEAL_PATH, testMeal);
     FileUtils.save(RECIPE_PATH, testRecipe);
   }
@@ -114,5 +124,47 @@ public class FileUtilsTest
   public void testReadUnsupportedExtension() throws ClassNotFoundException, IOException
   {
     FileUtils.read("test_file.txt");
+  }
+  
+  @Test
+  public void testSearchRecipe() throws IOException {
+    List<Cuisine> results = FileUtils.searchRecipe(RECIPE_PATH, "egg", true);
+    assertTrue(results.size() == 1);
+  }
+  
+  @Test
+  public void testSearchRecipeFalse() throws IOException {
+    List<Cuisine> results = FileUtils.searchRecipe(RECIPE_PATH, "egg", false);
+    assertTrue(results.size() == 0);
+  }
+  
+  @Test
+  public void testSearchMeal() throws IOException {
+    List<Cuisine> results = FileUtils.searchMeal(MEAL_PATH, "egg", true);
+    assertTrue(results.size() == 1);
+  }
+  
+  @Test
+  public void testSearchMealFalse() throws IOException {
+    List<Cuisine> results = FileUtils.searchMeal(MEAL_PATH, "egg", false);
+    assertTrue(results.size() == 0);
+  }
+  
+  @Test
+  public void testSearchMealOneWithOneWithout() throws IOException {
+    List<Cuisine> results = FileUtils.searchMeal(MEAL_PATH, "egg", true);
+    assertTrue(results.size() == 1);
+  }
+  
+  @Test
+  public void testSearchMealOneWithOneWithoutFalse() throws IOException {
+    List<Cuisine> results = FileUtils.searchMeal(MEAL_PATH, "egg", false);
+    assertTrue(results.size() == 0);
+  }
+  
+  @Test
+  public void testSearchMealBothFalse() throws IOException {
+    List<Cuisine> results = FileUtils.searchMeal(MEAL_PATH, "sugar", false);
+    assertTrue(results.size() == 1);
   }
 }

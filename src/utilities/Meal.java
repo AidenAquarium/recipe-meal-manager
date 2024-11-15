@@ -117,6 +117,16 @@ public class Meal implements Cuisine, Serializable
   {
     return name;
   }
+  
+  public double getCalories()
+  {
+    double totalCalories = 0;
+    for (Recipe recipe : cuisines)
+    {
+      totalCalories += recipe.getCalories();
+    }
+    return totalCalories;
+  }
 
   @Override
   public int compareTo(final Cuisine o)
