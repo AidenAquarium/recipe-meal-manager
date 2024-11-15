@@ -10,6 +10,7 @@ import java.util.ResourceBundle;
 
 import javax.swing.BoxLayout;
 import javax.swing.JButton;
+import javax.swing.JDialog;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
@@ -25,7 +26,7 @@ import utilities.IngredientFile;
  * @author Patrick Jabalee-Farrell
  * @version sprint 2
  */
-public class AddIngredientWindow extends JFrame
+public class AddIngredientWindow extends JDialog
 {
   static final ResourceBundle STRINGS = ResourceBundle.getBundle("gui.Language.Strings");
   static final Locale LOCALE = Locale.getDefault();
@@ -33,7 +34,9 @@ public class AddIngredientWindow extends JFrame
   private static final long serialVersionUID = 1L;
   
   private String newIngredient = ""; // going to set this to what is typed into the recipe editor
-                                     // initially
+                   
+  
+  private JLabel nameField;
   private Double calorieInfo = null;
   private Double densityInfo = null;
 
@@ -51,6 +54,7 @@ public class AddIngredientWindow extends JFrame
     setSize(400, 150);
     setLayout(new BorderLayout());
     add(createPanel());
+    setModal(true);
   }
 
   /**
@@ -69,7 +73,7 @@ public class AddIngredientWindow extends JFrame
     JLabel name = new JLabel(STRINGS.getString("Name") + ": ");
 
     // Create the textfield to enter the name in
-    JTextField nameField = new JTextField(newIngredient);
+    nameField = new JLabel(newIngredient);
     nameField.setPreferredSize(new Dimension(60, 20));
     nameField.setMaximumSize(new Dimension(60, 20));
 
@@ -111,6 +115,10 @@ public class AddIngredientWindow extends JFrame
           try
           {
             calorieInfo = Double.parseDouble(cals);
+            if (calorieInfo < 0) {
+              JOptionPane.showMessageDialog(null, STRINGS.getString("Must_enter_a_valid_number"));
+              return;
+            }
           }
           catch (NumberFormatException nfe)
           {
@@ -128,7 +136,11 @@ public class AddIngredientWindow extends JFrame
         {
           try
           {
-            densityInfo = Double.parseDouble(cals);
+            densityInfo = Double.parseDouble(dens);
+            if (densityInfo < 0) {
+              JOptionPane.showMessageDialog(null, STRINGS.getString("Must_enter_a_valid_number")); //**Maybe change to a different message
+              return;
+            }
           }
           catch (NumberFormatException nfe)
           {
@@ -162,10 +174,14 @@ public class AddIngredientWindow extends JFrame
 
     return panel;
   }
+  
+  public void setName(String name) {
+    nameField.setText(name);
+  }
 
-   public static void main(String[] args) {
-   // Create an instance of AddIngredientWindow and make it visible
-   AddIngredientWindow window = new AddIngredientWindow();
-   window.setVisible(true);
-   }
+//   public static void main(String[] args) {
+//   // Create an instance of AddIngredientWindow and make it visible
+//   AddIngredientWindow window = new AddIngredientWindow();
+//   window.setVisible(true);
+//   }
 }

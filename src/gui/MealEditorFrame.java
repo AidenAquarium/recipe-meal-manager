@@ -6,6 +6,10 @@ import java.awt.Container;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.event.ActionEvent;
+import java.awt.event.KeyEvent;
+import java.awt.event.KeyListener;
+import java.beans.PropertyChangeEvent;
+import java.beans.PropertyChangeListener;
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
@@ -94,6 +98,7 @@ public class MealEditorFrame extends AbstractEditorFrame
     JLabel nameLabel = new JLabel(STRINGS.getString("Name") + colonStr);
     nameTextField = new JTextField();
     nameTextField.setPreferredSize(new Dimension(300, nameLabel.getPreferredSize().height));
+    nameTextField.addKeyListener(this);
     Container nameContainer = formatTextInputContainer(nameLabel, nameTextField);
     centerContainer.add(nameContainer);
     
@@ -242,6 +247,7 @@ public class MealEditorFrame extends AbstractEditorFrame
     try
     {
       FileUtils.save(path, saveMeal);
+      deactivateButtons();
     }
     catch (IOException e)
     { }
@@ -356,18 +362,22 @@ public class MealEditorFrame extends AbstractEditorFrame
     {
       items.add(recipe.getName());
     }
+    newButton.setEnabled(true);
   }
 
   @Override
   public void actionPerformed(final ActionEvent e)
   {
     String command = e.getActionCommand();
+    System.out.println(command);
     if (command.equals(close)) 
     {
       close();
     } else if (command.equals(newStr)) 
     {
-      open();
+      reset();
+      deactivateButtons();
+      newButton.setEnabled(false);
     } else if(command.equals(open)) 
     {
       openReset();
@@ -398,6 +408,7 @@ public class MealEditorFrame extends AbstractEditorFrame
         items.remove(index);
       }
       
+      activateButtons();
       itemsList.updateUI();
     }
   }
@@ -442,6 +453,30 @@ public class MealEditorFrame extends AbstractEditorFrame
     }
     recipes.add(parsedRecipe);
     items.add(parsedRecipe.getName());
+    activateButtons();
     itemsList.updateUI();
+  }
+
+
+  @Override
+  public void keyTyped(final KeyEvent e)
+  {
+    activateButtons();
+  }
+
+
+  @Override
+  public void keyPressed(final KeyEvent e)
+  {
+    // TODO Auto-generated method stub
+    
+  }
+
+
+  @Override
+  public void keyReleased(final KeyEvent e)
+  {
+    // TODO Auto-generated method stub
+    
   }
 }

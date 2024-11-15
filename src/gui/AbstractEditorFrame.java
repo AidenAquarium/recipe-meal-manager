@@ -8,7 +8,9 @@ import java.awt.FlowLayout;
 import java.awt.GridLayout;
 import java.awt.Image;
 import java.awt.event.ActionListener;
+import java.awt.event.KeyListener;
 import java.awt.event.WindowEvent;
+import java.beans.PropertyChangeListener;
 import java.net.URL;
 import java.util.ArrayList;
 
@@ -31,7 +33,7 @@ import javax.swing.SwingConstants;
  * @author Aiden Aquino
  * @version 10/27/2024
  */
-public abstract class AbstractEditorFrame extends JFrame implements Editor, ActionListener
+public abstract class AbstractEditorFrame extends JFrame implements Editor, ActionListener, KeyListener
 {
   private static final long serialVersionUID = 1L;
   
@@ -254,7 +256,6 @@ public abstract class AbstractEditorFrame extends JFrame implements Editor, Acti
   
   protected void deactivateButtons() 
   {
-    newButton.setEnabled(false);
     saveButton.setEnabled(false);
     saveAsButton.setEnabled(false);
   }

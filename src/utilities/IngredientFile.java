@@ -1,11 +1,13 @@
 package utilities;
 
 import java.io.BufferedReader;
+import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.util.HashMap;
+import java.util.Map;
 
 /**
  * Controls the file containing all ingredients.
@@ -150,20 +152,32 @@ public class IngredientFile
    * @param file the .txt file to write to
    */
   public static void writeIngredients(File file) {
-    try {
-      FileWriter fileWriter = new FileWriter(file, false);
+    try (BufferedWriter writer = new BufferedWriter(new FileWriter(file, false))) {
       ingredients.forEach((key, value) -> {
-        try
-        {
-          fileWriter.write(key + " " + value[0] + " " + value[1] + "\n");
-        }
-        catch (IOException e)
-        {
-          System.out.println("Error occurred using the fileWriter.write() method: " + e.getMessage());
-        }
+          try {
+              writer.write(key + " " + value[0] + " " + value[1]);
+              writer.newLine();
+          } catch (IOException e) {
+              System.out.println("Error writing ingredient: " + e.getMessage());
+          }
       });
-    } catch (IOException e) {
-      System.out.println("Error occurred while trying to write to the file: " + e.getMessage());
-    }
+  } catch (IOException e) {
+      System.out.println("Error saving ingredients: " + e.getMessage());
   }
+}
+//    FileWriter fileWriter = null;
+//    try {
+//        fileWriter = new FileWriter(path, false);
+//        for (Map.Entry<String, double[]> entry : IngredientFile.ingredients.entrySet()) {
+//            String key = entry.getKey();
+//            double[] value = entry.getValue();
+//            fileWriter.write(key + " " + value[0] + " " + value[1] + "\n");
+//        }
+//        fileWriter.close(); // Ensure all data is written to the file
+//        System.out.println("Ingredients saved successfully.");
+//    } catch (IOException e) {
+//        System.out.println("Error occurred while trying to write to the file: " + e.getMessage());
+//        e.printStackTrace();
+//    }
+//  }
 }
