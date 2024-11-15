@@ -134,7 +134,7 @@ public class ShoppingListViewer extends AbstractViewer
                     .append(numberFormat.format(ingredient.getIngredientAmount())).append(" ")
                     .append(ingredient.getUnitOfMeasurement().toString().toLowerCase()).append(" ")
                     .append(ingredient.getDetails().isEmpty() ? "" : "(" + ingredient.getDetails() + ") ")
-                    .append(entry.getKey()).append(" - ").append(formattedCurrency).append("\n");
+                    .append(ingredient.getName()).append(" - ").append(formattedCurrency).append("\n");
 
             // Accumulate the total price
             totalPrice += totalIngredientPrice;
