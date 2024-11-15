@@ -9,6 +9,9 @@ import java.awt.event.WindowEvent;
 import java.io.File;
 import java.io.FilenameFilter;
 import java.io.IOException;
+import java.net.URISyntaxException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.Locale;
 
 import javax.swing.JFileChooser;
@@ -16,6 +19,8 @@ import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 import javax.swing.filechooser.FileNameExtensionFilter;
 import javax.swing.filechooser.FileSystemView;
+
+import UserGuides.ResourceCopier;
 import utilities.Cuisine;
 import utilities.FileUtils;
 import utilities.IngredientFile;
@@ -53,7 +58,7 @@ public class MainWindowController implements ActionListener
     // Deals with the exit button
     if (command.equals("EXIT"))
     {
-      //File file = new File("src/utilities/Ingredients.txt");
+      // File file = new File("src/utilities/Ingredients.txt");
       IngredientFile.writeIngredients("/utilities/Ingredients.txt");
       System.exit(0);
     }
@@ -86,21 +91,6 @@ public class MainWindowController implements ActionListener
 
       // Show the dialog and wait for the user to select a directory
       int returnValue = directoryChooser.showOpenDialog(null);
-      if (returnValue == JFileChooser.APPROVE_OPTION) {
-          File selectedDirectory = directoryChooser.getSelectedFile();
-          AbstractSearchWindow recipeWindow;
-          try
-          {
-            recipeWindow = new RecipeSearch(selectedDirectory.getAbsolutePath());
-            recipeWindow.setVisible(true);
-          }
-          catch (IOException e1)
-          {
-            // TODO Auto-generated catch block
-            e1.printStackTrace();
-          }
-          //recipeWindow.setVisible(true);
-      } else {
       if (returnValue == JFileChooser.APPROVE_OPTION)
       {
         File selectedDirectory = directoryChooser.getSelectedFile();
@@ -115,8 +105,26 @@ public class MainWindowController implements ActionListener
           // TODO Auto-generated catch block
           e1.printStackTrace();
         }
+        // recipeWindow.setVisible(true);
       }
-    }
+      else
+      {
+        if (returnValue == JFileChooser.APPROVE_OPTION)
+        {
+          File selectedDirectory = directoryChooser.getSelectedFile();
+          AbstractSearchWindow recipeWindow;
+          try
+          {
+            recipeWindow = new RecipeSearch(selectedDirectory.getAbsolutePath());
+            recipeWindow.setVisible(true);
+          }
+          catch (IOException e1)
+          {
+            // TODO Auto-generated catch block
+            e1.printStackTrace();
+          }
+        }
+      }
     }
 
     // Deals with the meals button
@@ -133,21 +141,6 @@ public class MainWindowController implements ActionListener
 
       // Show the dialog and wait for the user to select a directory
       int returnValue = directoryChooser.showOpenDialog(null);
-      if (returnValue == JFileChooser.APPROVE_OPTION) {
-          File selectedDirectory = directoryChooser.getSelectedFile();
-          AbstractSearchWindow mealWindow;
-          try
-          {
-            mealWindow = new MealSearch(selectedDirectory.getAbsolutePath());
-            mealWindow.setVisible(true);
-          }
-          catch (IOException e1)
-          {
-            // TODO Auto-generated catch block
-            e1.printStackTrace();
-          }
-          //mealWindow.setVisible(true);
-      } else {
       if (returnValue == JFileChooser.APPROVE_OPTION)
       {
         File selectedDirectory = directoryChooser.getSelectedFile();
@@ -162,8 +155,26 @@ public class MainWindowController implements ActionListener
           // TODO Auto-generated catch block
           e1.printStackTrace();
         }
+        // mealWindow.setVisible(true);
       }
-    }
+      else
+      {
+        if (returnValue == JFileChooser.APPROVE_OPTION)
+        {
+          File selectedDirectory = directoryChooser.getSelectedFile();
+          AbstractSearchWindow mealWindow;
+          try
+          {
+            mealWindow = new MealSearch(selectedDirectory.getAbsolutePath());
+            mealWindow.setVisible(true);
+          }
+          catch (IOException e1)
+          {
+            // TODO Auto-generated catch block
+            e1.printStackTrace();
+          }
+        }
+      }
     }
 
     // Deals with the shopping button
@@ -260,14 +271,28 @@ public class MainWindowController implements ActionListener
         htmlFilePath = "User_guide_it_IT.html";
       }
 
-      File htmlFile = new File(htmlFilePath);
       try
       {
-        Desktop.getDesktop().browse(htmlFile.toURI());// opens user guide in default web browser
+        Path tempDirectory = ResourceCopier.copyResourcesToTemp("test", "Guides");
+        System.out.println("hi" + tempDirectory);
+
+        Path htmlFile = tempDirectory.resolve(htmlFilePath);
+
+        if (Files.exists(htmlFile))
+        {
+          System.out.println("HTML file path: " + htmlFile);
+
+          Desktop desktop = Desktop.getDesktop();
+          desktop.browse(htmlFile.toUri());
+        }
+        else
+        {
+          System.out.println("HTML file not found: " + htmlFile.getFileName());
+        }
       }
-      catch (IOException e1)
+      catch (IOException | URISyntaxException e11)
       {
-        e1.printStackTrace();
+        e11.printStackTrace();
       }
     }
   }
