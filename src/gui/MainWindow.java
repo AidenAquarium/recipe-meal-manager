@@ -3,6 +3,8 @@ package gui;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Image;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.IOException;
@@ -96,6 +98,18 @@ public class MainWindow implements Runnable
     frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
     JPanel contentPane = (JPanel) frame.getContentPane();
     contentPane.setLayout(new BorderLayout());
+    
+    
+    //Add an window listener to the main window so all the ingredients are saved.
+    frame.addWindowListener(new WindowAdapter() {
+      @Override
+      public void windowClosing(WindowEvent e) {
+        File file = new File("src/utilities/Ingredients.txt");
+        IngredientFile.writeIngredients(file);
+        System.exit(0);
+      }
+  });
+    
 
     // Create the Menu Bar
     menuBar = new JMenuBar();
