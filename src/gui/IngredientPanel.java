@@ -327,7 +327,6 @@ public class IngredientPanel extends AbstractEditorPanel
       
     }
     
-    System.out.println(IngredientFile.ingredients.keySet());
     // Parse the ingredient to add to the JList
     String itemStr = item.toString();
     // if the lists contains the ingredient already, declare its already inserted 
