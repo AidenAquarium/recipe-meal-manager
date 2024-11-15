@@ -104,8 +104,8 @@ public class MainWindow implements Runnable
     frame.addWindowListener(new WindowAdapter() {
       @Override
       public void windowClosing(WindowEvent e) {
-        File file = new File("src/utilities/Ingredients.txt");
-        IngredientFile.writeIngredients(file);
+        //File file = new File("src/utilities/Ingredients.txt");
+        IngredientFile.writeIngredients("src/utilities/Ingredients.txt");
         System.exit(0);
       }
   });
