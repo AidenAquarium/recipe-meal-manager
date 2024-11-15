@@ -116,10 +116,6 @@ public class MainWindowController implements ActionListener
           e1.printStackTrace();
         }
       }
-      else
-      {
-        JOptionPane.showMessageDialog(null, "No directory selected");
-      }
     }
     }
 

@@ -54,7 +54,7 @@ public class RecipeSearch extends AbstractSearchWindow
             catch (IOException e1)
             {
               // TODO Auto-generated catch block
-              e1.printStackTrace();
+              JOptionPane.showMessageDialog(null, "Invalid directory selected");
             }
           } else {
             try
