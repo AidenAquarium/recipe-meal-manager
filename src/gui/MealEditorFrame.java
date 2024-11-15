@@ -70,7 +70,7 @@ public class MealEditorFrame extends AbstractEditorFrame
   private final String nameStr = "Name";
   private final String rcp = "rcp";
   private final String mel = "mel";
-  private final String mealFiles = ".mels";
+  private final String mealFiles = ".mel";
   private final String colonStr = ": "; 
   private final String dot = ".";
   

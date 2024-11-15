@@ -329,7 +329,7 @@ public class RecipeEditorFrame extends AbstractEditorFrame
     /*
      * Get the file's path
      */
-    FileNameExtensionFilter filter = new FileNameExtensionFilter(dot, rcp);
+    FileNameExtensionFilter filter = new FileNameExtensionFilter(dot + rcp, rcp);
     JFileChooser fileChooser = new JFileChooser();
     fileChooser.setFileFilter(filter);
     fileChooser.setDialogType(JFileChooser.OPEN_DIALOG);

@@ -195,6 +195,20 @@ public class Recipe implements Cuisine, Serializable
   {
     utensils.remove(utensil);
   }
+  
+  /**
+   * @return the number of calories in all of the ingredients and Recipes in this Recipe combined.
+   */
+  public double getCalories() {
+    // This method will need to be updated once the Embedded Recipes story is implemented
+    double totalCalories = 0;
+    for (Ingredient ingredient: ingredients)
+    {
+      totalCalories += CalorieCalculator.getCalories(ingredient.getName(),
+          ingredient.getIngredientAmount(), ingredient.getUnitOfMeasurement());
+    }
+    return totalCalories;
+  }
 
   /**
    * compareTo method for Recipe Objects.

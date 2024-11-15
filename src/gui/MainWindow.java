@@ -85,11 +85,15 @@ public class MainWindow implements Runnable
   public void run()
   {
     //Reads the .txt to the ingredients hashmap
-    try (InputStream in = getClass().getResourceAsStream("/utilities/Ingredients.txt")) {
-      BufferedReader reader = new BufferedReader(new InputStreamReader(in));
-      IngredientFile.readIngredients(reader);
-    } catch (IOException e) {
-      e.getMessage();
+    File path = new File("Ingredients.txt");
+    try
+    {
+      IngredientFile.readIngredients(path);
+    }
+    catch (IOException e)
+    {
+      // TODO Auto-generated catch block
+      e.printStackTrace();
     }
     
 
@@ -104,8 +108,8 @@ public class MainWindow implements Runnable
     frame.addWindowListener(new WindowAdapter() {
       @Override
       public void windowClosing(WindowEvent e) {
-        //File file = new File("src/utilities/Ingredients.txt");
-        IngredientFile.writeIngredients("/utilities/Ingredients.txt");
+        File file = new File("Ingredients.txt");
+        IngredientFile.writeIngredients(file);
         System.exit(0);
       }
     });
@@ -221,7 +225,7 @@ public class MainWindow implements Runnable
     menuBar.add(help);
 
     // add the KiLowBites image
-    ImageIcon logo = new ImageIcon(this.getClass().getResource("../icons/KILowBites_Logo.png"));
+    ImageIcon logo = new ImageIcon(this.getClass().getResource("/icons/KILowBites_Logo.png"));
 
     Image orgImg = logo.getImage();
     Image newImg = orgImg.getScaledInstance(orgImg.getWidth(contentPane),
