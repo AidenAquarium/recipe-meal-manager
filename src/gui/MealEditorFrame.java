@@ -7,9 +7,6 @@ import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.KeyEvent;
-import java.awt.event.KeyListener;
-import java.beans.PropertyChangeEvent;
-import java.beans.PropertyChangeListener;
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
@@ -70,10 +67,12 @@ public class MealEditorFrame extends AbstractEditorFrame
   private final String delete = STRINGS.getString("Delete");
   private final String add = "Add";
   private final String noSuch = STRINGS.getString("No_Such_File_Found");
+  private final String nameStr = "Name";
   private final String rcp = "rcp";
   private final String mel = "mel";
   private final String mealFiles = ".mels";
   private final String colonStr = ": "; 
+  private final String dot = ".";
   
   /**
    * Ctor.
@@ -95,7 +94,7 @@ public class MealEditorFrame extends AbstractEditorFrame
     centerContainer.add(Box.createVerticalGlue());
     
     // Create name container
-    JLabel nameLabel = new JLabel(STRINGS.getString("Name") + colonStr);
+    JLabel nameLabel = new JLabel(STRINGS.getString(nameStr) + colonStr);
     nameTextField = new JTextField();
     nameTextField.setPreferredSize(new Dimension(300, nameLabel.getPreferredSize().height));
     nameTextField.addKeyListener(this);
@@ -205,7 +204,7 @@ public class MealEditorFrame extends AbstractEditorFrame
     
     // Save to path
     String path = fileChooser.getCurrentDirectory().getAbsolutePath() 
-          + File.separator + fileChooser.getSelectedFile().getName() + mel;
+          + File.separator + fileChooser.getSelectedFile().getName() + dot + mel;
     saveCurrent(path);
   }
   
@@ -220,7 +219,7 @@ public class MealEditorFrame extends AbstractEditorFrame
     String invalid = "";
     
     if (nameTextField.getText().strip().length() == 0) 
-      invalid += "Name";
+      invalid += nameStr;
     
     if (invalid.length() != 0) 
       JOptionPane.showMessageDialog(this, 
@@ -265,7 +264,7 @@ public class MealEditorFrame extends AbstractEditorFrame
     
     // Check to see if there is a file saved under the recipe name
     String path = fileChooser.getCurrentDirectory().getAbsolutePath() 
-          + File.separator + nameTextField.getText() + "." + mel;
+          + File.separator + nameTextField.getText() + dot + mel;
     try
     {
       FileUtils.read(path);
