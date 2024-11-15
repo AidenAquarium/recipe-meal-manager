@@ -40,10 +40,10 @@ public class RecipeSearch extends AbstractSearchWindow
     search.addActionListener(new ActionListener() {
       public void actionPerformed(ActionEvent e) {
         if (containsBox.getSelectedItem().equals("")) {
-          JOptionPane.showMessageDialog(null, STRINGS.getString("Must_fill_out_everything"));
+          JOptionPane.showMessageDialog(null, STRINGS.getString("Must_Fill_out_everything"));
           return;
         } else if (ingredientField.getText().equals("")) {
-          JOptionPane.showMessageDialog(null, STRINGS.getString("Must_fill_out_everything"));
+          JOptionPane.showMessageDialog(null, STRINGS.getString("Must_Fill_out_everything"));
           return;
         } else {
           if (containsBox.getSelectedItem().equals("Yes")) {
