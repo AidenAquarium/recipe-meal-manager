@@ -24,6 +24,11 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.ResourceBundle;
 
+/**
+ * Window for displaying the itemized and total cost of a Cuisine (Meal or Recipe)
+ * 
+ * @author Alston Knight
+ */
 public class ShoppingListViewer extends AbstractViewer
 {
 
@@ -39,117 +44,150 @@ public class ShoppingListViewer extends AbstractViewer
   // CAN BE MODIFED
   private Unit toUnit = Unit.OUNCE;
 
+  /**
+   * Constructor for the Viewer
+   * 
+   * @param cuisine
+   *          Cuisine to use in the viewer
+   */
   public ShoppingListViewer(Cuisine cuisine)
   {
     this.cuisine = cuisine;
     setup(cuisine.getName());
   }
 
-  // TODO: Handle location and prices
-  private void updateShoppingListTextArea(int numServes) {
+  /**
+   * Method for updating the text area when the user enters a new number of serves
+   * 
+   * @param numServes
+   *          The new number of serves
+   */
+  private void updateShoppingListTextArea(int numServes)
+  {
     StringBuilder shoppingListText = new StringBuilder(); // String builder for printing items
-    double scaleFactor = numServes / (double) cuisine.getNumServes(); // Factor of scaling (new / original)
+    double scaleFactor = numServes / (double) cuisine.getNumServes(); // Factor of scaling (new /
+                                                                      // original)
 
-    DecimalFormat numberFormat = new DecimalFormat("#.00"); // Formatter for 2 decimal places price and amounts
+    DecimalFormat numberFormat = new DecimalFormat("#.00"); // Formatter for 2 decimal places price
+                                                            // and amounts
     DecimalFormat numberFormatAisle = new DecimalFormat("#"); // Formatter for aisle no decimal
-    NumberFormat localizedCurrencyFormat = NumberFormat.getCurrencyInstance(); // Formatter for currency
+    NumberFormat localizedCurrencyFormat = NumberFormat.getCurrencyInstance(); // Formatter for
+                                                                               // currency
 
     Double totalPrice = 0.0; // Variable for storing the total price
 
-    if (cuisine instanceof Recipe) {
-        // Loop through the ingredients of the recipe
-        for (Ingredient i : ((Recipe) cuisine).getIngredients()) {
-            String formattedName = i.getName().toUpperCase().replace(" ", "_"); // Formatted name for looking up in maps
-            Double scaledAmount = i.getIngredientAmount() * scaleFactor; // Scaled amount for new num serves
-            Double scaledPriceFactor = UnitConversion.convert(i.getUnitOfMeasurement(),
-                    i.getIngredientAmount(), toUnit, formattedName) * scaleFactor; // Price scaling factor
-            String aisle = numberFormatAisle.format(IngredientPrices.getIngredientPrices().get(formattedName)[1]);
-            Double price = IngredientPrices.getIngredientPrices().get(formattedName)[0] * scaledPriceFactor; // Ingredient price
-            String formattedCurrency = localizedCurrencyFormat.format(price); // Formatted currency
+    if (cuisine instanceof Recipe)
+    {
+      // Loop through the ingredients of the recipe
+      for (Ingredient i : ((Recipe) cuisine).getIngredients())
+      {
+        String formattedName = i.getName().toUpperCase().replace(" ", "_"); // Formatted name for
+                                                                            // looking up in maps
+        Double scaledAmount = i.getIngredientAmount() * scaleFactor; // Scaled amount for new num
+                                                                     // serves
+        Double scaledPriceFactor = UnitConversion.convert(i.getUnitOfMeasurement(),
+            i.getIngredientAmount(), toUnit, formattedName) * scaleFactor; // Price scaling factor
+        String aisle = numberFormatAisle
+            .format(IngredientPrices.getIngredientPrices().get(formattedName)[1]);
+        Double price = IngredientPrices.getIngredientPrices().get(formattedName)[0]
+            * scaledPriceFactor; // Ingredient price
+        String formattedCurrency = localizedCurrencyFormat.format(price); // Formatted currency
 
-            // Append ingredient details to the shopping list text
-            shoppingListText.append(STRINGS.getString("Aisle")).append(" ").append(aisle).append(" - ")
-                    .append(numberFormat.format(scaledAmount)).append(" ").append(i.getUnitOfMeasurement().toString().toLowerCase())
-                    .append(" ").append(i.getDetails().isEmpty() ? "" : "(" + i.getDetails() + ") ").append(i.getName())
-                    .append(" - ").append(formattedCurrency).append("\n");
+        // Append ingredient details to the shopping list text
+        shoppingListText.append(STRINGS.getString("Aisle")).append(" ").append(aisle).append(" - ")
+            .append(numberFormat.format(scaledAmount)).append(" ")
+            .append(i.getUnitOfMeasurement().toString().toLowerCase()).append(" ")
+            .append(i.getDetails().isEmpty() ? "" : "(" + i.getDetails() + ") ").append(i.getName())
+            .append(" - ").append(formattedCurrency).append("\n");
 
-            totalPrice += price;
+        totalPrice += price;
+      }
+    }
+    else if (cuisine instanceof Meal)
+    {
+      // Clear the shopping list text each time before appending new values
+      shoppingListText = new StringBuilder(); // Reset shopping list content
+
+      // Map for ingredients, used for checking duplicates
+      Map<String, Ingredient> ingredientMap = new HashMap<>();
+
+      // Determine the scaling factor for the Meal
+      double scaleFactorForMeal = (double) numServes / cuisine.getNumServes();
+
+      // Loop through each recipe in the meal
+      for (Recipe recipe : ((Meal) cuisine).getCuisines())
+      {
+        // Scale ingredients for each recipe
+        for (Ingredient ingredient : recipe.getIngredients())
+        {
+          String formattedName = ingredient.getName().toUpperCase().replace(" ", "_");
+
+          // Scale the ingredient amount based on the scale factor
+          double scaledAmount = ingredient.getIngredientAmount() * scaleFactorForMeal;
+
+          // If the ingredient is already in the map, update its amount
+          if (ingredientMap.containsKey(formattedName))
+          {
+            Ingredient existingIngredient = ingredientMap.get(formattedName);
+
+            // Convert the new ingredient amount to match existing units
+            double convertedAmount = UnitConversion.convert(ingredient.getUnitOfMeasurement(),
+                scaledAmount, existingIngredient.getUnitOfMeasurement(), formattedName);
+
+            // Update the ingredient map with the new scaled amount
+            double newAmount = existingIngredient.getIngredientAmount() + convertedAmount;
+            ingredientMap.put(formattedName,
+                new Ingredient(existingIngredient.getName(), existingIngredient.getDetails(),
+                    newAmount, existingIngredient.getUnitOfMeasurement()));
+          }
+          else
+          {
+            // If the ingredient isn't in the map, add it with the scaled amount
+            ingredientMap.put(formattedName, new Ingredient(ingredient.getName(),
+                ingredient.getDetails(), scaledAmount, ingredient.getUnitOfMeasurement()));
+          }
         }
-    } else if (cuisine instanceof Meal) {
-        // Clear the shopping list text each time before appending new values
-        shoppingListText = new StringBuilder(); // Reset shopping list content
+      }
 
-        // Map for ingredients, used for checking duplicates
-        Map<String, Ingredient> ingredientMap = new HashMap<>();
+      // Process and display the scaled ingredients for the shopping list
+      for (Map.Entry<String, Ingredient> entry : ingredientMap.entrySet())
+      {
+        Ingredient ingredient = entry.getValue();
+        double aisleNumber = IngredientPrices.getIngredientPrices().get(entry.getKey())[1];
+        double unitPrice = IngredientPrices.getIngredientPrices().get(entry.getKey())[0];
 
-        // Determine the scaling factor for the Meal
-        double scaleFactorForMeal = (double) numServes / cuisine.getNumServes();
+        // Calculate the total price for the ingredient
+        double totalIngredientPrice = unitPrice
+            * UnitConversion.convert(ingredient.getUnitOfMeasurement(),
+                ingredient.getIngredientAmount(), toUnit, entry.getKey());
 
-        // Loop through each recipe in the meal
-        for (Recipe recipe : ((Meal) cuisine).getCuisines()) {
-            // Scale ingredients for each recipe
-            for (Ingredient ingredient : recipe.getIngredients()) {
-                String formattedName = ingredient.getName().toUpperCase().replace(" ", "_");
+        // Format aisle and currency
+        String aisle = numberFormatAisle.format(aisleNumber);
+        String formattedCurrency = localizedCurrencyFormat.format(totalIngredientPrice);
 
-                // Scale the ingredient amount based on the scale factor
-                double scaledAmount = ingredient.getIngredientAmount() * scaleFactorForMeal;
+        // Append the ingredient details to the shopping list
+        shoppingListText.append(STRINGS.getString("Aisle")).append(" ").append(aisle).append(" - ")
+            .append(numberFormat.format(ingredient.getIngredientAmount())).append(" ")
+            .append(ingredient.getUnitOfMeasurement().toString().toLowerCase()).append(" ")
+            .append(ingredient.getDetails().isEmpty() ? "" : "(" + ingredient.getDetails() + ") ")
+            .append(ingredient.getName()).append(" - ").append(formattedCurrency).append("\n");
 
-                // If the ingredient is already in the map, update its amount
-                if (ingredientMap.containsKey(formattedName)) {
-                    Ingredient existingIngredient = ingredientMap.get(formattedName);
-
-                    // Convert the new ingredient amount to match existing units
-                    double convertedAmount = UnitConversion.convert(ingredient.getUnitOfMeasurement(),
-                            scaledAmount, existingIngredient.getUnitOfMeasurement(), formattedName);
-
-                    // Update the ingredient map with the new scaled amount
-                    double newAmount = existingIngredient.getIngredientAmount() + convertedAmount;
-                    ingredientMap.put(formattedName, new Ingredient(existingIngredient.getName(),
-                            existingIngredient.getDetails(), newAmount, existingIngredient.getUnitOfMeasurement()));
-                } else {
-                    // If the ingredient isn't in the map, add it with the scaled amount
-                    ingredientMap.put(formattedName, new Ingredient(ingredient.getName(),
-                            ingredient.getDetails(), scaledAmount, ingredient.getUnitOfMeasurement()));
-                }
-            }
-        }
-
-        // Process and display the scaled ingredients for the shopping list
-        for (Map.Entry<String, Ingredient> entry : ingredientMap.entrySet()) {
-            Ingredient ingredient = entry.getValue();
-            double aisleNumber = IngredientPrices.getIngredientPrices().get(entry.getKey())[1];
-            double unitPrice = IngredientPrices.getIngredientPrices().get(entry.getKey())[0];
-
-            // Calculate the total price for the ingredient
-            double totalIngredientPrice = unitPrice
-                    * UnitConversion.convert(ingredient.getUnitOfMeasurement(),
-                            ingredient.getIngredientAmount(), toUnit, entry.getKey());
-
-            // Format aisle and currency
-            String aisle = numberFormatAisle.format(aisleNumber);
-            String formattedCurrency = localizedCurrencyFormat.format(totalIngredientPrice);
-
-            // Append the ingredient details to the shopping list
-            shoppingListText.append(STRINGS.getString("Aisle")).append(" ").append(aisle).append(" - ")
-                    .append(numberFormat.format(ingredient.getIngredientAmount())).append(" ")
-                    .append(ingredient.getUnitOfMeasurement().toString().toLowerCase()).append(" ")
-                    .append(ingredient.getDetails().isEmpty() ? "" : "(" + ingredient.getDetails() + ") ")
-                    .append(ingredient.getName()).append(" - ").append(formattedCurrency).append("\n");
-
-            // Accumulate the total price
-            totalPrice += totalIngredientPrice;
-        }
+        // Accumulate the total price
+        totalPrice += totalIngredientPrice;
+      }
     }
 
     // Append the total price at the end of the shopping list
-    shoppingListText.append("\n").append(STRINGS.getString("Total_price"))
-            .append(" ").append(localizedCurrencyFormat.format(totalPrice));
+    shoppingListText.append("\n").append(STRINGS.getString("Total_price")).append(" ")
+        .append(localizedCurrencyFormat.format(totalPrice));
 
     // Update the shopping list text area
     shoppingListTextArea.setText(shoppingListText.toString());
-}
+  }
 
-
+  /**
+   * Method for initializing the JFrame components
+   */
   @Override
   protected void initializeComponents()
   {
@@ -176,6 +214,7 @@ public class ShoppingListViewer extends AbstractViewer
       @Override
       public void keyPressed(KeyEvent e)
       {
+        // If the user presses enter update the display
         if (e.getKeyCode() == KeyEvent.VK_ENTER)
         {
           try
@@ -208,6 +247,9 @@ public class ShoppingListViewer extends AbstractViewer
         STRINGS.getString("Shopping_List"));
   }
 
+  /**
+   * Method for laying out the components in the correct layout
+   */
   @Override
   protected void layoutComponents()
   {
@@ -231,6 +273,15 @@ public class ShoppingListViewer extends AbstractViewer
     add(shoppingListScrollPane, BorderLayout.CENTER);
   }
 
+  /**
+   * Helper method for creating a formatted scroll pane
+   * 
+   * @param textArea
+   *          The text area to use
+   * @param title
+   *          The title of the border
+   * @return the constructed scroll pane
+   */
   private JScrollPane createScrollPane(JTextArea textArea, String title)
   {
     JScrollPane scrollPane = new JScrollPane(textArea);
@@ -240,7 +291,7 @@ public class ShoppingListViewer extends AbstractViewer
   }
 
   /**
-   * Placeholder method for printing the shopping list.
+   * Method for handling printing NOTE: This is needed due to the how to frame is referenced
    */
   private void print()
   {

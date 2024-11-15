@@ -17,9 +17,8 @@ import java.util.Locale;
 import java.util.ResourceBundle;
 
 /**
- * ProcessViewer is a GUI component that displays the utensils and steps required for a given
- * Cuisine (either a Recipe or a Meal). It allows users to view the necessary utensils and steps,
- * and also provides a print button to print the process.
+ * ProcessViewer Class for displaying utensils and steps in a Cuisine (Meal or Recipe)
+ * 
  * @author Alston Knight
  */
 public class ProcessViewer extends AbstractViewer
@@ -29,6 +28,7 @@ public class ProcessViewer extends AbstractViewer
   static final ResourceBundle STRINGS = ResourceBundle.getBundle("gui.Language.Strings");
   private static final long serialVersionUID = 1L;
   private Cuisine cuisine;
+  @SuppressWarnings("unused")
   private JPanel topPanel;
   private JTextArea utensilsTextArea;
   private JScrollPane utensilsScrollPane;
@@ -157,7 +157,7 @@ public class ProcessViewer extends AbstractViewer
   }
 
   /**
-   * Prints the process, such as steps or utensils. (Currently a placeholder function.)
+   * Prints the process, such as steps or utensils.
    */
   private void print()
   {
