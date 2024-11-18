@@ -197,12 +197,18 @@ public class ShoppingListViewer extends AbstractViewer
           double unitPrice = IngredientPrices.getIngredientPrices().get(entry.getKey())[0];
 
           // Calculate the total price for the ingredient
-          double totalIngredientPrice = unitPrice * UnitConversion.convert(
-              ingredient.getUnitOfMeasurement(),
-              ingredient.getIngredientAmount(),
-              toUnit,
-              entry.getKey()
-          );
+          double totalIngredientPrice;
+          
+          if (ingredient.getUnitOfMeasurement() == Unit.INDIVIDUAL) {
+            totalIngredientPrice = unitPrice * ingredient.getIngredientAmount();
+          }else {
+            totalIngredientPrice = unitPrice * UnitConversion.convert(
+                ingredient.getUnitOfMeasurement(),
+                ingredient.getIngredientAmount(),
+                toUnit,
+                entry.getKey()
+            );
+          }
 
           // Format aisle and shopping list line
           int aisle = (int) aisleNumber;
