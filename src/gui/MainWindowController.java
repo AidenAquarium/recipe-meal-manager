@@ -275,20 +275,13 @@ public class MainWindowController implements ActionListener
       try
       {
         Path tempDirectory = ResourceCopier.copyResourcesToTemp("test", "Guides");
-        System.out.println("hi" + tempDirectory);
-
+        System.out.println(tempDirectory);
         Path htmlFile = tempDirectory.resolve(htmlFilePath);
 
         if (Files.exists(htmlFile))
         {
-          System.out.println("HTML file path: " + htmlFile);
-
           Desktop desktop = Desktop.getDesktop();
           desktop.browse(htmlFile.toUri());
-        }
-        else
-        {
-          System.out.println("HTML file not found: " + htmlFile.getFileName());
         }
       }
       catch (IOException | URISyntaxException e11)
