@@ -19,6 +19,7 @@ public class Step implements Serializable
   private String action;
   private String details;
   private int position;
+  private int timing;
 
   /**
    * Default Constructor for Step objects.
@@ -46,12 +47,13 @@ public class Step implements Serializable
    *          the action performed
    * @param position
    *          the position of the step in time to others
+   * @param timing the timing of the step
    * 
    * @throws IllegalArgumentException
    *           Throws if any argument is null or empty.
    */
   public Step(final Ingredient ingredient, final Utensil destinationUtensil, final String action,
-      final String details, final int position)
+      final String details, final int position, final int timing)
   {
     this.ingredient = new ArrayList<>();
     this.ingredient.add(ingredient);
@@ -59,6 +61,7 @@ public class Step implements Serializable
     this.action = action;
     this.details = details;
     this.position = position;
+    this.timing = timing;
   }
 
   /**
@@ -79,7 +82,7 @@ public class Step implements Serializable
    *           Throws if any argument is null or empty.
    */
   public Step(final Utensil sourceUtensil, final Utensil destinationUtensil, final String action,
-      final String details, final int position)
+      final String details, final int position, final int timing)
   {
     this.ingredient = sourceUtensil.getIngredients();
     this.ingredientUntensil = sourceUtensil;
@@ -87,6 +90,7 @@ public class Step implements Serializable
     this.action = action;
     this.details = details;
     this.position = position;
+    this.timing = timing;
   }
 
   /**
@@ -108,7 +112,7 @@ public class Step implements Serializable
   {
     return destinationUtensil;
   }
-  
+
   /**
    * Getter for ingredient utensil.
    * 
@@ -147,6 +151,16 @@ public class Step implements Serializable
   public int getPosition()
   {
     return position;
+  }
+  
+  /**
+   * The getter for the timing.
+   * 
+   * @return the position of the step
+   */
+  public int getTiming()
+  {
+    return timing;
   }
 
   /**
@@ -195,8 +209,8 @@ public class Step implements Serializable
       ingredientString = ingredient.get(0).toString();
     }
     String space = " ";
-    return action + space + ingredientString
-          + space + destinationUtensil.toString() + space + details;
+    return action + space + ingredientString + space + destinationUtensil.toString() + space
+        + details;
   }
 
 }

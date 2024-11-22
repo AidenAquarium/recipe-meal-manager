@@ -22,8 +22,8 @@ public class StepTest
     utensil.addIngredient(ingredient);
 
     defaultStep = new Step();
-    customStep = new Step(ingredient, utensil, "Mix", "Mix all ingredients", 1);
-    utensilIngredientStep = new Step(utensil, utensil, "Mix", "Mix all ingredients", 1);
+    customStep = new Step(ingredient, utensil, "Mix", "Mix all ingredients", 1 , -1);
+    utensilIngredientStep = new Step(utensil, utensil, "Mix", "Mix all ingredients", 1, -1);
   }
 
   @Test
@@ -97,9 +97,9 @@ public class StepTest
   @Test
   public void testCompareTo()
   {
-    Step step1 = new Step(utensil, null, "", "", 1);
-    Step step2 = new Step(utensil, null, "", "", 3);
-    Step step3 = new Step(utensil, null, "", "", 1);
+    Step step1 = new Step(utensil, null, "", "", 1, -1);
+    Step step2 = new Step(utensil, null, "", "", 3, -1);
+    Step step3 = new Step(utensil, null, "", "", 1, -1);
 
     // Compare when this step should come first
     assertTrue(step1.compareTo(step2) < 0);

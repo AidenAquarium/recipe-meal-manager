@@ -4,7 +4,6 @@ import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
-
 /**
  * A representation of the utensils, ingredients, and steps used to prepare a particular dish.
  *
@@ -13,7 +12,7 @@ import java.util.List;
  */
 public class Recipe implements Cuisine, Serializable
 
-{  
+{
   /**
    * 
    */
@@ -23,6 +22,7 @@ public class Recipe implements Cuisine, Serializable
   private List<Step> steps;
   private List<Ingredient> ingredients;
   private List<Utensil> utensils;
+  private int totalTime;
 
   /**
    * Creates a Recipe with empty attributes that serves 0 people.
@@ -54,6 +54,13 @@ public class Recipe implements Cuisine, Serializable
     this.steps = steps;
     this.ingredients = ingredients;
     this.utensils = utensils;
+    for (int i = 0; i < steps.size(); i++)
+    {
+      if (steps.get(i).getTiming() != -1)
+      {
+        totalTime += steps.get(i).getTiming();
+      }
+    }
   }
 
   /**
@@ -82,6 +89,14 @@ public class Recipe implements Cuisine, Serializable
   {
     return numServes;
   }
+  
+  /**
+   * @return the number of people served by this Recipe.
+   */
+  public int getTotalTiming()
+  {
+    return totalTime;
+  }
 
   /**
    * Sets the number of people served by this Recipe.
@@ -93,6 +108,8 @@ public class Recipe implements Cuisine, Serializable
   {
     this.numServes = numServes;
   }
+  
+  
 
   /**
    * @return the list of Step objects performed in this Recipe, sorted by their position values.
@@ -195,14 +212,15 @@ public class Recipe implements Cuisine, Serializable
   {
     utensils.remove(utensil);
   }
-  
+
   /**
    * @return the number of calories in all of the ingredients and Recipes in this Recipe combined.
    */
-  public double getCalories() {
+  public double getCalories()
+  {
     // This method will need to be updated once the Embedded Recipes story is implemented
     double totalCalories = 0;
-    for (Ingredient ingredient: ingredients)
+    for (Ingredient ingredient : ingredients)
     {
       totalCalories += CalorieCalculator.getCalories(ingredient.getName(),
           ingredient.getIngredientAmount(), ingredient.getUnitOfMeasurement());
@@ -213,9 +231,7 @@ public class Recipe implements Cuisine, Serializable
   /**
    * compareTo method for Recipe Objects.
    * 
-   * @return
-   * 0 if this and other are equal
-   * 1 this and other are NOT equal
+   * @return 0 if this and other are equal 1 this and other are NOT equal
    */
   public int compareTo(final Cuisine o)
   {

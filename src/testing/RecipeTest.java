@@ -41,10 +41,10 @@ class RecipeTest
   Ingredient ingredientCalTest1 = new Ingredient("alcohol", "", 100.0, Unit.GRAM);
   Ingredient ingredientCalTest2 = new Ingredient("tomato", "", 20.0, Unit.GRAM);
   
-  Step step1 = new Step(ingredient1, utensil1, "saute", "tender but not brown", 1);
-  Step step2 = new Step (ingredient3, utensil3, "put", "", 2);
-  Step step3 = new Step(ingredient2, utensil4, "grind", "until fine", 3);
-  Step step4 = new Step (utensil3, utensil5, "slap", "until satisfied", 4);
+  Step step1 = new Step(ingredient1, utensil1, "saute", "tender but not brown", 1, -1);
+  Step step2 = new Step (ingredient3, utensil3, "put", "", 2, -1);
+  Step step3 = new Step(ingredient2, utensil4, "grind", "until fine", 3, -1);
+  Step step4 = new Step (utensil3, utensil5, "slap", "until satisfied", 4, -1);
   
   
   Recipe r1 = new Recipe();

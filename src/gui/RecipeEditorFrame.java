@@ -87,7 +87,7 @@ public class RecipeEditorFrame extends AbstractEditorFrame
     setTitle(STRINGS.getString("KiLowBites_Recipe_Editor"));
 
     // Formatting all of the center elements.
-    setPreferredSize(new Dimension(700, 700));
+    setPreferredSize(new Dimension(700, 900));
     setMinimumSize(getPreferredSize());
     Container centerContainer = new Container();
     centerContainer.setLayout(new BoxLayout(centerContainer, BoxLayout.Y_AXIS));

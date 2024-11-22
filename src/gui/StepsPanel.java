@@ -79,6 +79,7 @@ public class StepsPanel extends AbstractEditorPanel implements MouseListener
   private final String stepsStr = STRINGS.getString("Steps");
   private final String utensilStr = STRINGS.getString("Utensil");
   private final String valueStr = STRINGS.getString("Value");
+  private final String timingStr = STRINGS.getString("Timing");
   private final String thecontentofStr = STRINGS.getString("the_contents_of");
   private final String intheStr = STRINGS.getString("in_the");
   private final String thecontentsoftheStr = STRINGS.getString("the_contents_of_the");
@@ -148,6 +149,15 @@ public class StepsPanel extends AbstractEditorPanel implements MouseListener
     Container ingredientDetailsContainer = formatTextInputContainer(stepsLabelTemp,
         stepsDetailsTextField);
     topContainer.add(ingredientDetailsContainer);
+    
+    // Creating the Timing Container
+    stepsLabelTemp = new JLabel(timingStr);
+    stepsDetailsTextField = new JTextField();
+    stepsDetailsTextField.setPreferredSize(
+        new Dimension(frameDimension.width / 12, stepsLabelTemp.getPreferredSize().height));
+    Container timingContainer = formatTextInputContainer(stepsLabelTemp,
+        stepsDetailsTextField);
+    topContainer.add(timingContainer);
 
     // Creating the Add Button
     stepsAddButton = new JButton(addStr);
@@ -512,7 +522,7 @@ public class StepsPanel extends AbstractEditorPanel implements MouseListener
           + destinationUtensil.toString() + space + details;
     }
 
-    Step addedStep = new Step(sourceUtensil, destinationUtensil, action, details, steps.size() + 1);
+    Step addedStep = new Step(sourceUtensil, destinationUtensil, action, details, steps.size() + 1, -1);
     
     if (items.contains(stepsStrTemp))
       return;
