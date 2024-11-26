@@ -34,6 +34,7 @@ import utilities.IngredientFile;
  */
 public class MainWindow implements Runnable
 {
+  
   static final boolean test = GUIUtils.getUserLocale();
   static final Locale LOCALE = Locale.getDefault();
   static final ResourceBundle STRINGS = ResourceBundle.getBundle("gui.Language.Strings");
@@ -48,7 +49,7 @@ public class MainWindow implements Runnable
   private JMenu search;
   private JMenu view;
   private JMenu tools;
-  // private JMenu configure; **Later sprint
+  private JMenu configure;
   private JMenu help;
 
   /**
@@ -104,6 +105,7 @@ public class MainWindow implements Runnable
     contentPane.setLayout(new BorderLayout());
     
     
+    
     //Add an window listener to the main window so all the ingredients are saved.
     frame.addWindowListener(new WindowAdapter() {
       @Override
@@ -113,6 +115,9 @@ public class MainWindow implements Runnable
         System.exit(0);
       }
     });
+    
+    // in the future for Keyboard Shortcuts:
+    //frame.addKeyListener(whateverICallThis);
     
 
     // Create the Menu Bar
@@ -205,9 +210,16 @@ public class MainWindow implements Runnable
     tools.add(unitsConv);
     menuBar.add(tools);
 
-    // *NOT FOR THIS SPRINT* Configure button
+    // Add Configure to the menu bar
+    configure = new JMenu(STRINGS.getString("Configure"));
     // Preferences The PreferencesWindow is opened
     // Shortcuts The ShortcutsWindow is opened
+    JMenuItem shortcuts = new JMenuItem(STRINGS.getString("Shortcuts"));
+    shortcuts.setActionCommand("SHORTCUTS");
+    shortcuts.addActionListener(control);
+    
+    configure.add(shortcuts);
+    menuBar.add(configure);
 
     // add Tools to the menu bar
     help = new JMenu(STRINGS.getString("Help"));

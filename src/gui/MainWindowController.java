@@ -34,18 +34,24 @@ import utilities.IngredientFile;
 public class MainWindowController implements ActionListener
 {
   ToolsFrame toolsFrame;
-  private boolean exists = false;
+  private boolean exists;
 
   // Create the file Dialog for the viewers:
-  FilenameFilter fileFilter = new FilenameFilter()
-  {
-    @Override
-    public boolean accept(final File dir, final String name)
+  FilenameFilter fileFilter;
+  FileDialog fileDialog;
+  
+  public MainWindowController() {
+    exists = false;
+    fileFilter = new FilenameFilter()
     {
-      return name.endsWith(".mel") || name.endsWith(".rcp"); // file filters
-    }
-  };
-  FileDialog fileDialog = new FileDialog((JFrame) null); // the file dialog
+      @Override
+      public boolean accept(final File dir, final String name)
+      {
+        return name.endsWith(".mel") || name.endsWith(".rcp"); // file filters
+      }
+    };
+    fileDialog = new FileDialog((JFrame) null); // the file dialog
+  }
 
   /**
    * Deals with all actions performed on the main window.
@@ -289,5 +295,9 @@ public class MainWindowController implements ActionListener
         e11.printStackTrace();
       }
     }
+  }
+  
+  public void keyCommands() {
+    
   }
 }
