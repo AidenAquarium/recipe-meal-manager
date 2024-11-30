@@ -25,6 +25,9 @@ class RecipeTest
   List<Ingredient> ingredientList1 = new ArrayList<Ingredient>();
   List<Ingredient> ingredientListCalTest = new ArrayList<Ingredient>();
   
+  List<Recipe> recipeListEmpty = new ArrayList<Recipe>();
+  List<Recipe> recipeList1 = new ArrayList<Recipe>();
+  List<Recipe> recipeListCalTest = new ArrayList<Recipe>();
   
   Utensil utensil1 = new Utensil("spoon");
   Utensil utensil2 = new Utensil("spatula");
@@ -76,6 +79,8 @@ class RecipeTest
     utensilList1.add(utensil4);
     utensilList1.add(utensil5);
 
+    recipeList1.add(r1);
+    recipeList1.add(r2);
   }
 
   @Test
@@ -152,9 +157,29 @@ class RecipeTest
   }
   
   @Test
+  void testRecipe()
+  {
+    r2.addRecipe(r3);
+    assertEquals(r3, r2.getRecipes().get(0));
+    
+    r2.removeRecipe(r3);
+    assertEquals(0, r2.getRecipes().size());
+  }
+  
+  @Test
   void testGetCalories()
   {
     assertEquals(120, r4.getCalories());
+  }
+  
+  @Test
+  void testGetCaloriesRecipe() 
+  {   
+    r2.removeIngredient(ingredient1);
+    r2.removeIngredient(ingredient2);
+    double calories = r2.getCalories();
+
+    System.out.println(calories);
   }
   
   @Test
@@ -174,6 +199,10 @@ class RecipeTest
     assertEquals(1, r1.compareTo(r2));
     Meal test = new Meal("test");
     assertEquals(-1, r1.compareTo(test));
+    
+    Recipe rDiff6 = new Recipe("Casserole", 4, stepListOutOfOrder, ingredientList1, 
+          utensilList1, recipeList1);
+    assertEquals(1, rDiff5.compareTo(rDiff6));
   }
 
 }

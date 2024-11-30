@@ -7,7 +7,7 @@ import java.util.List;
 /**
  * A representation of the utensils, ingredients, and steps used to prepare a particular dish.
  *
- * @author Sheldon Phillips
+ * @author Sheldon Phillips and Aiden Aquino (Recipe in recipes)
  * @version Sprint 1
  */
 public class Recipe implements Cuisine, Serializable
@@ -22,6 +22,8 @@ public class Recipe implements Cuisine, Serializable
   private List<Step> steps;
   private List<Ingredient> ingredients;
   private List<Utensil> utensils;
+  private List<Recipe> recipes;
+  
   private int totalTime;
 
   /**
@@ -29,9 +31,34 @@ public class Recipe implements Cuisine, Serializable
    */
   public Recipe()
   {
-    this("", 0, new ArrayList<Step>(), new ArrayList<Ingredient>(), new ArrayList<Utensil>());
+    this("", 0, new ArrayList<Step>(), new ArrayList<Ingredient>(), new ArrayList<Utensil>(), 
+          new ArrayList<Recipe>());
   }
 
+  /**
+   * Recipe Ctor for list of Recipes.
+   * 
+   * @param name
+   *          the name of the Recipe
+   * @param numServes
+   *          the number of people the Recipe serves
+   * @param steps
+   *          the List of Steps performed in the recipe
+   * @param ingredients
+   *          the List of Ingredients used in the recipe
+   * @param utensils
+   *          the List of Utensils used in the recipe
+   * @param recipes
+   *          the List of Utensils used in the recipe
+   */
+  public Recipe(final String name, final int numServes, final List<Step> steps,
+      final List<Ingredient> ingredients, final List<Utensil> utensils, 
+        final List<Recipe> recipes) 
+  {
+    this(name, numServes, steps, ingredients, utensils);
+    this.recipes = recipes;
+  }
+  
   /**
    * Creates a Recipe with specified values.
    * 
@@ -49,6 +76,7 @@ public class Recipe implements Cuisine, Serializable
   public Recipe(final String name, final int numServes, final List<Step> steps,
       final List<Ingredient> ingredients, final List<Utensil> utensils)
   {
+    recipes = new ArrayList<Recipe>();
     this.name = name;
     this.numServes = numServes;
     this.steps = steps;
@@ -212,6 +240,36 @@ public class Recipe implements Cuisine, Serializable
   {
     utensils.remove(utensil);
   }
+  
+  /**
+   * Add a Recipe to this recipe.
+   * 
+   * @param recipe Recipe to be added
+   */
+  public void addRecipe(final Recipe recipe) 
+  {
+    recipes.add(recipe);
+  }
+  
+  /**
+   * Remove a recipe from this recipe.
+   * 
+   * @param recipe Recipe to be removed
+   */
+  public void removeRecipe(final Recipe recipe) 
+  {
+    recipes.remove(recipe);
+  }
+  
+  /***
+   * Returns the recipes in this recipe.
+   * 
+   * @return Recipes List
+   */
+  public List<Recipe> getRecipes() 
+  {
+    return recipes;
+  }
 
   /**
    * @return the number of calories in all of the ingredients and Recipes in this Recipe combined.
@@ -224,6 +282,12 @@ public class Recipe implements Cuisine, Serializable
     {
       totalCalories += CalorieCalculator.getCalories(ingredient.getName(),
           ingredient.getIngredientAmount(), ingredient.getUnitOfMeasurement());
+    }
+    
+    // Add all the calories from the recipes within the recipes
+    for (Recipe recipe : recipes) 
+    {
+      totalCalories += recipe.getCalories();
     }
     return totalCalories;
   }
@@ -243,7 +307,7 @@ public class Recipe implements Cuisine, Serializable
     Recipe recipeOther = (Recipe) o;
     if (name.equals(recipeOther.name) && numServes == recipeOther.numServes
         && steps.equals(recipeOther.steps) && ingredients.equals(recipeOther.ingredients)
-        && utensils.equals(recipeOther.utensils))
+        && utensils.equals(recipeOther.utensils) && recipes.equals(recipeOther.getRecipes()))
     {
       return 0;
     }
