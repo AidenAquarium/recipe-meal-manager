@@ -7,6 +7,8 @@ import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.KeyEvent;
+import java.awt.event.MouseEvent;
+import java.awt.event.MouseListener;
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
@@ -37,7 +39,7 @@ import utilities.*;
  * @author Aiden Aquino
  * @version 10/27/2024
  */
-public class MealEditorFrame extends AbstractEditorFrame
+public class MealEditorFrame extends AbstractEditorFrame implements MouseListener
 {
   static final ResourceBundle STRINGS = ResourceBundle.getBundle("gui.Language.Strings");
   static final Locale         LOCALE  = Locale.getDefault();
@@ -48,6 +50,7 @@ public class MealEditorFrame extends AbstractEditorFrame
    */
   private JButton deleteButton; // Delete Button
   private JTextField nameTextField; // Text Field where name is inserted
+  private JButton openRecipe;
   
   /*
    * Elements List GUI elements.
@@ -74,6 +77,8 @@ public class MealEditorFrame extends AbstractEditorFrame
   private final String colonStr = ": "; 
   private final String dot = ".";
   
+  private final String openRecipeCommand = "openRecipe";
+  
   /**
    * Ctor.
    * 
@@ -87,6 +92,7 @@ public class MealEditorFrame extends AbstractEditorFrame
     recipes = new ArrayList<Recipe>();
     items = new Vector<String>();
     itemsList = new JList<String>(items);
+    itemsList.addMouseListener(this);
     
     Container centerContainer = new Container();
     centerContainer.setLayout(new BoxLayout(centerContainer, BoxLayout.Y_AXIS));
@@ -163,7 +169,12 @@ public class MealEditorFrame extends AbstractEditorFrame
     
     // Creates the container that has the scrollable interface with elements and delete button
     Container scrollableDeleteContainer = createScrollDeleteContainer(scrollPane, deleteButton);
-    scrollableDeleteContainer.setLayout(new FlowLayout(FlowLayout.LEFT));
+    openRecipe = new JButton("Open Recipe");
+    openRecipe.setEnabled(false);
+    openRecipe.setActionCommand(openRecipeCommand);
+    openRecipe.addActionListener(this);
+    formatButton(openRecipe);
+    ((Container) scrollableDeleteContainer.getComponent(1)).add(openRecipe, 0);
     recipeContainer.add(scrollableDeleteContainer);
     
     
@@ -407,8 +418,39 @@ public class MealEditorFrame extends AbstractEditorFrame
       }
       
       activateButtons();
+      itemsList.setSelectedValue(null, rootPaneCheckingEnabled);
       itemsList.updateUI();
+    } else if (command.equals(openRecipeCommand)) 
+    {
+      openRecipe();
     }
+  }
+  
+  /**
+   * Open a recipe's recipe Editor.
+   */
+  public void openRecipe()
+  {
+    RecipeEditorFrame rep = new RecipeEditorFrame();
+    
+    int recipeIndex = 
+          findRecipe(items.get(itemsList.getSelectedIndex()).replace("(Recipe)", "").strip());
+    
+    rep.addComonalities(recipes.get(recipeIndex), true);
+    rep.setVisible(true);
+    
+  }
+  
+  private int findRecipe(final String name) 
+  {
+    for (int i = 0; i < recipes.size(); i++) 
+    {
+      if (recipes.get(i).getName().equals(name)) 
+      {
+        return i;
+      }
+    }
+    return -1;
   }
   
   private void add() 
@@ -476,5 +518,55 @@ public class MealEditorFrame extends AbstractEditorFrame
   {
     // TODO Auto-generated method stub
     
+  }
+
+
+  @Override
+  public void mouseClicked(MouseEvent e)
+  {
+    checkRecipeIsSelected();
+  }
+
+
+  @Override
+  public void mousePressed(MouseEvent e)
+  {
+
+    
+  }
+
+
+  @Override
+  public void mouseReleased(MouseEvent e)
+  {
+    // TODO Auto-generated method stub
+    
+  }
+
+
+  @Override
+  public void mouseEntered(MouseEvent e)
+  {
+    checkRecipeIsSelected();
+    
+  }
+
+
+  @Override
+  public void mouseExited(MouseEvent e)
+  {
+    // TODO Auto-generated method stub
+    
+  }
+  
+  private void checkRecipeIsSelected() 
+  {
+    if (items.size() > 0 && itemsList.getSelectedIndex() != -1)
+    {
+      openRecipe.setEnabled(true);
+    } else 
+    {
+      openRecipe.setEnabled(false);
+    }
   }
 }

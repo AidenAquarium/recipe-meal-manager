@@ -162,6 +162,7 @@ public class UtensilsPanel extends AbstractEditorPanel
     {
       items.clear();
       itemsList.updateUI();
+      utensils.clear();
     }
 
     for(JTextField currField : textFields) 

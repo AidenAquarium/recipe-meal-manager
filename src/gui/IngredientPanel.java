@@ -5,24 +5,33 @@ import java.awt.Container;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.event.ActionEvent;
+import java.awt.event.MouseEvent;
+import java.awt.event.MouseListener;
+import java.io.IOException;
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Locale;
 import java.util.ResourceBundle;
 import java.util.Vector;
 
 import javax.swing.BorderFactory;
+import javax.swing.Box;
 import javax.swing.BoxLayout;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
+import javax.swing.JFileChooser;
 import javax.swing.JLabel;
 import javax.swing.JList;
 import javax.swing.JOptionPane;
 import javax.swing.JScrollPane;
 import javax.swing.JTextField;
+import javax.swing.filechooser.FileNameExtensionFilter;
 
+import utilities.FileUtils;
 import utilities.GUIUtils;
 import utilities.Ingredient;
 import utilities.IngredientFile;
+import utilities.Recipe;
 import utilities.Unit;
 
 /**
@@ -31,7 +40,7 @@ import utilities.Unit;
  * @author Aiden Aquino
  * @version 10/28/2024
  */
-public class IngredientPanel extends AbstractEditorPanel
+public class IngredientPanel extends AbstractEditorPanel implements MouseListener
 {
   static final ResourceBundle STRINGS = ResourceBundle.getBundle("gui.Language.Strings");
   static final Locale         LOCALE  = Locale.getDefault();
@@ -46,6 +55,7 @@ public class IngredientPanel extends AbstractEditorPanel
   private JTextField ingredientDetailsTextField; // Ingredients Details input field
   private JTextField ingredientAmountTextField; // Ingredients Amount input field
   private JComboBox<Unit> unitsCombo; // Ingredients Amount's unit of measurement input box
+  private JButton openRecipe;
   
   /*
    * UI Panel Elements
@@ -53,6 +63,7 @@ public class IngredientPanel extends AbstractEditorPanel
   private JList<String> itemsList; // List that holds all elements in the GUI
   private Vector<String> items; // Elements the itemsList displays
   private ArrayList<Ingredient> ingredients; // Ingredients added to the panel
+  private ArrayList<Recipe> recipes; // Recipes added into ingredients panel
   private RecipeEditorFrame recipeFrame; // Frame that the panel is apart of
   
   /*
@@ -65,6 +76,12 @@ public class IngredientPanel extends AbstractEditorPanel
   private final String deleteStr = STRINGS.getString("Delete");
   private final String space = " ";
   private final String colonStr = ": ";
+  private final String addRecipe = "Add Recipe";
+  
+  /**
+   * Action Strings
+   */
+  private final String openRecipeCommand = "openRecipe";
   
 
   /**
@@ -79,7 +96,9 @@ public class IngredientPanel extends AbstractEditorPanel
     // Instantiating UI utilized lists
     items = new Vector<String>();    
     itemsList = new JList<String>(items);
+    itemsList.addMouseListener(this);
     ingredients = new ArrayList<Ingredient>();
+    recipes = new ArrayList<Recipe>();
     this.recipeFrame = recipeFrame;
     
     // Setting Border for the Panel
@@ -146,6 +165,15 @@ public class IngredientPanel extends AbstractEditorPanel
     formatButton(ingredientsAddButton);
     topContainer.add(ingredientsAddButton);
     
+    // Add Recipe Button
+    JButton recipeAddButton = new JButton(addRecipe);
+    recipeAddButton.setPreferredSize(new Dimension(frameDimension.width / 6,
+        ingredientLabelTemp.getPreferredSize().height));
+    recipeAddButton.setActionCommand(addRecipe);
+    recipeAddButton.addActionListener(this);
+    formatButton(recipeAddButton);
+    topContainer.add(recipeAddButton);
+    
     /*
      * Creating the container with the elements list and the delete button
      */
@@ -155,7 +183,18 @@ public class IngredientPanel extends AbstractEditorPanel
     JScrollPane scrollPane = new JScrollPane(itemsList);  
     scrollPane.setPreferredSize(new Dimension(frameDimension.width 
           - frameDimension.width / 3, frameDimension.height / 7));
-    add(createScrollDeleteContainer(scrollPane, deleteButton));
+    Container scrollableDelete = createScrollDeleteContainer(scrollPane, deleteButton);
+    
+    openRecipe = new JButton("Open Recipe");
+    openRecipe.setPreferredSize(new Dimension(frameDimension.width / 6,
+        ingredientLabelTemp.getPreferredSize().height));
+    openRecipe.setEnabled(false);
+    openRecipe.setActionCommand(openRecipeCommand);
+    openRecipe.addActionListener(this);
+    formatButton(openRecipe);
+    ((Container) scrollableDelete.getComponent(1)).add(openRecipe, 0);
+    
+    add(scrollableDelete);
   }
   
   
@@ -179,11 +218,20 @@ public class IngredientPanel extends AbstractEditorPanel
    * 
    * @return an ArrayList of ingredients in the panel.
    */
-  public ArrayList<Ingredient> getIngredients()
+  public List<Ingredient> getIngredients()
   {
     return ingredients;
   }
   
+  /**
+   * Returns the recipes inserted into this panel.
+   * 
+   * @return recipes
+   */
+  public List<Recipe> getRecipes()
+  {
+    return recipes;
+  }
   
   /**
    * Reset either full or just the text fields.
@@ -196,6 +244,8 @@ public class IngredientPanel extends AbstractEditorPanel
     {
       items.clear();
       itemsList.updateUI();
+      ingredients.clear();
+      recipes.clear();
     }
     
     // Run through all the textFields and make them empty
@@ -251,6 +301,12 @@ public class IngredientPanel extends AbstractEditorPanel
        * Deleting
        */
       deleteItems();
+    } else if (e.getActionCommand().equals(addRecipe)) 
+    {
+      addRecipe();
+    } else if (e.getActionCommand().equals(openRecipeCommand)) 
+    {
+      openRecipe();
     }
   }
   
@@ -311,6 +367,7 @@ public class IngredientPanel extends AbstractEditorPanel
    */
   public void addItem(final Ingredient item) 
   {
+    // Unknown Recipe Check
     String castedStr = item.getName().toUpperCase().replace(" ", "_");
     if (!IngredientFile.ingredients.keySet().contains(castedStr)) 
     {
@@ -361,10 +418,45 @@ public class IngredientPanel extends AbstractEditorPanel
     // Run through all the indices and remove the items from steps and from this Panel
     for (int i = indices.length - 1; i >= 0; i--) 
     {
-      recipeFrame.getStepsPanel().deleteIngredient(ingredients.get(indices[i]));
-      ingredients.remove(indices[i]);
+//      recipeFrame.getStepsPanel().deleteIngredient(ingredients.get(indices[i]));
+//      ingredients.remove(indices[i]);
+      if (items.get(indices[i]).contains("(Recipe)")) 
+      {
+        // Find the index of the recipe
+        int index = 0;
+        while (index < recipes.size()) 
+        {
+          String recipeName = items.get(indices[i]).replace("(Recipe)", "").strip();
+          if (recipes.get(index).getName().equals((recipeName))) 
+          {
+            recipeFrame.getStepsPanel().deleteRecipe(recipes.get(index));
+            recipes.remove(index);
+            break;
+          }
+          index++;
+        }
+      } else 
+      {
+        // Find the index of the recipe
+        int index = 0;
+        while (index < ingredients.size()) 
+        {
+          String ingredientStr = items.get(index);
+          
+          if (ingredients.get(index).toString().equals(ingredientStr)) 
+          {
+            recipeFrame.getStepsPanel().deleteIngredient(ingredients.get(index));
+            ingredients.remove(index);
+            break;
+          }
+          index++;
+        }
+      }
+      
       items.remove(indices[i]);
     }
+    
+
     
     // Set the selected index to 0 for cleanliness
     itemsList.setSelectedIndex(0);
@@ -372,4 +464,110 @@ public class IngredientPanel extends AbstractEditorPanel
     recipeFrame.activateButtons();
   }
   
+  private void addRecipe() 
+  {
+    FileNameExtensionFilter filter = new FileNameExtensionFilter(".rcp", "rcp");
+    JFileChooser fileChooser = new JFileChooser();
+    fileChooser.setFileFilter(filter);
+    fileChooser.setDialogType(JFileChooser.OPEN_DIALOG);
+    int approved = fileChooser.showOpenDialog(fileChooser);
+    
+    if (approved != JFileChooser.APPROVE_OPTION) 
+    {
+      return;
+    }
+    
+    String path = fileChooser.getSelectedFile().getAbsolutePath();
+    Recipe parsedRecipe = null;
+    try
+    {
+      
+      parsedRecipe = (Recipe) FileUtils.read(path);
+    }
+    catch (ClassNotFoundException | IOException e)
+    {
+      // Impossible
+      e.printStackTrace();
+    }
+    
+    addRecipes(parsedRecipe);
+  }
+  
+  /**
+   * Add a recipe into this panel.
+   * 
+   * @param parsedRecipe recipe to be added
+   */
+  public void addRecipes(final Recipe parsedRecipe)
+  {
+    String rcpString = parsedRecipe.getName() + " (Recipe)";
+    recipes.add(parsedRecipe);
+    items.add(rcpString);
+    itemsList.updateUI();
+    recipeFrame.activateButtons();
+    recipeFrame.getStepsPanel().addRecipe(parsedRecipe);
+  }
+  
+  /**
+   * Open a recipe's recipe Editor.
+   */
+  public void openRecipe()
+  {
+    RecipeEditorFrame rep = new RecipeEditorFrame();
+    
+    int recipeIndex = 
+          findRecipe(items.get(itemsList.getSelectedIndex()).replace("(Recipe)", "").strip());
+    
+    rep.addComonalities(recipes.get(recipeIndex), true);
+    rep.setVisible(true);
+    
+  }
+  
+  private int findRecipe(final String name) 
+  {
+    for (int i = 0; i < recipes.size(); i++) 
+    {
+      if (recipes.get(i).getName().equals(name)) 
+      {
+        return i;
+      }
+    }
+    return -1;
+  }
+
+  @Override
+  public void mouseClicked(final MouseEvent e)
+  { checkRecipeIsSelected(); }
+
+
+  @Override
+  public void mousePressed(final MouseEvent e)
+  { return; }
+
+
+  @Override
+  public void mouseReleased(final MouseEvent e)
+  { return; }
+
+
+  @Override
+  public void mouseEntered(final MouseEvent e)
+  {  checkRecipeIsSelected(); }
+
+
+  @Override
+  public void mouseExited(final MouseEvent e)
+  { return; }
+  
+  private void checkRecipeIsSelected() 
+  {
+    if (items.size() > 0 && itemsList.getSelectedIndex() != -1
+        && items.get(itemsList.getSelectedIndex()).contains("(Recipe)"))
+    {
+      openRecipe.setEnabled(true);
+    } else 
+    {
+      openRecipe.setEnabled(false);
+    }
+  }
 }

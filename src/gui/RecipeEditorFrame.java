@@ -270,9 +270,10 @@ public class RecipeEditorFrame extends AbstractEditorFrame
     List<Ingredient> ingredients = getIngredientPanel().getIngredients();
     List<Utensil> utensils = getUtensilsPanel().getUtensils();
     List<Step> steps = getStepsPanel().getSteps();
+    List<Recipe> recipes = getIngredientPanel().getRecipes();
     
     Recipe saveRecipe = new Recipe(name, numServes, steps,
-        ingredients, utensils);
+        ingredients, utensils, recipes);
     
     /*
      * Save
@@ -363,27 +364,26 @@ public class RecipeEditorFrame extends AbstractEditorFrame
     /*
      * Add the recipe in
      */
-    addComonalities(parsedRecipe);
-    recipeNameTextField.setText(parsedRecipe.getName());
-    recipeServesTextField.setText("" + parsedRecipe.getNumServes());
-    List<Step> steps = parsedRecipe.getSteps();
-    for (Step step : steps) 
-    {
-      stepsPanel.addItem(step.getIngredientUtensil(), step.getUtensil(),
-          step.getAction(), step.getDetails());
-    }
+    addComonalities(parsedRecipe, true);
+    newButton.setEnabled(true);
   }
 
   /**
    * Add all the recipes into this one.
    * 
    * @param parsedRecipe
+   * @param doSteps whether to include steps or not
    */
-  private void addComonalities(final Recipe parsedRecipe)
+  public void addComonalities(final Recipe parsedRecipe, final boolean doSteps)
   {
     List<Ingredient> ingredients = parsedRecipe.getIngredients();
     List<Utensil> utensils = parsedRecipe.getUtensils();
-
+    List<Recipe> recipes = parsedRecipe.getRecipes();
+    List <Step> steps = parsedRecipe.getSteps();
+    
+    recipeNameTextField.setText(parsedRecipe.getName());
+    recipeServesTextField.setText("" + parsedRecipe.getNumServes());
+    
     for (Ingredient ingredient : ingredients) 
     {
       ingredientPanel.addItem(ingredient);
@@ -393,6 +393,32 @@ public class RecipeEditorFrame extends AbstractEditorFrame
     {
       utensilsPanel.addItem(utensil);
     }
+    
+    
+    for (Recipe recipe : recipes) 
+    {
+      ingredientPanel.addRecipes(recipe);
+    }
+   
+    
+    if (doSteps) 
+    {
+      for (Step step : steps) 
+      {
+        stepsPanel.addItem(step.getUtensil(), 
+              step.getIngredientUtensil(), step.getAction(), step.getDetails());
+      }
+    }
+  }
+  
+  /**
+   * Add all the recipes into this one.
+   * 
+   * @param parsedRecipe
+   */
+  public void addComonalities(final Recipe parsedRecipe)
+  {
+    addComonalities(parsedRecipe, false);
   }
 
   @Override
@@ -405,6 +431,7 @@ public class RecipeEditorFrame extends AbstractEditorFrame
     } else if (command.equals(newStr))
     {
       add();
+      newButton.setEnabled(false);
     } else if(command.equals(open)) 
     {
       open();
