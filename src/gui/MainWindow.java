@@ -119,6 +119,7 @@ public class MainWindow implements Runnable
     // in the future for Keyboard Shortcuts:
     //frame.addKeyListener(whateverICallThis);
     
+    
 
     // Create the Menu Bar
     menuBar = new JMenuBar();
@@ -126,7 +127,7 @@ public class MainWindow implements Runnable
     frame.setJMenuBar(menuBar);
 
     // create action listener controller
-    MainWindowController control = new MainWindowController();
+    MainWindowController control = new MainWindowController(contentPane);
 
     // Add file to the menu bar
     file = new JMenu(STRINGS.getString("File"));

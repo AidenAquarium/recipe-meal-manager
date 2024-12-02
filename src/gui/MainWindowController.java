@@ -17,6 +17,7 @@ import java.util.Locale;
 import javax.swing.JFileChooser;
 import javax.swing.JFrame;
 import javax.swing.JOptionPane;
+import javax.swing.JPanel;
 import javax.swing.filechooser.FileNameExtensionFilter;
 import javax.swing.filechooser.FileSystemView;
 
@@ -40,7 +41,9 @@ public class MainWindowController implements ActionListener
   FilenameFilter fileFilter;
   FileDialog fileDialog;
   
-  public MainWindowController() {
+  JPanel mainWindowPanel;
+  
+  public MainWindowController(JPanel mainWindowPanel) {
     exists = false;
     fileFilter = new FilenameFilter()
     {
@@ -51,6 +54,8 @@ public class MainWindowController implements ActionListener
       }
     };
     fileDialog = new FileDialog((JFrame) null); // the file dialog
+    
+    this.mainWindowPanel = mainWindowPanel; // the main window instance
   }
 
   /**
@@ -260,6 +265,13 @@ public class MainWindowController implements ActionListener
       toolsFrame = UnitConverterWindow.createInstance();
       toolsFrame.setIngredientDropDown();
       toolsFrame.setVisible(true);
+    }
+    
+    // Deals with the shortcuts button
+    else if (command.equals("SHORTCUTS"))
+    {
+      ShortcutsWindow shortWin = new ShortcutsWindow(mainWindowPanel);
+      shortWin.setVisible(true);
     }
 
     // Deals with the user guide button
