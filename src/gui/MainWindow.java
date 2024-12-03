@@ -25,6 +25,7 @@ import javax.swing.SwingUtilities;
 
 import utilities.GUIUtils;
 import utilities.IngredientFile;
+import utilities.UnitTypeFile;
 
 /**
  * Class for creating the main menu for KILow Bites.
@@ -97,6 +98,18 @@ public class MainWindow implements Runnable
       e.printStackTrace();
     }
     
+    //Reads the Units.txt to the UnitTypeFile
+    File unitFile = new File("Units.txt");
+    try
+    {
+      UnitTypeFile.readUnits(unitFile);
+    }
+    catch (IOException e)
+    {
+      // TODO Auto-generated catch block
+      e.printStackTrace();
+    }
+    
 
     // Set up the frame
     JFrame frame = new JFrame(STRINGS.getString("KiLowBites_Main_Window"));
@@ -110,8 +123,13 @@ public class MainWindow implements Runnable
     frame.addWindowListener(new WindowAdapter() {
       @Override
       public void windowClosing(WindowEvent e) {
+        // writes the saved units back to the Units.txt
         File file = new File("Ingredients.txt");
         IngredientFile.writeIngredients(file);
+        
+        // writes the saved units back to the Units.txt
+        File unitFile = new File("Units.txt");
+        UnitTypeFile.writeUnits(unitFile);
         System.exit(0);
       }
     });

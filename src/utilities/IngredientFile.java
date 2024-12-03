@@ -165,20 +165,5 @@ public class IngredientFile
   } catch (IOException e) {
       System.out.println("Error saving ingredients: " + e.getMessage());
   }
-}
-//    FileWriter fileWriter = null;
-//    try {
-//        fileWriter = new FileWriter(path, false);
-//        for (Map.Entry<String, double[]> entry : IngredientFile.ingredients.entrySet()) {
-//            String key = entry.getKey();
-//            double[] value = entry.getValue();
-//            fileWriter.write(key + " " + value[0] + " " + value[1] + "\n");
-//        }
-//        fileWriter.close(); // Ensure all data is written to the file
-//        System.out.println("Ingredients saved successfully.");
-//    } catch (IOException e) {
-//        System.out.println("Error occurred while trying to write to the file: " + e.getMessage());
-//        e.printStackTrace();
-//    }
-//  }
+  }
 }

@@ -10,6 +10,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Locale;
 import java.util.ResourceBundle;
@@ -29,6 +30,7 @@ import utilities.IngredientFile;
 import utilities.Nutrition;
 import utilities.Unit;
 import utilities.UnitConversion;
+import utilities.UnitTypeFile;
 
 /**
  * The panel for the unit converter.
@@ -62,85 +64,6 @@ public class UnitConverterWindow extends ToolsFrame
       "Gram"};
   
   private final String colonStr = ": ";
-  
-//  private String[] ingredients = {"", "Alcohol",
-//      "Almond",
-//      "American_cheese",
-//      "Apple",
-//      "Apple_juice",
-//      "Banana",
-//      "Bean",
-//      "Beef",
-//      "Blackberry",
-//      "Black_pepper",
-//      "Bread",
-//      "Broccoli",
-//      "Brown_sugar",
-//      "Butter",
-//      "Cabbage",
-//      "Carrot",
-//      "Cashew",
-//      "Cauliflower",
-//      "Celery",
-//      "Cheddar_cheese",
-//      "Cherry",
-//      "Chicken",
-//      "Chocolate",
-//      "Cinnamon",
-//      "Cod",
-//      "Corn",
-//      "Cornflake",
-//      "Cottage_cheese",
-//      "Crab",
-//      "Creme_de_cacao",
-//      "Cucumber",
-//      "Egg",
-//      "Flour",
-//      "Garlic",
-//      "Grapefruit",
-//      "Grape",
-//      "Grape_juice",
-//      "Green_bean",
-//      "Haddock",
-//      "Ham",
-//      "Honey",
-//      "Ice_cream",
-//      "Kidney_bean",
-//      "Lamb",
-//      "Lemon",
-//      "Lentil",
-//      "Lettuce",
-//      "Macaroni",
-//      "Milk",
-//      "Mushroom",
-//      "Oil",
-//      "Olive",
-//      "Onion",
-//      "Orange",
-//      "Paprika",
-//      "Pasta",
-//      "Peach",
-//      "Peanut",
-//      "Pear",
-//      "Peas",
-//      "Pepper",
-//      "Pineapple",
-//      "Plum",
-//      "Pork",
-//      "Rum",
-//      "Salmon",
-//      "Salt",
-//      "Saltine_crackers",
-//      "Spaghetti",
-//      "Spinach",
-//      "Strawberries",
-//      "Sugar",
-//      "Sweet_potato",
-//      "Syrup",
-//      "Thyme",
-//      "Tomato",
-//      "Wine"
- // };
 
   private JPanel allPanel;
   private JPanel topPanel;
@@ -433,5 +356,31 @@ public class UnitConverterWindow extends ToolsFrame
     }
     
    }
+  
+  /**
+   * Sets the units in the unit drop downs.
+   */
+  @SuppressWarnings("unchecked")
+  public void setUnitDropDowns() {
+    //Create temporary array using UnitTypeFiles units
+    ArrayList<String> tempList = UnitTypeFile.getUnits();
+    
+    //Create normal array with the temporary array
+    String[] newList = tempList.toArray(new String[0]);
+    
+    //Clear current contents fromDropDown and fill with new units
+    fromDropDown.removeAllItems();
+    fromDropDown.addItem("");
+    for (String item : newList) {
+      fromDropDown.addItem(item);
+    }  
+    
+    //Clear current contents toDropDown and fill with new units
+    toDropDown.removeAllItems();
+    toDropDown.addItem("");
+    for (String item : newList) {
+      toDropDown.addItem(item);
+    }
+  }
   
 }

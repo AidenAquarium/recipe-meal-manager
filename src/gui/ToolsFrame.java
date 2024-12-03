@@ -123,7 +123,7 @@ public abstract class ToolsFrame extends JFrame implements ActionListener
   }
   public abstract void setIngredientDropDown();
   
-  
+  public abstract void setUnitDropDowns();
   
   //Abstract method to handle button actions
   protected abstract void onButtonClicked(ActionEvent e);
