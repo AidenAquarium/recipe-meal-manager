@@ -33,6 +33,7 @@ import utilities.Ingredient;
 import utilities.IngredientFile;
 import utilities.Recipe;
 import utilities.Unit;
+import utilities.UnitTypeFile;
 
 /**
  * IngredientPanel used in RecipeEditorFrame.
@@ -205,11 +206,13 @@ public class IngredientPanel extends AbstractEditorPanel implements MouseListene
    */
   private void populateUnitComboBox(final JComboBox<Unit> unitCombo) 
   {
+    unitCombo.removeAllItems();
     unitCombo.addItem(null);
-    for (Unit currUnit : Unit.values()) 
-    {
-      unitCombo.addItem(currUnit);
-    }
+    
+    for (Unit item : UnitTypeFile.getUnits()) {
+      unitCombo.addItem(item);
+    }  
+    
   }
   
   

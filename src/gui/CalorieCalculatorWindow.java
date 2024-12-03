@@ -347,7 +347,7 @@ public class CalorieCalculatorWindow extends ToolsFrame
   
   public void setUnitDropDowns() {
   //Create temporary array using UnitTypeFiles units
-    ArrayList<String> tempList = UnitTypeFile.getUnits();
+    ArrayList<String> tempList = UnitTypeFile.getUnitStrings();
     
     //Create normal array with the temporary array
     String[] newList = tempList.toArray(new String[0]);
