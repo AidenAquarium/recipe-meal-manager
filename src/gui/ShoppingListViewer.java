@@ -92,10 +92,13 @@ public class ShoppingListViewer extends AbstractViewer
         Double scaledAmount = i.getIngredientAmount() * scaleFactor; // Scaled amount for new num
                                                                      // serves
         Double scaledPriceFactor;
-        
-        if (i.getUnitOfMeasurement() == Unit.INDIVIDUAL) {
+
+        if (i.getUnitOfMeasurement() == Unit.INDIVIDUAL)
+        {
           scaledPriceFactor = i.getIngredientAmount() * scaleFactor;
-        }else {
+        }
+        else
+        {
           scaledPriceFactor = UnitConversion.convert(i.getUnitOfMeasurement(),
               i.getIngredientAmount(), toUnit, formattedName) * scaleFactor; // Price scaling factor
         }
@@ -129,7 +132,8 @@ public class ShoppingListViewer extends AbstractViewer
       }
     }
 
-    else if (cuisine instanceof Meal) {
+    else if (cuisine instanceof Meal)
+    {
       // Clear the shopping list text each time before appending new values
       shoppingListText = new StringBuilder(); // Reset shopping list content
 
@@ -140,100 +144,98 @@ public class ShoppingListViewer extends AbstractViewer
       double scaleFactorForMeal = (double) numServes / cuisine.getNumServes();
 
       // Loop through each recipe in the meal
-      for (Recipe recipe : ((Meal) cuisine).getCuisines()) {
-          // Scale ingredients for each recipe
-          for (Ingredient ingredient : recipe.getIngredients()) {
-              System.out.println(ingredient.getUnitOfMeasurement());
-              String formattedName = ingredient.getName().toUpperCase().replace(" ", "_");
+      for (Recipe recipe : ((Meal) cuisine).getCuisines())
+      {
+        // Scale ingredients for each recipe
+        for (Ingredient ingredient : recipe.getIngredients())
+        {
+          String formattedName = ingredient.getName().toUpperCase().replace(" ", "_");
 
-              // Scale the ingredient amount based on the scale factor
-              double scaledAmount = ingredient.getIngredientAmount() * scaleFactorForMeal;
+          // Scale the ingredient amount based on the scale factor
+          double scaledAmount = ingredient.getIngredientAmount() * scaleFactorForMeal;
 
-              // If the ingredient is already in the map, update its amount
-              if (ingredientMap.containsKey(formattedName)) {
-                  Ingredient existingIngredient = ingredientMap.get(formattedName);
+          // If the ingredient is already in the map, update its amount
+          if (ingredientMap.containsKey(formattedName))
+          {
+            Ingredient existingIngredient = ingredientMap.get(formattedName);
 
-                  // Convert the new ingredient amount to match existing units
-                  double convertedAmount;
-                  
-                  if (ingredient.getUnitOfMeasurement() == Unit.INDIVIDUAL) {
-                    convertedAmount = ingredient.getIngredientAmount();
-                  }else {
-                    convertedAmount = UnitConversion.convert(
-                        ingredient.getUnitOfMeasurement(),
-                        scaledAmount,
-                        existingIngredient.getUnitOfMeasurement(),
-                        formattedName
-                    );
-                  }
+            // Convert the new ingredient amount to match existing units
+            double convertedAmount;
 
-                  // Update the ingredient map with the new scaled amount
-                  double newAmount = existingIngredient.getIngredientAmount() + convertedAmount;
-                  ingredientMap.put(formattedName, new Ingredient(
-                      existingIngredient.getName(),
-                      "", // Remove details
-                      newAmount,
-                      existingIngredient.getUnitOfMeasurement()
-                  ));
-              } else {
-                  // If the ingredient isn't in the map, add it with the scaled amount
-                  ingredientMap.put(formattedName, new Ingredient(
-                      ingredient.getName(),
-                      "", // Remove details
-                      scaledAmount,
-                      ingredient.getUnitOfMeasurement()
-                  ));
-              }
+            if (ingredient.getUnitOfMeasurement() == Unit.INDIVIDUAL)
+            {
+              convertedAmount = ingredient.getIngredientAmount();
+            }
+            else
+            {
+              convertedAmount = UnitConversion.convert(ingredient.getUnitOfMeasurement(),
+                  scaledAmount, existingIngredient.getUnitOfMeasurement(), formattedName);
+            }
+
+            // Update the ingredient map with the new scaled amount
+            double newAmount = existingIngredient.getIngredientAmount() + convertedAmount;
+            ingredientMap.put(formattedName, new Ingredient(existingIngredient.getName(), "", // Remove
+                                                                                              // details
+                newAmount, existingIngredient.getUnitOfMeasurement()));
           }
+          else
+          {
+            // If the ingredient isn't in the map, add it with the scaled amount
+            ingredientMap.put(formattedName, new Ingredient(ingredient.getName(), "", // Remove
+                                                                                      // details
+                scaledAmount, ingredient.getUnitOfMeasurement()));
+          }
+        }
       }
 
       // List to store sorted shopping list entries
       List<Map.Entry<Integer, String>> shoppingListEntries = new ArrayList<>();
 
       // Process and prepare the scaled ingredients for sorting
-      for (Map.Entry<String, Ingredient> entry : ingredientMap.entrySet()) {
-          Ingredient ingredient = entry.getValue();
-          double aisleNumber = IngredientPrices.getIngredientPrices().get(entry.getKey())[1];
-          double unitPrice = IngredientPrices.getIngredientPrices().get(entry.getKey())[0];
+      for (Map.Entry<String, Ingredient> entry : ingredientMap.entrySet())
+      {
+        Ingredient ingredient = entry.getValue();
+        double aisleNumber = IngredientPrices.getIngredientPrices().get(entry.getKey())[1];
+        double unitPrice = IngredientPrices.getIngredientPrices().get(entry.getKey())[0];
 
-          // Calculate the total price for the ingredient
-          double totalIngredientPrice;
-          
-          if (ingredient.getUnitOfMeasurement() == Unit.INDIVIDUAL) {
-            totalIngredientPrice = unitPrice * ingredient.getIngredientAmount();
-          }else {
-            totalIngredientPrice = unitPrice * UnitConversion.convert(
-                ingredient.getUnitOfMeasurement(),
-                ingredient.getIngredientAmount(),
-                toUnit,
-                entry.getKey()
-            );
-          }
+        // Calculate the total price for the ingredient
+        double totalIngredientPrice;
 
-          // Format aisle and shopping list line
-          int aisle = (int) aisleNumber;
-          String formattedCurrency = localizedCurrencyFormat.format(totalIngredientPrice);
-          String shoppingListLine = STRINGS.getString("Aisle") + " " + aisle + " - "
-              + numberFormat.format(ingredient.getIngredientAmount()) + " "
-              + ingredient.getUnitOfMeasurement().toString().toLowerCase() + " "
-              + ingredient.getName() + " - " + formattedCurrency;
+        if (ingredient.getUnitOfMeasurement() == Unit.INDIVIDUAL)
+        {
+          totalIngredientPrice = unitPrice * ingredient.getIngredientAmount();
+        }
+        else
+        {
+          totalIngredientPrice = unitPrice
+              * UnitConversion.convert(ingredient.getUnitOfMeasurement(),
+                  ingredient.getIngredientAmount(), toUnit, entry.getKey());
+        }
 
-          // Add the aisle and shopping list line to the list
-          shoppingListEntries.add(new AbstractMap.SimpleEntry<>(aisle, shoppingListLine));
+        // Format aisle and shopping list line
+        int aisle = (int) aisleNumber;
+        String formattedCurrency = localizedCurrencyFormat.format(totalIngredientPrice);
+        String shoppingListLine = STRINGS.getString("Aisle") + " " + aisle + " - "
+            + numberFormat.format(ingredient.getIngredientAmount()) + " "
+            + ingredient.getUnitOfMeasurement().toString().toLowerCase() + " "
+            + ingredient.getName() + " - " + formattedCurrency;
 
-          // Accumulate the total price
-          totalPrice += totalIngredientPrice;
+        // Add the aisle and shopping list line to the list
+        shoppingListEntries.add(new AbstractMap.SimpleEntry<>(aisle, shoppingListLine));
+
+        // Accumulate the total price
+        totalPrice += totalIngredientPrice;
       }
 
       // Sort shopping list entries by aisle number
       shoppingListEntries.sort(Comparator.comparingInt(Map.Entry::getKey));
 
       // Append sorted entries to the shopping list text
-      for (Map.Entry<Integer, String> entry : shoppingListEntries) {
-          shoppingListText.append(entry.getValue()).append("\n");
+      for (Map.Entry<Integer, String> entry : shoppingListEntries)
+      {
+        shoppingListText.append(entry.getValue()).append("\n");
       }
-  }
-
+    }
 
     // Append the total price at the end of the shopping list
     shoppingListText.append("\n").append(STRINGS.getString("Total_price")).append(" ")
@@ -241,7 +243,9 @@ public class ShoppingListViewer extends AbstractViewer
 
     // Update the shopping list text area
     shoppingListTextArea.setText(shoppingListText.toString());
+    
   }
+ 
 
   /**
    * Method for initializing the JFrame components
