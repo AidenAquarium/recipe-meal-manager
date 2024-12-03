@@ -1,0 +1,90 @@
+package utilities;
+
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.File;
+import java.io.FileReader;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.util.ArrayList;
+
+/**
+ * Creates the list of units to be used throughout KiLowBites and stores the selected option
+ * to be used.
+ * 
+ * @author Patrick Jabalee
+ * @version sprint 3
+ */
+public class UnitTypeFile
+{
+
+  //the type of units to be used
+  public static String type = "US";
+  
+  private static ArrayList<String> units = new ArrayList<>();
+  
+  /**
+   * Sets the type of unit that they want to be used.
+   */
+  public void setType(String type) {
+    UnitTypeFile.type = type;
+  }
+  
+  /**
+   * Returns the correct type of units as a list.
+   * 
+   * @return the list of units
+   */
+  public static ArrayList<String> getUnits() {
+    
+    //If the unit type selected is US units add all US units to the list
+    if (type.equals("US")) {
+      for (Unit unit : Unit.values()) {
+        if (unit.getType().equals(type) || unit.getType().equals("BOTH")) {
+          units.add(unit.toString());
+        }
+      }
+      //If the unit type selected is UK units add all UK units to the list
+    } else {
+      for (Unit unit : Unit.values()) {
+        if (unit.getType().equals(type) || unit.getType().equals("BOTH")) {
+          units.add(unit.toString());
+        }
+      }
+    }
+    
+    //return the list of units
+    return units;
+  }
+  
+  /**
+   * Reads the correct type of units from the Units.txt.
+   * 
+   * @return file Units.txt the file to read from
+   */
+  @SuppressWarnings("resource")
+  public static void readUnits(File file) throws IOException {
+    
+    BufferedReader reader = new BufferedReader(new FileReader(file));
+    
+    String line = reader.readLine();
+    
+    type = line;
+  }
+  
+  /**
+   * Writes the correct type of units back to the Units.txt.
+   * 
+   * @param file Units.txt to write back to
+   */
+  public static void writeUnits(File file) {
+    try (BufferedWriter writer = new BufferedWriter(new FileWriter(file, false))) {
+      writer.write(type);
+    } catch (IOException e) {
+      System.out.println("Error saving units: " + e.getMessage());
+    }
+  }
+}
+
+
+
