@@ -197,6 +197,8 @@ public class MainWindow implements Runnable
     // A ShoppingListViewer is opened
     JMenuItem process = new JMenuItem(STRINGS.getString("Process"));
     // A ProcessViewer is opened
+    
+    JMenuItem inventory = new JMenuItem("Inventory");
 
     // adds action listener to shoppingList
     shoppingList.setActionCommand("SHOPPING");
@@ -205,9 +207,16 @@ public class MainWindow implements Runnable
     // adds action listener to process
     process.setActionCommand("PROCESS");
     process.addActionListener(control);
+    
+    //adds action listener to inventory
+    inventory.setActionCommand("INVENTORY");
+    inventory.addActionListener(control);
+    
+    
 
     view.add(shoppingList);
     view.add(process);
+    view.add(inventory);
     menuBar.add(view);
 
     // add Tools to the menu bar

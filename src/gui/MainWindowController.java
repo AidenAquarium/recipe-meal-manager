@@ -257,6 +257,10 @@ public class MainWindowController implements ActionListener
         JOptionPane.showMessageDialog(null, "Invalid file");
       }
     }
+    else if (command.equals("INVENTORY")) {
+      InventoryWindow inventory = new InventoryWindow();
+     
+    }
 
     // Deals with the calorie calculator button
     else if (command.equals("CALCALC"))
