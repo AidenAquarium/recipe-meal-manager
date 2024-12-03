@@ -231,13 +231,19 @@ public class MainWindow implements Runnable
 
     // Add Configure to the menu bar
     configure = new JMenu(STRINGS.getString("Configure"));
-    // Preferences The PreferencesWindow is opened
+
     // Shortcuts The ShortcutsWindow is opened
     JMenuItem shortcuts = new JMenuItem(STRINGS.getString("Shortcuts"));
     shortcuts.setActionCommand("SHORTCUTS");
     shortcuts.addActionListener(control);
     
+    // Preferences The PreferencesWindow is opened
+    JMenuItem preferences = new JMenuItem("Preferences");
+    preferences.setActionCommand("PREFERENCES");
+    preferences.addActionListener(control);
+    
     configure.add(shortcuts);
+    configure.add(preferences);
     menuBar.add(configure);
 
     // add Tools to the menu bar

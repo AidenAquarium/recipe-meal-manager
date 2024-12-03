@@ -19,7 +19,7 @@ public class UnitTypeFile
 {
 
   //the type of units to be used
-  public static String type = "US";
+  public static String type = "IMPERIAL";
   
   private static ArrayList<String> units = new ArrayList<>();
   
@@ -38,7 +38,7 @@ public class UnitTypeFile
   public static ArrayList<String> getUnits() {
     
     //If the unit type selected is US units add all US units to the list
-    if (type.equals("US")) {
+    if (type.equals("IMPERIAL")) {
       for (Unit unit : Unit.values()) {
         if (unit.getType().equals(type) || unit.getType().equals("BOTH")) {
           units.add(unit.toString());

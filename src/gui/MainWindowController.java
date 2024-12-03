@@ -282,6 +282,11 @@ public class MainWindowController implements ActionListener
       ShortcutsWindow shortWin = new ShortcutsWindow(mainWindowPanel);
       shortWin.setVisible(true);
     }
+    else if (command.equals("PREFERENCES")) {
+      PreferencesWindow preferenceWindow = new PreferencesWindow();
+      preferenceWindow.setDropDown();
+      preferenceWindow.setVisible(true);
+    }
 
     // Deals with the user guide button
     else if (command.equals("USERGUIDE"))

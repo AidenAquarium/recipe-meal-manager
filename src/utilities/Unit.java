@@ -8,19 +8,19 @@ package utilities;
  */
 public enum Unit
 {
-  PINCHES(1, 'p', "US"), // pinches
+  PINCHES(1, 'p', "IMPERIAL"), // pinches
   TEASPOONS(16, 'p', "BOTH"), // pinches
   TABLESPOONS(48, 'p', "BOTH"), // pinches
   FLUID_OUNCE(96, 'p', "BOTH"), // pinches
   CUP(768, 'p', "BOTH"), // pinches
-  PINT(1536, 'p', "UK"), // pinches
-  QUART(3072, 'p', "US"), // pinches
+  PINT(1536, 'p', "METRIC"), // pinches
+  QUART(3072, 'p', "IMPERIAL"), // pinches
   GALLON(12288, 'p', "BOTH"), // pinches
-  MILLILITERS(3.246146131354627, 'p', "UK"), // pinches
-  DRAM(1, 'd', "UK"), // dram
+  MILLILITERS(3.246146131354627, 'p', "METRIC"), // pinches
+  DRAM(1, 'd', "METRIC"), // dram
   OUNCE(16, 'd', "BOTH"), // dram
-  POUND(256, 'd', "US"), // dram
-  GRAM(0.564383453405913, 'd', "UK"), // dram
+  POUND(256, 'd', "IMPERIAL"), // dram
+  GRAM(0.564383453405913, 'd', "METRIC"), // dram
   INDIVIDUAL(-1, 'n', "NA");// should not be in unit conversion GUI!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
   private double amountOfBaseUnit;// this is the amount of base units in one unit Ex: 96 Pinches in
