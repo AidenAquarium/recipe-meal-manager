@@ -8,14 +8,18 @@ import java.util.HashMap;
 import java.util.Locale;
 import java.util.ResourceBundle;
 
+import javax.swing.AbstractAction;
 import javax.swing.ActionMap;
 import javax.swing.InputMap;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
+import javax.swing.JComponent;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
+import javax.swing.KeyStroke;
 
 public class ShortcutsWindow extends JFrame
 {
@@ -36,16 +40,24 @@ public class ShortcutsWindow extends JFrame
   private String shortcutCommand = null;
   
   private JPanel mainWindowPanel;
+  private MainWindowController controller;
   
-  public ShortcutsWindow(JPanel mainWindowPanel) 
+  InputMap inputs;
+  ActionMap actions;
+  
+  public ShortcutsWindow(JPanel mainWindowPanel, MainWindowController controller) 
   {
     super(STRINGS.getString("Shortcuts_Window"));
-    setSize(750, 100);
+    setSize(850, 100);
     setLayout(new FlowLayout(FlowLayout.LEFT));
 //    panel = new JPanel();
 //    panel.setLayout(new FlowLayout(FlowLayout.LEFT));
     formatPanel();
     this.mainWindowPanel = mainWindowPanel;
+    this.controller = controller;
+    
+    inputs = mainWindowPanel.getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW); 
+    actions = mainWindowPanel.getActionMap();
   }
   
   private void formatPanel()
@@ -67,6 +79,7 @@ public class ShortcutsWindow extends JFrame
     
     // TODO add an empty selection to this
     String[] commandOptions = {
+        "",
         STRINGS.getString("Exit_Program"),
         STRINGS.getString("Open_Recipe_Editor"),
         STRINGS.getString("Open_Meal_Editor"),
@@ -76,12 +89,12 @@ public class ShortcutsWindow extends JFrame
         STRINGS.getString("Open_Process_Viewer"),
         STRINGS.getString("Open_Calorie_Calculator"),
         STRINGS.getString("Open_Units_Converter"),
-        // uncomment this when preferences window is done
-        // STRINGS.getString("Open_Preferences_Window"),
+        STRINGS.getString("Open_Preferences_Window"),
         STRINGS.getString("Open_Shortcuts_Window"),
         STRINGS.getString("Open_User_Guide")
     };
     HashMap<String, String> commandActions = new HashMap<>();
+    commandActions.put("", null);
     commandActions.put(STRINGS.getString("Exit_Program"), "EXIT");
     commandActions.put(STRINGS.getString("Open_Recipe_Editor"), "RECIPE");
     commandActions.put(STRINGS.getString("Open_Meal_Editor"), "MEAL");
@@ -91,15 +104,14 @@ public class ShortcutsWindow extends JFrame
     commandActions.put(STRINGS.getString("Open_Process_Viewer"), "PROCESS");
     commandActions.put(STRINGS.getString("Open_Calorie_Calculator"), "CALCALC");
     commandActions.put(STRINGS.getString("Open_Units_Converter"), "UNITSCONV");
-    // uncomment this when preferences window is done
-    // commandActions.put(STRINGS.getString("Open_Preferences_Window"), );
+    commandActions.put(STRINGS.getString("Open_Preferences_Window"), "PREFERENCES");
     commandActions.put(STRINGS.getString("Open_Shortcuts_Window"), "SHORTCUTS");
     commandActions.put(STRINGS.getString("Open_User_Guide"), "USERGUIDE");
     
     
     shortcutCommandDropDown = new JComboBox<>(commandOptions);
-    shortcutCommandDropDown.setPreferredSize(new Dimension(100, 20));
-    shortcutCommandDropDown.setMaximumSize(new Dimension(100, 20));
+    shortcutCommandDropDown.setPreferredSize(new Dimension(200, 20));
+    shortcutCommandDropDown.setMaximumSize(new Dimension(200, 20));
     shortcutCommandDropDown.addActionListener(new ActionListener() 
     {
       public void actionPerformed(ActionEvent e)
@@ -114,9 +126,36 @@ public class ShortcutsWindow extends JFrame
       public void actionPerformed(ActionEvent e)
       {
         updateShortcutKeys();
+        
+        
+        
+        KeyStroke newKeyStroke = KeyStroke.getKeyStroke(shortcutKeys);
+        
+        if (newKeyStroke == null)
+        {
+          JOptionPane.showMessageDialog(null, STRINGS.getString("Enter_A_Valid_Keystroke"));
+        }
+        else if (shortcutCommand == null)
+        {
+          JOptionPane.showMessageDialog(null, STRINGS.getString("Shortcut_Command_Cannot_Be_Null"));
+        }
+        else
+        {
+          inputs.put(newKeyStroke, shortcutCommand);
+          //System.out.println(newKeyStroke + shortcutCommand);
+          actions.put(shortcutCommand, new AbstractAction()
+          {
+            private static final long serialVersionUID = 1L;
 
-        InputMap inputs = mainWindowPanel.getInputMap();
-        ActionMap actions = mainWindowPanel.getActionMap();
+            public void actionPerformed(ActionEvent e)
+            {
+              controller.actionPerformed(new ActionEvent(e.getSource(), e.getID(), shortcutCommand));
+              //System.out.println("" + e.getSource() + e.getID() + shortcutCommand);
+            }
+          });
+          //System.out.println("should be added");
+          
+        }
       }
     });
     
@@ -127,7 +166,6 @@ public class ShortcutsWindow extends JFrame
     add(addShortcutButton);
   }
   
-  // TODO add a call to this method when whatever button makes the shortcut is pressed
   private void updateShortcutKeys()
   {
     shortcutKeys = shortcutKeyTextField.getText();

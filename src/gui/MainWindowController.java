@@ -283,7 +283,7 @@ public class MainWindowController implements ActionListener
     // Deals with the shortcuts button
     else if (command.equals("SHORTCUTS"))
     {
-      ShortcutsWindow shortWin = new ShortcutsWindow(mainWindowPanel);
+      ShortcutsWindow shortWin = new ShortcutsWindow(mainWindowPanel, this);
       shortWin.setVisible(true);
     }
     else if (command.equals("PREFERENCES")) {
