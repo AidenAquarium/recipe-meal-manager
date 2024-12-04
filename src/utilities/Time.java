@@ -8,8 +8,10 @@ public class Time
   public Time(String timeInput)
   {
     String[] timeSplit = timeInput.split(":");
-    if (timeSplit.length != 2 || Integer.parseInt(timeSplit[0]) >= 24
-        || Integer.parseInt(timeSplit[0]) >= 60)
+    String hours = timeSplit[0];
+    String minutes = timeSplit[1];
+    if (timeSplit.length != 2 || Integer.parseInt(hours) >= 24
+        || Integer.parseInt(minutes) >= 60 || hours.length() != 2 || minutes.length() != 2)
     {
       time = "";
       totalMinutes = -1;
