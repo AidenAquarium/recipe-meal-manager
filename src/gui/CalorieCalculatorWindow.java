@@ -4,6 +4,7 @@ import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Locale;
 import java.util.ResourceBundle;
@@ -20,6 +21,7 @@ import utilities.CalorieCalculator;
 import utilities.GUIUtils;
 import utilities.IngredientFile;
 import utilities.Unit;
+import utilities.UnitTypeFile;
 
 /**
  * A GUI that allows users to utilize the CalorieCalculator class functionality.
@@ -341,5 +343,20 @@ public class CalorieCalculatorWindow extends ToolsFrame
     for (String ingredient : ingredients) {
       ingredientDropDown.addItem(ingredient);
     }
+  }
+  
+  public void setUnitDropDowns() {
+  //Create temporary array using UnitTypeFiles units
+    ArrayList<String> tempList = UnitTypeFile.getUnitStrings();
+    
+    //Create normal array with the temporary array
+    String[] newList = tempList.toArray(new String[0]);
+    
+    //Clear current contents unitDropDown and fill with new units
+    unitDropDown.removeAllItems();
+    unitDropDown.addItem("");
+    for (String item : newList) {
+      unitDropDown.addItem(item);
+    }  
   }
 }

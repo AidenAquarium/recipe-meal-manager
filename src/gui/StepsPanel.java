@@ -231,6 +231,19 @@ public class StepsPanel extends AbstractEditorPanel implements MouseListener
     stepsOnCombo.setSelectedItem(null);
 
   }
+  
+  /**
+   * Adds a Recipe to the combobox.
+   * 
+   * @param recipe
+   */
+  public void addRecipe(final Recipe recipe)
+  {
+    Utensil utensil = new Utensil(recipe.getName(), "Recipe");
+    stepsOnCombo.addItem(utensil.toString());
+    utensils.add(utensil);
+    stepsOnCombo.setSelectedItem(null);
+  }
 
   /**
    * Adds an Ingredient to the combo box.
@@ -249,7 +262,7 @@ public class StepsPanel extends AbstractEditorPanel implements MouseListener
   }
 
   /**
-   * Deletes an Ingredient to the combo box.
+   * Deletes an Ingredient from the combo box.
    * 
    * @param ingredient
    *          ingredient
@@ -260,6 +273,19 @@ public class StepsPanel extends AbstractEditorPanel implements MouseListener
     Utensil parsedIngredient = new Utensil(ingredient.getName(), ingredient.getDetails());
 
     deleteUtensil(parsedIngredient.toString());
+    stepsOnCombo.setSelectedItem(null);
+    stepsOnCombo.updateUI();
+  }
+  
+  /**
+   * Deletes a Recipe from the combo box.
+   * 
+   * @param recipe
+   */
+  public void deleteRecipe(final Recipe recipe) 
+  {
+    Utensil parsedRecipe = new Utensil(recipe.getName(), "Recipe");
+    deleteUtensil(parsedRecipe.toString());
     stepsOnCombo.setSelectedItem(null);
     stepsOnCombo.updateUI();
   }
@@ -303,11 +329,22 @@ public class StepsPanel extends AbstractEditorPanel implements MouseListener
     {
       items.clear();
       itemsList.updateUI();
+      
+      stepsOnCombo.removeAllItems();
+      stepsOnCombo.updateUI();
+      
+      stepsUtensilCombo.removeAllItems();
+      stepsUtensilCombo.updateUI();
+      
+      utensils.clear();
+      steps.clear();
     }
 
     stepsActionCombo.setSelectedItem(null);
     stepsOnCombo.setSelectedItem(null);
     stepsUtensilCombo.setSelectedItem(null);
+
+    
     stepsDetailsTextField.setText(null);
     stepsTimingTextField.setText(null);
     deactivateMoveButtons();
@@ -534,8 +571,9 @@ public class StepsPanel extends AbstractEditorPanel implements MouseListener
       final String action, final String details, final int timing)
   {
 
+    // " the contents of the "
     String contents = space + thecontentsoftheStr + space;
-    String stepsStrTemp = "";
+    String stepsStrTemp = ""; // Holds the string to be added
     String tempTimingStr = "";
     if (timing != -1)
     {
@@ -552,9 +590,9 @@ public class StepsPanel extends AbstractEditorPanel implements MouseListener
           + destinationUtensil.toString() + space + details + tempTimingStr;
     }
 
-    Step addedStep = new Step(sourceUtensil, destinationUtensil, action, details, steps.size() + 1,
-        timing);
-
+    Step addedStep = new Step(sourceUtensil, destinationUtensil,
+          action, details, steps.size() + 1, -1);
+    
     if (items.contains(stepsStrTemp))
       return;
 

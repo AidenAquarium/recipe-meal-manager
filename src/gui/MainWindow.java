@@ -25,6 +25,7 @@ import javax.swing.SwingUtilities;
 
 import utilities.GUIUtils;
 import utilities.IngredientFile;
+import utilities.UnitTypeFile;
 
 /**
  * Class for creating the main menu for KILow Bites.
@@ -97,6 +98,18 @@ public class MainWindow implements Runnable
       e.printStackTrace();
     }
     
+    //Reads the Units.txt to the UnitTypeFile
+    File unitFile = new File("Units.txt");
+    try
+    {
+      UnitTypeFile.readUnits(unitFile);
+    }
+    catch (IOException e)
+    {
+      // TODO Auto-generated catch block
+      e.printStackTrace();
+    }
+    
 
     // Set up the frame
     JFrame frame = new JFrame(STRINGS.getString("KiLowBites_Main_Window"));
@@ -110,14 +123,20 @@ public class MainWindow implements Runnable
     frame.addWindowListener(new WindowAdapter() {
       @Override
       public void windowClosing(WindowEvent e) {
+        // writes the saved units back to the Units.txt
         File file = new File("Ingredients.txt");
         IngredientFile.writeIngredients(file);
+        
+        // writes the saved units back to the Units.txt
+        File unitFile = new File("Units.txt");
+        UnitTypeFile.writeUnits(unitFile);
         System.exit(0);
       }
     });
     
     // in the future for Keyboard Shortcuts:
     //frame.addKeyListener(whateverICallThis);
+    
     
 
     // Create the Menu Bar
@@ -126,7 +145,7 @@ public class MainWindow implements Runnable
     frame.setJMenuBar(menuBar);
 
     // create action listener controller
-    MainWindowController control = new MainWindowController();
+    MainWindowController control = new MainWindowController(contentPane);
 
     // Add file to the menu bar
     file = new JMenu(STRINGS.getString("File"));
@@ -178,7 +197,10 @@ public class MainWindow implements Runnable
     // A ShoppingListViewer is opened
     JMenuItem process = new JMenuItem(STRINGS.getString("Process"));
     // A ProcessViewer is opened
-
+    
+    JMenuItem inventory = new JMenuItem("Inventory");
+    //An inventory view is opened
+    
     // adds action listener to shoppingList
     shoppingList.setActionCommand("SHOPPING");
     shoppingList.addActionListener(control);
@@ -186,9 +208,16 @@ public class MainWindow implements Runnable
     // adds action listener to process
     process.setActionCommand("PROCESS");
     process.addActionListener(control);
+    
+    //adds action listener to inventory
+    inventory.setActionCommand("INVENTORY");
+    inventory.addActionListener(control);
+    
+    
 
     view.add(shoppingList);
     view.add(process);
+    view.add(inventory);
     menuBar.add(view);
 
     // add Tools to the menu bar
@@ -212,13 +241,19 @@ public class MainWindow implements Runnable
 
     // Add Configure to the menu bar
     configure = new JMenu(STRINGS.getString("Configure"));
-    // Preferences The PreferencesWindow is opened
+
     // Shortcuts The ShortcutsWindow is opened
     JMenuItem shortcuts = new JMenuItem(STRINGS.getString("Shortcuts"));
     shortcuts.setActionCommand("SHORTCUTS");
     shortcuts.addActionListener(control);
     
+    // Preferences The PreferencesWindow is opened
+    JMenuItem preferences = new JMenuItem("Preferences");
+    preferences.setActionCommand("PREFERENCES");
+    preferences.addActionListener(control);
+    
     configure.add(shortcuts);
+    configure.add(preferences);
     menuBar.add(configure);
 
     // add Tools to the menu bar

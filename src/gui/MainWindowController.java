@@ -17,6 +17,7 @@ import java.util.Locale;
 import javax.swing.JFileChooser;
 import javax.swing.JFrame;
 import javax.swing.JOptionPane;
+import javax.swing.JPanel;
 import javax.swing.filechooser.FileNameExtensionFilter;
 import javax.swing.filechooser.FileSystemView;
 
@@ -24,6 +25,7 @@ import UserGuides.ResourceCopier;
 import utilities.Cuisine;
 import utilities.FileUtils;
 import utilities.IngredientFile;
+import utilities.UnitTypeFile;
 
 /**
  * The controller for the main window that handles all the action listeners
@@ -40,7 +42,9 @@ public class MainWindowController implements ActionListener
   FilenameFilter fileFilter;
   FileDialog fileDialog;
   
-  public MainWindowController() {
+  JPanel mainWindowPanel;
+  
+  public MainWindowController(JPanel mainWindowPanel) {
     exists = false;
     fileFilter = new FilenameFilter()
     {
@@ -51,6 +55,8 @@ public class MainWindowController implements ActionListener
       }
     };
     fileDialog = new FileDialog((JFrame) null); // the file dialog
+    
+    this.mainWindowPanel = mainWindowPanel; // the main window instance
   }
 
   /**
@@ -64,10 +70,16 @@ public class MainWindowController implements ActionListener
     // Deals with the exit button
     if (command.equals("EXIT"))
     {
-      // File file = new File("src/utilities/Ingredients.txt");
+      // writes the saved ingredients back to the Ingredients.txt
       File file = new File("Ingredients.txt");
       IngredientFile.writeIngredients(file);
+      
+      // writes the saved units back to the Units.txt
+      File unitFile = new File("Units.txt");
+      UnitTypeFile.writeUnits(unitFile);
       System.exit(0);
+      
+      
     }
 
     // Deals with the recipe button
@@ -245,12 +257,17 @@ public class MainWindowController implements ActionListener
         JOptionPane.showMessageDialog(null, "Invalid file");
       }
     }
+    else if (command.equals("INVENTORY")) {
+      InventoryWindow inventory = new InventoryWindow();
+     
+    }
 
     // Deals with the calorie calculator button
     else if (command.equals("CALCALC"))
     {
       toolsFrame = CalorieCalculatorWindow.createInstance();
       toolsFrame.setIngredientDropDown();
+      toolsFrame.setUnitDropDowns();
       toolsFrame.setVisible(true);
     }
 
@@ -259,7 +276,20 @@ public class MainWindowController implements ActionListener
     {
       toolsFrame = UnitConverterWindow.createInstance();
       toolsFrame.setIngredientDropDown();
+      toolsFrame.setUnitDropDowns();
       toolsFrame.setVisible(true);
+    }
+    
+    // Deals with the shortcuts button
+    else if (command.equals("SHORTCUTS"))
+    {
+      ShortcutsWindow shortWin = new ShortcutsWindow(mainWindowPanel, this);
+      shortWin.setVisible(true);
+    }
+    else if (command.equals("PREFERENCES")) {
+      PreferencesWindow preferenceWindow = new PreferencesWindow();
+      preferenceWindow.setDropDown();
+      preferenceWindow.setVisible(true);
     }
 
     // Deals with the user guide button
