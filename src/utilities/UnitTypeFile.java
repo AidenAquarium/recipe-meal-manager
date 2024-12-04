@@ -32,7 +32,7 @@ public class UnitTypeFile
   }
   
   /**
-   * Returns the correct type of units as a list.
+   * Returns a list of the correct units as strings EXCLUDING special units.
    * 
    * @return the list of units
    */
@@ -58,6 +58,11 @@ public class UnitTypeFile
     return unitStrings;
   }
   
+  /**
+   * Returns a list of correct units EXCLUDING special units.
+   * 
+   * @return the list of correct units
+   */
   public static ArrayList<Unit> getUnits() {
     //If the unit type selected is US units add all US units to the list
     if (type.equals("IMPERIAL")) {
@@ -78,6 +83,33 @@ public class UnitTypeFile
     //return the list of units
     return units;
   }
+  
+  /**
+   * Returns the correct list of units INCLUDING all special units.
+   * 
+   * @return the list of units including special units
+   */
+  public static ArrayList<Unit> getUnitsSpecial() {
+    //If the unit type selected is US units add all US units to the list
+    if (type.equals("IMPERIAL")) {
+      for (Unit unit : Unit.values()) {
+        if (unit.getType().equals(type) || unit.getType().equals("BOTH") || unit.getType().equals("SPECIAL")) {
+          units.add(unit);
+        }
+      }
+      //If the unit type selected is UK units add all UK units to the list
+    } else {
+      for (Unit unit : Unit.values()) {
+        if (unit.getType().equals(type) || unit.getType().equals("BOTH") || unit.getType().equals("SPECIAL")) {
+          units.add(unit);
+        }
+      }
+    }
+    
+    //return the list of units
+    return units;
+  }
+  
   
   /**
    * Reads the correct type of units from the Units.txt.

@@ -21,7 +21,7 @@ public enum Unit
   OUNCE(16, 'd', "BOTH"), // dram
   POUND(256, 'd', "IMPERIAL"), // dram
   GRAM(0.564383453405913, 'd', "METRIC"), // dram
-  INDIVIDUAL(-1, 'n', "NA");// should not be in unit conversion GUI!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+  INDIVIDUAL(-1, 'n', "SPECIAL");// should not be in unit conversion GUI!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
   private double amountOfBaseUnit;// this is the amount of base units in one unit Ex: 96 Pinches in
                                   // a Fluid Ounce

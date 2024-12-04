@@ -209,7 +209,7 @@ public class IngredientPanel extends AbstractEditorPanel implements MouseListene
     unitCombo.removeAllItems();
     unitCombo.addItem(null);
     
-    for (Unit item : UnitTypeFile.getUnits()) {
+    for (Unit item : UnitTypeFile.getUnitsSpecial()) {
       unitCombo.addItem(item);
     }  
     
