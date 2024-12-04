@@ -122,7 +122,7 @@ public class MainWindow implements Runnable
 
     // Create the Menu Bar
     menuBar = new JMenuBar();
-    menuBar.setBackground(Color.GRAY);
+    menuBar.setBackground(new Color(0, 135, 62));
     frame.setJMenuBar(menuBar);
 
     // create action listener controller
@@ -245,7 +245,7 @@ public class MainWindow implements Runnable
 
     JLabel icon = new JLabel(new ImageIcon(newImg));
     contentPane.add(icon);
-    contentPane.setBackground(Color.WHITE);
+    contentPane.setBackground(new Color(214, 0, 28));
 
     frame.setSize(500, 300);
     frame.setVisible(true);

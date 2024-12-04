@@ -6,6 +6,7 @@ import utilities.GUIUtils;
 import utilities.Meal;
 import utilities.Recipe;
 import utilities.Step;
+import utilities.Time;
 import utilities.Utensil;
 
 import javax.swing.*;
@@ -15,6 +16,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.Locale;
 import java.util.ResourceBundle;
+import javax.swing.JOptionPane;
 
 /**
  * ProcessViewer Class for displaying utensils and steps in a Cuisine (Meal or Recipe)
@@ -99,23 +101,7 @@ public class ProcessViewer extends AbstractViewer
     stepsTextArea = new JTextArea(6, 30);
     stepsTextArea.setEditable(false);
     String stepsText = "";
-    if (cuisine instanceof Recipe)
-    {
-      for (Step step : ((Recipe) cuisine).getSteps())
-      {
-        stepsText += step.toString() + "\n";
-      }
-    }
-    else if (cuisine instanceof Meal)
-    {
-      for (Recipe recipe : ((Meal) cuisine).getCuisines())
-      {
-        for (Step step : recipe.getSteps())
-        {
-          stepsText += step.toString() + "\n";
-        }
-      }
-    }
+    stepsText = stepCreation(false, -1);
     stepsTextArea.setText(stepsText);
     stepsScrollPane = createScrollPane(stepsTextArea, STRINGS.getString("Steps"));
   }
@@ -130,6 +116,21 @@ public class ProcessViewer extends AbstractViewer
     // Create a top panel with a vertical layout
     JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
     buttonPanel.add(printButton);
+    JLabel desiredFinishTime = new JLabel(STRINGS.getString("Desired_Finish_Time"));
+    JTextField inputFinishTime = new JTextField();
+    inputFinishTime.setPreferredSize(new Dimension(75, 35));
+    JButton updateFinishTime = new JButton(STRINGS.getString("Update"));
+    buttonPanel.add(desiredFinishTime);
+    buttonPanel.add(inputFinishTime);
+    buttonPanel.add(updateFinishTime);
+    updateFinishTime.addActionListener(new ActionListener()
+    {
+      @Override
+      public void actionPerformed(ActionEvent e)
+      {
+        stepsTextArea.setText(update(inputFinishTime.getText()));
+      }
+    });
 
     JPanel topPanel = new JPanel(new BorderLayout());
     topPanel.add(buttonPanel, BorderLayout.NORTH);
@@ -137,6 +138,76 @@ public class ProcessViewer extends AbstractViewer
 
     add(topPanel, BorderLayout.NORTH);
     add(stepsScrollPane, BorderLayout.CENTER);
+  }
+
+  public String update(final String timeStr)
+  {
+    Time time = new Time(timeStr);
+    if (time.getMinutes() == -1)
+    {
+      JOptionPane.showMessageDialog(this, STRINGS.getString("Please_Input_a_valid") + ": "
+          + STRINGS.getString("usegoodinputtiming"));
+      return stepsTextArea.getText();
+    }
+    else
+    {
+      return stepCreation(true, time.getMinutes());
+    }
+
+  }
+
+  private String stepCreation(final boolean times, final int finishTimeMinutes)
+  {
+    String stepsText = "";
+    if (times)
+    {
+      if (cuisine instanceof Recipe)
+      {
+        for (Step step : ((Recipe) cuisine).getSteps())
+        {
+          stepsText += step.toString();
+          if (step.getTiming() != -1)
+          {
+            Time tmp = new Time(finishTimeMinutes - step.getTiming());
+            stepsText += " - " + STRINGS.getString("start_at");
+            stepsText += tmp.getTime();
+          }
+          stepsText += "\n";
+        }
+      }
+      else if (cuisine instanceof Meal)
+      {
+        for (Recipe recipe : ((Meal) cuisine).getCuisines())
+        {
+          for (Step step : recipe.getSteps())
+          {
+            stepsText += step.toString() + "\n";
+          }
+        }
+      }
+    }
+    else
+    {
+      if (cuisine instanceof Recipe)
+      {
+        for (Step step : ((Recipe) cuisine).getSteps())
+        {
+          stepsText += step.toString() + "\n";
+        }
+      }
+      else if (cuisine instanceof Meal)
+      {
+        for (Recipe recipe : ((Meal) cuisine).getCuisines())
+        {
+          for (Step step : recipe.getSteps())
+          {
+            stepsText += step.toString() + "\n";
+          }
+        }
+      }
+    }
+
+    return stepsText;
   }
 
   /**

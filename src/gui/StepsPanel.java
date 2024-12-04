@@ -45,6 +45,7 @@ public class StepsPanel extends AbstractEditorPanel implements MouseListener
   JComboBox<String> stepsOnCombo; // Steps "On" input box
   JComboBox<String> stepsUtensilCombo; // Steps Utensil Combo
   JTextField stepsDetailsTextField; // Steps Details input field
+  JTextField stepsTimingTextField; // Steps Details input field
 
   JButton stepsAddButton; // Add Button
   JButton deleteButton; // Delete Button
@@ -149,14 +150,13 @@ public class StepsPanel extends AbstractEditorPanel implements MouseListener
     Container ingredientDetailsContainer = formatTextInputContainer(stepsLabelTemp,
         stepsDetailsTextField);
     topContainer.add(ingredientDetailsContainer);
-    
+
     // Creating the Timing Container
     stepsLabelTemp = new JLabel(timingStr);
-    stepsDetailsTextField = new JTextField();
-    stepsDetailsTextField.setPreferredSize(
+    stepsTimingTextField = new JTextField();
+    stepsTimingTextField.setPreferredSize(
         new Dimension(frameDimension.width / 12, stepsLabelTemp.getPreferredSize().height));
-    Container timingContainer = formatTextInputContainer(stepsLabelTemp,
-        stepsDetailsTextField);
+    Container timingContainer = formatTextInputContainer(stepsLabelTemp, stepsTimingTextField);
     topContainer.add(timingContainer);
 
     // Creating the Add Button
@@ -309,6 +309,7 @@ public class StepsPanel extends AbstractEditorPanel implements MouseListener
     stepsOnCombo.setSelectedItem(null);
     stepsUtensilCombo.setSelectedItem(null);
     stepsDetailsTextField.setText(null);
+    stepsTimingTextField.setText(null);
     deactivateMoveButtons();
   }
 
@@ -338,6 +339,13 @@ public class StepsPanel extends AbstractEditorPanel implements MouseListener
         invalid += commaspace;
       invalid += utensilStr + space + valueStr;
     }
+    String timingTextFieldStr = stepsTimingTextField.getText();
+    if (!timingTextFieldStr.equals("") && Integer.parseInt(timingTextFieldStr) <= 0)
+    {
+      if (invalid.length() != 0)
+        invalid += commaspace;
+      invalid += STRINGS.getString("timegreaterthan0");
+    } 
 
     if (invalid.length() != 0)
     {
@@ -362,6 +370,7 @@ public class StepsPanel extends AbstractEditorPanel implements MouseListener
       Utensil destinationUtensil = null;
       String action = (String) stepsActionCombo.getSelectedItem();
       String details = (String) stepsDetailsTextField.getText();
+      String timing = (String) stepsTimingTextField.getText();
 
       for (Utensil currUtensil : utensils)
       {
@@ -380,17 +389,18 @@ public class StepsPanel extends AbstractEditorPanel implements MouseListener
       String contents = space + thecontentofStr + space;
       if (sourceUtensil.toString().equals(destinationUtensil.toString()))
       {
-        stepsStrTemp = action + contents + sourceUtensil.toString() + space + details;
+        stepsStrTemp = action + contents + sourceUtensil.toString() + space + details + space
+            + timing;
       }
       else
       {
         stepsStrTemp = action + contents + sourceUtensil.toString() + space + intheStr
-            + destinationUtensil.toString() + space + details;
+            + destinationUtensil.toString() + space + details + space + timing;
       }
 
       if (items.contains(stepsStrTemp))
       {
-        JOptionPane.showMessageDialog(this, STRINGS.getString("Item Already Inserted"));
+        JOptionPane.showMessageDialog(this, STRINGS.getString("Item_Already_Inserted"));
         return;
       }
 
@@ -455,6 +465,15 @@ public class StepsPanel extends AbstractEditorPanel implements MouseListener
     Utensil destinationUtensil = null;
     String action = (String) stepsActionCombo.getSelectedItem();
     String details = (String) stepsDetailsTextField.getText();
+    int timing;
+    if (stepsTimingTextField.getText().equals(""))
+    {
+      timing = -1;
+    }
+    else
+    {
+      timing = Integer.parseInt(stepsTimingTextField.getText());
+    }
 
     /*
      * Get the destination utensil and source utensil.
@@ -477,9 +496,14 @@ public class StepsPanel extends AbstractEditorPanel implements MouseListener
      */
     String stepsStr = "";
     String contents = " the contents of ";
+    if (timing != -1)
+    {
+
+    }
     if (sourceUtensil.toString().equals(destinationUtensil.toString()))
     {
       stepsStr = action + contents + sourceUtensil.toString() + spaceStr + details;
+
     }
     else
     {
@@ -489,12 +513,12 @@ public class StepsPanel extends AbstractEditorPanel implements MouseListener
 
     if (items.contains(stepsStr))
     {
-      JOptionPane.showMessageDialog(this, "Item Already Inserted");
+      JOptionPane.showMessageDialog(this, STRINGS.getString("Item_Already_Inserted"));
       return;
     }
 
     // Add Item
-    frame.addStep(sourceUtensil, destinationUtensil, action, details);
+    frame.addStep(sourceUtensil, destinationUtensil, action, details, timing);
   }
 
   /**
@@ -504,32 +528,39 @@ public class StepsPanel extends AbstractEditorPanel implements MouseListener
    * @param destinationUtensil
    * @param action
    * @param details
+   * @param timing
    */
   public void addItem(final Utensil sourceUtensil, final Utensil destinationUtensil,
-      final String action, final String details)
+      final String action, final String details, final int timing)
   {
 
     String contents = space + thecontentsoftheStr + space;
     String stepsStrTemp = "";
+    String tempTimingStr = "";
+    if (timing != -1)
+    {
+      tempTimingStr += " " + timing;
+    }
 
     if (sourceUtensil.toString().equals(destinationUtensil.toString()))
     {
-      stepsStrTemp = action + contents + sourceUtensil.toString() + space + details;
+      stepsStrTemp = action + contents + sourceUtensil.toString() + space + details + tempTimingStr;
     }
     else
     {
       stepsStrTemp = action + contents + sourceUtensil.toString() + space + intheStr + space
-          + destinationUtensil.toString() + space + details;
+          + destinationUtensil.toString() + space + details + tempTimingStr;
     }
 
-    Step addedStep = new Step(sourceUtensil, destinationUtensil, action, details, steps.size() + 1, -1);
-    
+    Step addedStep = new Step(sourceUtensil, destinationUtensil, action, details, steps.size() + 1,
+        timing);
+
     if (items.contains(stepsStrTemp))
       return;
-    
+
     if (items.contains(stepsStrTemp))
     {
-      JOptionPane.showMessageDialog(this, "Item already Inserted.");
+      JOptionPane.showMessageDialog(this, STRINGS.getString("Item_already_Inserted"));
       return;
     }
 
@@ -590,6 +621,13 @@ public class StepsPanel extends AbstractEditorPanel implements MouseListener
       if (invalid.length() != 0)
         invalid += commaStr;
       invalid += utensilStr;
+    }
+    String timingTestStr = stepsTimingTextField.getText();
+    if (!timingTestStr.equals("") && Integer.parseInt(timingTestStr) <= 0)
+    {
+      if (invalid.length() != 0)
+        invalid += commaStr;
+      invalid += timingStr;
     }
 
     if (invalid.length() != 0)

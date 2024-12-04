@@ -32,6 +32,7 @@ public class Step implements Serializable
     this.action = "No Action";
     this.details = "";
     this.position = 0;
+    this.timing = -1;
   }
 
   /**
@@ -47,7 +48,8 @@ public class Step implements Serializable
    *          the action performed
    * @param position
    *          the position of the step in time to others
-   * @param timing the timing of the step
+   * @param timing
+   *          the timing of the step
    * 
    * @throws IllegalArgumentException
    *           Throws if any argument is null or empty.
@@ -77,6 +79,8 @@ public class Step implements Serializable
    *          the action performed
    * @param position
    *          the position of the step in time to others
+   * @param timing
+   *          the timing of the step and how long it is going to take
    * 
    * @throws IllegalArgumentException
    *           Throws if any argument is null or empty.
@@ -90,6 +94,7 @@ public class Step implements Serializable
     this.action = action;
     this.details = details;
     this.position = position;
+
     this.timing = timing;
   }
 
@@ -152,7 +157,7 @@ public class Step implements Serializable
   {
     return position;
   }
-  
+
   /**
    * The getter for the timing.
    * 
@@ -209,6 +214,11 @@ public class Step implements Serializable
       ingredientString = ingredient.get(0).toString();
     }
     String space = " ";
+    String timingStr = "";
+    if (timing != -1)
+    {
+      timingStr = space + timing + "";
+    }
     return action + space + ingredientString + space + destinationUtensil.toString() + space
         + details;
   }

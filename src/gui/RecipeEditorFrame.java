@@ -370,7 +370,7 @@ public class RecipeEditorFrame extends AbstractEditorFrame
     for (Step step : steps) 
     {
       stepsPanel.addItem(step.getIngredientUtensil(), step.getUtensil(),
-          step.getAction(), step.getDetails());
+          step.getAction(), step.getDetails(), step.getTiming());
     }
   }
 
@@ -486,12 +486,13 @@ public class RecipeEditorFrame extends AbstractEditorFrame
    * @param destinationUtensil
    * @param action
    * @param details
+   * @param timing
    */
   public void addStep(final Utensil sourceUtensil, final Utensil destinationUtensil,
-      final String action, final String details) 
+      final String action, final String details, final int timing) 
   {
     getStepsPanel().addItem(sourceUtensil, destinationUtensil,   
-        action, details);
+        action, details, timing);
     
     if (!getStepsPanel().getSavedState())
       activateButtons();
