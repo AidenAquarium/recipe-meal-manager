@@ -6,12 +6,16 @@ import java.awt.FlowLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
+import javax.swing.BoxLayout;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
+import javax.swing.JTextField;
 
+import utilities.IngredientFile;
 import utilities.UnitTypeFile;
 
 /**
@@ -28,16 +32,19 @@ public class PreferencesWindow extends JFrame
   private JLabel unitType;
   private JComboBox<String> unitDropDown;
   private JButton select;
+  private  JTextField ingredientName;
   
   /**
    * The constructor.
    */
   public PreferencesWindow() {
     setTitle("Preferences Window");
-    setSize(350, 90);
+    setSize(400, 120);
     setLayout(new BorderLayout());
-    JPanel panel = createPanel();
-    add(panel, BorderLayout.WEST);
+    JPanel panel = createTopPanel();
+    add(panel, BorderLayout.NORTH);
+    panel = createBottomPanel();
+    add(panel, BorderLayout.SOUTH);
   }
   
   /**
@@ -45,10 +52,10 @@ public class PreferencesWindow extends JFrame
    * 
    * @return the panel
    */
-  private JPanel createPanel() {
+  private JPanel createTopPanel() {
     
     JPanel panel = new JPanel(); //create the panel
-    panel.setLayout(new FlowLayout(FlowLayout.CENTER)); //set layout
+    panel.setLayout(new FlowLayout(FlowLayout.LEFT)); //set layout
     
     unitType = new JLabel("Preferred type of units: "); // create JLabel 
     
@@ -72,6 +79,69 @@ public class PreferencesWindow extends JFrame
     panel.add(unitDropDown);
     panel.add(select);
     return panel;
+  }
+  
+  /**
+   * Creates the bottom panel.
+   * 
+   * @return the bottom panel
+   */
+  private JPanel createBottomPanel() {
+    JPanel panel = new JPanel(); //create the panel
+    panel.setLayout(new FlowLayout(FlowLayout.LEFT)); //set layout
+    
+    JLabel addEdit = new JLabel("Add/Edit ingredient: "); // create JLabel
+    
+    ingredientName = new JTextField(); //create text field
+    ingredientName.setPreferredSize(new Dimension(100, 20)); // sets the size
+    ingredientName.setMaximumSize(new Dimension(100, 20));
+    
+    JButton addEditButton = new JButton("Add/Edit");
+    addEditButton.setPreferredSize(new Dimension(100, 20)); // sets the size
+    addEditButton.setMaximumSize(new Dimension(100, 20));
+    
+    addEditButton.addActionListener(new ActionListener() { //add action listener
+      public void actionPerformed(ActionEvent e) {
+        if (ingredientName.getText().isEmpty()) {
+          JOptionPane.showMessageDialog(null, "Must enter an ingredient");
+          return;
+        } else if (ingredientName.getText().matches(".*\\d.*")) {
+          JOptionPane.showMessageDialog(null, "Ingredient cannot contain numbers");
+          return;
+        }
+        
+        String ingredient = ingredientName.getText().toUpperCase().replace(" ", "_"); //reformat ingredient name
+        
+        if (IngredientFile.ingredients.containsKey(ingredient)) { //check if it exists in the hashmap or not
+          EditIngredientWindow window = new EditIngredientWindow();
+          window.setName(ingredient);
+          window.setCalorieField(IngredientFile.ingredients.get(ingredient)[0]);
+          window.setDensityField(IngredientFile.ingredients.get(ingredient)[1]);
+          setIngredientName("");
+          window.setVisible(true);
+        } else {
+          AddIngredientWindow window = new AddIngredientWindow();
+          window.setName(ingredient);
+          setIngredientName("");
+          window.setVisible(true);
+        }
+      }
+    });
+    
+    panel.add(addEdit);
+    panel.add(ingredientName);
+    panel.add(addEditButton);
+    
+    return panel;
+  }
+  
+  /**
+   * Sets the ingredient name text field.
+   * 
+   * @param name the String to set it to
+   */
+  public void setIngredientName(String name) {
+    ingredientName.setText(name);
   }
   
   /**
