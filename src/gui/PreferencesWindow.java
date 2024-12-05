@@ -5,6 +5,8 @@ import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.Locale;
+import java.util.ResourceBundle;
 
 import javax.swing.BoxLayout;
 import javax.swing.JButton;
@@ -26,6 +28,8 @@ import utilities.UnitTypeFile;
  */
 public class PreferencesWindow extends JFrame
 {
+  static final ResourceBundle STRINGS = ResourceBundle.getBundle("gui.Language.Strings");
+  static final Locale LOCALE = Locale.getDefault();
   
   private static final long serialVersionUID = 1L;
   
@@ -38,7 +42,7 @@ public class PreferencesWindow extends JFrame
    * The constructor.
    */
   public PreferencesWindow() {
-    setTitle("Preferences Window");
+    setTitle(STRINGS.getString("Preferences_Window"));
     setSize(400, 120);
     setLayout(new BorderLayout());
     JPanel panel = createTopPanel();
@@ -57,7 +61,7 @@ public class PreferencesWindow extends JFrame
     JPanel panel = new JPanel(); //create the panel
     panel.setLayout(new FlowLayout(FlowLayout.LEFT)); //set layout
     
-    unitType = new JLabel("Preferred type of units: "); // create JLabel 
+    unitType = new JLabel(STRINGS.getString("Preferred_type_of_units") + ": "); // create JLabel 
     
     unitDropDown = new JComboBox<>(); // create unit drop down
     unitDropDown.addItem("IMPERIAL");
@@ -65,7 +69,7 @@ public class PreferencesWindow extends JFrame
     unitDropDown.setPreferredSize(new Dimension(100, 20)); // sets the size
     unitDropDown.setMaximumSize(new Dimension(100, 20));
     
-    select = new JButton("Select"); //create select button
+    select = new JButton(STRINGS.getString("Select")); //create select button
     select.setPreferredSize(new Dimension(80, 20)); // sets the size
     select.setMaximumSize(new Dimension(80, 20));
     
@@ -90,23 +94,23 @@ public class PreferencesWindow extends JFrame
     JPanel panel = new JPanel(); //create the panel
     panel.setLayout(new FlowLayout(FlowLayout.LEFT)); //set layout
     
-    JLabel addEdit = new JLabel("Add/Edit ingredient: "); // create JLabel
+    JLabel addEdit = new JLabel(STRINGS.getString("Add") + "/" + STRINGS.getString("Edit_ingredient") + ": "); // create JLabel
     
     ingredientName = new JTextField(); //create text field
     ingredientName.setPreferredSize(new Dimension(100, 20)); // sets the size
     ingredientName.setMaximumSize(new Dimension(100, 20));
     
-    JButton addEditButton = new JButton("Add/Edit");
+    JButton addEditButton = new JButton(STRINGS.getString("Add") + "/" + STRINGS.getString("Edit"));
     addEditButton.setPreferredSize(new Dimension(100, 20)); // sets the size
     addEditButton.setMaximumSize(new Dimension(100, 20));
     
     addEditButton.addActionListener(new ActionListener() { //add action listener
       public void actionPerformed(ActionEvent e) {
         if (ingredientName.getText().isEmpty()) {
-          JOptionPane.showMessageDialog(null, "Must enter an ingredient");
+          JOptionPane.showMessageDialog(null, STRINGS.getString("Must_enter_an_ingredient"));
           return;
         } else if (ingredientName.getText().matches(".*\\d.*")) {
-          JOptionPane.showMessageDialog(null, "Ingredient cannot contain numbers");
+          JOptionPane.showMessageDialog(null, STRINGS.getString("Ingredient_cannot_contain_numbers"));
           return;
         }
         

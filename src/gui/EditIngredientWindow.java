@@ -51,7 +51,7 @@ public class EditIngredientWindow extends JDialog
    */
   private void initializeFrame()
   {
-    setTitle("Edit Ingredient");
+    setTitle(STRINGS.getString("Edit_Ingredient"));
     setSize(400, 150);
     setLayout(new BorderLayout());
     add(createPanel());
@@ -95,7 +95,7 @@ public class EditIngredientWindow extends JDialog
     densityField.setMaximumSize(new Dimension(60, 20));
 
     // Create the button for adding the new ingredient
-    JButton saveButton = new JButton("Save");
+    JButton saveButton = new JButton(STRINGS.getString("Save"));
 
     // Add an actionListener to the button
     saveButton.addActionListener(new ActionListener()
@@ -191,7 +191,11 @@ public class EditIngredientWindow extends JDialog
    * @param calories the value to set it to
    */
   public void setCalorieField(double calories) {
-    calorieField.setText(String.valueOf(calories));
+    if (calories == -1) {
+      calorieField.setText("");
+    } else {
+      calorieField.setText(String.valueOf(calories));
+    }
   }
   
   /**
@@ -200,6 +204,10 @@ public class EditIngredientWindow extends JDialog
    * @param density the value to set it to
    */
   public void setDensityField(double density) {
-    densityField.setText(String.valueOf(density));
+    if (density == -1) {
+      densityField.setText("");
+    } else {
+      densityField.setText(String.valueOf(density));
+    }
   }
 }
