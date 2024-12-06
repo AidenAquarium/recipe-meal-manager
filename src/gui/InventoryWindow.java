@@ -3,11 +3,6 @@ package gui;
 import java.awt.BorderLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.io.BufferedReader;
-import java.io.BufferedWriter;
-import java.io.FileReader;
-import java.io.FileWriter;
-import java.io.IOException;
 import javax.swing.DefaultListModel;
 import javax.swing.JFrame;
 import javax.swing.JList;
@@ -25,7 +20,6 @@ import utilities.Unit;
  * @version Sprint 3
  */
 import javax.swing.*;
-import java.awt.*;
 
 public class InventoryWindow extends JFrame
 {
