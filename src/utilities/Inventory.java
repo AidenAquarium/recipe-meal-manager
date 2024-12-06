@@ -81,7 +81,6 @@ public class Inventory {
               writer.write(element.getName() + "|" + element.getValue() + "|" + element.getUnit());
               writer.newLine();
           }
-          JOptionPane.showMessageDialog(null, "Inventory saved successfully.");
       } catch (IOException e) {
           JOptionPane.showMessageDialog(null, "Error saving inventory: " + e.getMessage());
       }

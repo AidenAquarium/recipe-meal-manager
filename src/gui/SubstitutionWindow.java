@@ -5,15 +5,14 @@ import java.awt.FlowLayout;
 import java.util.Locale;
 import java.util.ResourceBundle;
 
-import javax.swing.BoxLayout;
-import javax.swing.JDialog;
-import javax.swing.JFrame;
-import javax.swing.JPanel;
+import javax.swing.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 
 import utilities.Ingredient;
 import utilities.IngredientFile;
 import utilities.Substitution;
-
+import utilities.Unit;
 
 /**
  * The window for adding a substitute ingredient
@@ -25,13 +24,16 @@ public class SubstitutionWindow extends JFrame
 {
   static final ResourceBundle STRINGS = ResourceBundle.getBundle("gui.Language.Strings");
   static final Locale LOCALE = Locale.getDefault();
-  
+
   private static final long serialVersionUID = 1L;
-  
-  Ingredient primary;
+
+  private Substitution substitution;
+  private DefaultListModel<Ingredient> listModel;
+  private JList<Ingredient> ingredientList;
 
   public SubstitutionWindow(Substitution substitution)
   {
+    this.substitution = substitution;
     initializeFrame();
   }
 
@@ -41,9 +43,10 @@ public class SubstitutionWindow extends JFrame
   private void initializeFrame()
   {
     setTitle(STRINGS.getString("Substitution"));
-    setSize(400, 150);
+    setSize(400, 300);
     setLayout(new BorderLayout());
-    add(createPanel());
+    add(createPanel(), BorderLayout.CENTER);
+    setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
   }
 
   /**
@@ -52,23 +55,120 @@ public class SubstitutionWindow extends JFrame
   private JPanel createPanel()
   {
     JPanel panel = new JPanel();
-    panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS)); // the panel to be returned
-    JPanel topPanel = new JPanel(new FlowLayout(FlowLayout.CENTER)); // create the top panel with
-                                                                     // the textfields
-    JPanel bottomPanel = new JPanel(new FlowLayout(FlowLayout.CENTER)); // create the bottom panel
-                                                                        // with the add button
+    panel.setLayout(new BorderLayout());
 
- 
-    panel.add(topPanel);
-    panel.add(bottomPanel);
+    // Center Panel for the List
+    listModel = new DefaultListModel<>();
+    ingredientList = new JList<>(listModel);
+    JScrollPane scrollPane = new JScrollPane(ingredientList);
+    panel.add(scrollPane, BorderLayout.CENTER);
+
+    // Bottom Panel for buttons
+    JPanel bottomPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
+
+    // Add Ingredient Button
+    JButton addButton = new JButton(STRINGS.getString("AddIngredient"));
+    addButton.addActionListener(new ActionListener()
+    {
+      @Override
+      public void actionPerformed(ActionEvent e)
+      {
+        addIngredient();
+      }
+    });
+
+    // Set Primary Button
+    JButton setPrimaryButton = new JButton(STRINGS.getString("SetPrimary"));
+    setPrimaryButton.addActionListener(new ActionListener()
+    {
+      @Override
+      public void actionPerformed(ActionEvent e)
+      {
+        setPrimaryIngredient();
+      }
+    });
+
+    bottomPanel.add(addButton);
+    bottomPanel.add(setPrimaryButton);
+    panel.add(bottomPanel, BorderLayout.SOUTH);
 
     return panel;
   }
 
-//   public static void main(String[] args) {
-//   // Create an instance of AddIngredientWindow and make it visible
-//   Substitution sub = new Substitution();
-//   SubstitutionWindow window = new SubstitutionWindow(sub);
-//   setVisible(true);
-//   }
+  /**
+   * Adds an ingredient to the list model and substitution.
+   */
+  private void addIngredient()
+  {
+    String name = JOptionPane.showInputDialog(this, STRINGS.getString("EnterIngredientName"));
+    if (name != null && !name.isBlank())
+    {
+      name = name.toUpperCase().replace(" ", "_");
+      if (!IngredientFile.ingredients.keySet().contains(name)) {
+        AddIngredientWindow ingredientWindow = new AddIngredientWindow();
+        ingredientWindow.setName(name);
+        ingredientWindow.setVisible(true);
+        
+        if (IngredientFile.ingredients.keySet().contains(name)) {
+          Ingredient ingredient = new Ingredient(name, substitution.getPrimary().getDetails(), substitution.getPrimary().getIngredientAmount(), substitution.getPrimary().getUnitOfMeasurement());
+          substitution.addIngredient(ingredient);
+          listModel.addElement(ingredient);
+        }
+      }else {
+        Ingredient ingredient = new Ingredient(name, substitution.getPrimary().getDetails(), substitution.getPrimary().getIngredientAmount(), substitution.getPrimary().getUnitOfMeasurement());
+        substitution.addIngredient(ingredient);
+        listModel.addElement(ingredient);
+      }
+    }
+  }
+  
+//  public void addItem(final Ingredient item) 
+//  {
+//    // Unknown Recipe Check
+//    String castedStr = item.getName().toUpperCase().replace(" ", "_");
+//    if (!IngredientFile.ingredients.keySet().contains(castedStr)) 
+//    {
+//      int keySetLength = IngredientFile.ingredients.size();
+//
+//      AddIngredientWindow ingredientWindow = new AddIngredientWindow();
+//      ingredientWindow.setName(item.getName());
+//      ingredientWindow.setVisible(true);
+//      
+//      if (keySetLength == IngredientFile.ingredients.size()) 
+//      {
+//        return;
+//      }
+//      
+//    }
+
+  /**
+   * Sets the selected ingredient as the primary ingredient.
+   */
+  private void setPrimaryIngredient()
+  {
+    Ingredient selectedIngredient = ingredientList.getSelectedValue();
+    if (selectedIngredient != null)
+    {
+      substitution.setPrimary(selectedIngredient);
+      JOptionPane.showMessageDialog(this,
+          STRINGS.getString("PrimarySetTo") + ": " + selectedIngredient.getName(),
+          STRINGS.getString("Success"), JOptionPane.INFORMATION_MESSAGE);
+    }
+    else
+    {
+      JOptionPane.showMessageDialog(this, STRINGS.getString("NoIngredientSelected"),
+          STRINGS.getString("Error"), JOptionPane.ERROR_MESSAGE);
+    }
+  }
+
+  public static void main(String[] args)
+  {
+    // Create a sample substitution and show the window
+    Ingredient primary = new Ingredient("Sugar", "", 1.0, Unit.INDIVIDUAL);
+    Substitution substitution = new Substitution(primary);
+    SwingUtilities.invokeLater(() -> {
+      SubstitutionWindow window = new SubstitutionWindow(substitution);
+      window.setVisible(true);
+    });
+  }
 }
