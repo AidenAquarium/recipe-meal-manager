@@ -37,7 +37,6 @@ import utilities.UnitTypeFile;
 public class MainWindow implements Runnable
 {
   
-  static final boolean test = GUIUtils.getUserLocale();
   static final Locale LOCALE = Locale.getDefault();
   static final ResourceBundle STRINGS = ResourceBundle.getBundle("gui.Language.Strings");
 
@@ -262,7 +261,7 @@ public class MainWindow implements Runnable
 
     // add Tools to the menu bar
     help = new JMenu(STRINGS.getString("Help"));
-    // JMenuItem about = new JMenuItem(STRINGS.getString("About")); LATER SPRINT
+    JMenuItem about = new JMenuItem(STRINGS.getString("About"));
     // The CalorieCalculatorWindow is opened
     JMenuItem userGuide = new JMenuItem(STRINGS.getString("User_Guide"));
     // The UnitsConverterWindow is opened
@@ -270,8 +269,10 @@ public class MainWindow implements Runnable
     // adds action listener to unitsConv
     userGuide.setActionCommand("USERGUIDE");
     userGuide.addActionListener(control);
+    about.setActionCommand("ABOUT");
+    about.addActionListener(control);
 
-    // help.add(about);
+    help.add(about);
     help.add(userGuide);
     menuBar.add(help);
 
