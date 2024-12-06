@@ -13,6 +13,7 @@ import java.net.URISyntaxException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Locale;
+import java.util.ResourceBundle;
 
 import javax.swing.JFileChooser;
 import javax.swing.JFrame;
@@ -35,16 +36,20 @@ import utilities.UnitTypeFile;
  */
 public class MainWindowController implements ActionListener
 {
+  static final Locale LOCALE = Locale.getDefault();
+  static final ResourceBundle STRINGS = ResourceBundle.getBundle("gui.Language.Strings");
+
   ToolsFrame toolsFrame;
   private boolean exists;
 
   // Create the file Dialog for the viewers:
   FilenameFilter fileFilter;
   FileDialog fileDialog;
-  
+
   JPanel mainWindowPanel;
-  
-  public MainWindowController(JPanel mainWindowPanel) {
+
+  public MainWindowController(JPanel mainWindowPanel)
+  {
     exists = false;
     fileFilter = new FilenameFilter()
     {
@@ -55,7 +60,7 @@ public class MainWindowController implements ActionListener
       }
     };
     fileDialog = new FileDialog((JFrame) null); // the file dialog
-    
+
     this.mainWindowPanel = mainWindowPanel; // the main window instance
   }
 
@@ -73,13 +78,12 @@ public class MainWindowController implements ActionListener
       // writes the saved ingredients back to the Ingredients.txt
       File file = new File("Ingredients.txt");
       IngredientFile.writeIngredients(file);
-      
+
       // writes the saved units back to the Units.txt
       File unitFile = new File("Units.txt");
       UnitTypeFile.writeUnits(unitFile);
       System.exit(0);
-      
-      
+
     }
 
     // Deals with the recipe button
@@ -257,9 +261,10 @@ public class MainWindowController implements ActionListener
         JOptionPane.showMessageDialog(null, "Invalid file");
       }
     }
-    else if (command.equals("INVENTORY")) {
+    else if (command.equals("INVENTORY"))
+    {
       InventoryWindow inventory = new InventoryWindow();
-     
+
     }
 
     // Deals with the calorie calculator button
@@ -279,14 +284,15 @@ public class MainWindowController implements ActionListener
       toolsFrame.setUnitDropDowns();
       toolsFrame.setVisible(true);
     }
-    
+
     // Deals with the shortcuts button
     else if (command.equals("SHORTCUTS"))
     {
       ShortcutsWindow shortWin = new ShortcutsWindow(mainWindowPanel, this);
       shortWin.setVisible(true);
     }
-    else if (command.equals("PREFERENCES")) {
+    else if (command.equals("PREFERENCES"))
+    {
       PreferencesWindow preferenceWindow = new PreferencesWindow();
       preferenceWindow.setDropDown();
       preferenceWindow.setVisible(true);
@@ -325,9 +331,14 @@ public class MainWindowController implements ActionListener
         e11.printStackTrace();
       }
     }
+    else if (command.equals("ABOUT"))
+    {
+      JOptionPane.showMessageDialog(null, STRINGS.getString("names"));
+    }
   }
-  
-  public void keyCommands() {
-    
+
+  public void keyCommands()
+  {
+
   }
 }
