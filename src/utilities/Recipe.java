@@ -23,7 +23,8 @@ public class Recipe implements Cuisine, Serializable
   private List<Ingredient> ingredients;
   private List<Utensil> utensils;
   private List<Recipe> recipes;
-  
+  private String drinkPairing;
+
   private int totalTime;
 
   /**
@@ -77,6 +78,8 @@ public class Recipe implements Cuisine, Serializable
       final List<Ingredient> ingredients, final List<Utensil> utensils)
   {
     recipes = new ArrayList<Recipe>();
+    setDrinkPairing("");
+
     this.name = name;
     this.numServes = numServes;
     this.steps = steps;
@@ -312,6 +315,26 @@ public class Recipe implements Cuisine, Serializable
       return 0;
     }
     return 1;
+  }
+  
+  /**
+   * Getter for drink pairing.
+   * 
+   * @return drink pairing string
+   */
+  public String getDrinkPairing()
+  {
+    return drinkPairing;
+  }
+
+  /**
+   * Sets the drink pairing for this recipe.
+   * 
+   * @param drinkPairing pairing to set
+   */
+  public void setDrinkPairing(final String drinkPairing)
+  {
+    this.drinkPairing = drinkPairing;
   }
 
 }

@@ -14,8 +14,12 @@ import javax.swing.border.TitledBorder;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.event.MouseEvent;
+import java.awt.event.MouseListener;
 import java.util.Locale;
 import java.util.ResourceBundle;
+import java.util.Vector;
+
 import javax.swing.JOptionPane;
 
 /**
@@ -23,7 +27,7 @@ import javax.swing.JOptionPane;
  * 
  * @author Alston Knight
  */
-public class ProcessViewer extends AbstractViewer
+public class ProcessViewer extends AbstractViewer implements MouseListener
 {
 
   static final Locale LOCALE = Locale.getDefault();
@@ -35,6 +39,8 @@ public class ProcessViewer extends AbstractViewer
   private JTextArea utensilsTextArea;
   private JScrollPane utensilsScrollPane;
   private JTextArea stepsTextArea;
+  private JList<String> itemsList;
+  private Vector<String> items;
   private JScrollPane stepsScrollPane;
   private JButton printButton;
 
@@ -72,7 +78,11 @@ public class ProcessViewer extends AbstractViewer
     });
 
     topPanel = new JPanel(new BorderLayout());
-
+    
+    items = new Vector<String>();
+    itemsList = new JList<String>(items);
+    itemsList.addMouseListener(this);
+    
     // Initialize utensils area
     utensilsTextArea = new JTextArea(3, 30);
     utensilsTextArea.setEditable(false);
@@ -103,7 +113,7 @@ public class ProcessViewer extends AbstractViewer
     String stepsText = "";
     stepsText = stepCreation(false, -1);
     stepsTextArea.setText(stepsText);
-    stepsScrollPane = createScrollPane(stepsTextArea, STRINGS.getString("Steps"));
+    stepsScrollPane = createScrollPane(itemsList, STRINGS.getString("Steps"));
   }
 
   /**
@@ -165,14 +175,16 @@ public class ProcessViewer extends AbstractViewer
       {
         for (Step step : ((Recipe) cuisine).getSteps())
         {
-          stepsText += step.toString();
+          String itemString = step.toString();
+          
           if (step.getTiming() != -1)
           {
             Time tmp = new Time(finishTimeMinutes - step.getTiming());
-            stepsText += " - " + STRINGS.getString("start_at");
-            stepsText += tmp.getTime();
+            itemString += " - " + STRINGS.getString("start_at");
+            itemString += tmp.getTime();
           }
-          stepsText += "\n";
+          
+          items.add(itemString);        
         }
       }
       else if (cuisine instanceof Meal)
@@ -181,7 +193,8 @@ public class ProcessViewer extends AbstractViewer
         {
           for (Step step : recipe.getSteps())
           {
-            stepsText += step.toString() + "\n";
+            items.add(step.toString());
+
           }
         }
       }
@@ -192,7 +205,7 @@ public class ProcessViewer extends AbstractViewer
       {
         for (Step step : ((Recipe) cuisine).getSteps())
         {
-          stepsText += step.toString() + "\n";
+          items.add(step.toString());
         }
       }
       else if (cuisine instanceof Meal)
@@ -201,7 +214,7 @@ public class ProcessViewer extends AbstractViewer
         {
           for (Step step : recipe.getSteps())
           {
-            stepsText += step.toString() + "\n";
+            items.add(step.toString());
           }
         }
       }
@@ -233,6 +246,124 @@ public class ProcessViewer extends AbstractViewer
   private void print()
   {
     FileUtils.print(this, cuisine.getName());
+  }
+  
+  private JScrollPane createScrollPane(JList<String> items, String title) 
+  {
+    JScrollPane scrollPane = new JScrollPane(items);
+    scrollPane.setBorder(BorderFactory.createTitledBorder(
+        BorderFactory.createLineBorder(Color.BLACK), title, TitledBorder.LEFT, TitledBorder.TOP));
+    return scrollPane;
+  }
+
+  private void openRecipe() 
+  {
+    if (cuisine instanceof Recipe) 
+    {
+      Recipe rcpCast = (Recipe) cuisine;
+      
+      RecipeEditorFrame rep = new RecipeEditorFrame();
+      int recipeIndex = findRecipe(itemsList.getSelectedValue(), rcpCast.getRecipes());
+      rep.addComonalities(rcpCast.getRecipes().get(recipeIndex), true);
+      
+      rep.setVisible(true);
+    } else if (cuisine instanceof Meal) 
+    {
+      
+      Meal mealCast = (Meal) cuisine;
+      
+      if (itemsList.getSelectedValue().contains("RECIPE")) 
+      {
+        int selectedIndex = itemsList.getSelectedIndex();
+        int calcIndex = 0;
+        
+        
+        /**
+         * This will make selectedIndex the index in the steps list of the recipe in calcIndex
+         */
+        // While the selected index is less than the size of the recipes' steps size
+        while (mealCast.getCuisines().get(calcIndex).getSteps().size() < selectedIndex)
+        {
+          // subtract from the selected index and move the calcIndex down
+          selectedIndex -= mealCast.getCuisines().get(calcIndex).getSteps().size();
+          calcIndex++;
+        }
+        
+        int recipeIndex = findRecipe(itemsList.getSelectedValue(), 
+              mealCast.getCuisines().get(calcIndex).getRecipes());
+        
+        RecipeEditorFrame rep = new RecipeEditorFrame();
+        rep.addComonalities(mealCast.getCuisines().get(calcIndex).getRecipes().get(recipeIndex),
+              true);
+        
+        rep.setVisible(true);
+      }
+      
+    }
+  }
+  
+  private int findRecipe(final String selected, final java.util.List<Recipe> recipes) 
+  {
+    String splitStr = selected.split("RECIPE")[0];
+    
+    int indexFromEnd = splitStr.length() - 2;
+    
+    while (indexFromEnd >= 0 && (Character.isUpperCase(splitStr.charAt(indexFromEnd))
+          || splitStr.charAt(indexFromEnd) == ' ')) 
+    {
+      indexFromEnd--;
+    }
+    indexFromEnd++;
+    
+    String name = splitStr.substring(indexFromEnd,splitStr.length() - 2).strip();
+    
+    for (int i = 0; i < recipes.size(); i++) 
+    {
+      if (recipes.get(i).getName().toLowerCase().equals(name.toLowerCase())) 
+      {
+        return i;
+      }
+    }
+    return -1;
+  }
+  
+  @Override
+  public void mouseClicked(MouseEvent e)
+  {
+    if (e.getClickCount() >= 2) 
+    {
+      openRecipe();
+    }
+    
+  }
+
+
+  @Override
+  public void mousePressed(MouseEvent e)
+  {
+    // TODO Auto-generated method stub
+    
+  }
+
+  @Override
+  public void mouseReleased(MouseEvent e)
+  {
+    // TODO Auto-generated method stub
+    
+  }
+
+  @Override
+  public void mouseEntered(MouseEvent e)
+  {
+    // TODO Auto-generated method stub
+    
+  }
+
+  @Override
+  public void mouseExited(MouseEvent e)
+  {
+    // TODO Auto-generated method stub
+    
   }
 
 }

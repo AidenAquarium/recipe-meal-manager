@@ -381,11 +381,48 @@ public class ShoppingListViewer extends AbstractViewer
     buttonPanel.add(printButton);
     topPanel.add(buttonPanel);
 
+    
+
+    Container peoplePairing = new Container();
+    peoplePairing.setLayout(new FlowLayout(FlowLayout.LEFT));
+    topPanel.add(peoplePairing);
+    
     // Add "Number of People" label and field below the button, left-aligned
     JPanel peoplePanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
     peoplePanel.add(new JLabel(STRINGS.getString("Number_of_People") + ":"));
     peoplePanel.add(numberOfPeopleField);
-    topPanel.add(peoplePanel);
+    peoplePairing.add(peoplePanel);
+
+    
+    peoplePairing.add(Box.createHorizontalStrut(10));
+
+ // Add Drink Pairing
+    JPanel drinkPairing = new JPanel(new FlowLayout(FlowLayout.LEFT));
+    drinkPairing.add(new JLabel("Drink Pairing: "));
+    
+    String label = " ";
+    if (cuisine instanceof Meal) 
+    {
+      Meal mealCast = (Meal) cuisine;
+      for (Recipe rcp : mealCast.getCuisines()) 
+      {
+        if (!label.contains(rcp.getDrinkPairing())) 
+        {
+          label += rcp.getDrinkPairing() + " ";
+        }
+      }
+    } else 
+    {
+      Recipe recipeCast = (Recipe) cuisine;
+      label += recipeCast.getDrinkPairing() + " ";
+    }
+    
+    
+    
+    JTextField pairingField = new JTextField(label);
+    pairingField.setEditable(false);
+    drinkPairing.add(pairingField);
+    peoplePairing.add(drinkPairing);
 
     // Add components to main layout
     add(topPanel, BorderLayout.NORTH);

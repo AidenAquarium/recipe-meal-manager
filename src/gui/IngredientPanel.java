@@ -78,12 +78,6 @@ public class IngredientPanel extends AbstractEditorPanel implements MouseListene
   private final String space = " ";
   private final String colonStr = ": ";
   private final String addRecipe = "Add Recipe";
-  
-  /**
-   * Action Strings
-   */
-  private final String openRecipeCommand = "openRecipe";
-  
 
   /**
    * Constructs an IngredientPanel.
@@ -166,14 +160,7 @@ public class IngredientPanel extends AbstractEditorPanel implements MouseListene
     formatButton(ingredientsAddButton);
     topContainer.add(ingredientsAddButton);
     
-    // Add Recipe Button
-    JButton recipeAddButton = new JButton(addRecipe);
-    recipeAddButton.setPreferredSize(new Dimension(frameDimension.width / 6,
-        ingredientLabelTemp.getPreferredSize().height));
-    recipeAddButton.setActionCommand(addRecipe);
-    recipeAddButton.addActionListener(this);
-    formatButton(recipeAddButton);
-    topContainer.add(recipeAddButton);
+
     
     /*
      * Creating the container with the elements list and the delete button
@@ -189,8 +176,7 @@ public class IngredientPanel extends AbstractEditorPanel implements MouseListene
     openRecipe = new JButton("Open Recipe");
     openRecipe.setPreferredSize(new Dimension(frameDimension.width / 6,
         ingredientLabelTemp.getPreferredSize().height));
-    openRecipe.setEnabled(false);
-    openRecipe.setActionCommand(openRecipeCommand);
+    openRecipe.setActionCommand(addRecipe);
     openRecipe.addActionListener(this);
     formatButton(openRecipe);
     ((Container) scrollableDelete.getComponent(1)).add(openRecipe, 0);
@@ -307,9 +293,6 @@ public class IngredientPanel extends AbstractEditorPanel implements MouseListene
     } else if (e.getActionCommand().equals(addRecipe)) 
     {
       addRecipe();
-    } else if (e.getActionCommand().equals(openRecipeCommand)) 
-    {
-      openRecipe();
     }
   }
   
@@ -520,7 +503,6 @@ public class IngredientPanel extends AbstractEditorPanel implements MouseListene
     
     int recipeIndex = 
           findRecipe(items.get(itemsList.getSelectedIndex()).replace("(Recipe)", "").strip());
-    
     rep.addComonalities(recipes.get(recipeIndex), true);
     rep.setVisible(true);
     
@@ -540,7 +522,12 @@ public class IngredientPanel extends AbstractEditorPanel implements MouseListene
 
   @Override
   public void mouseClicked(final MouseEvent e)
-  { checkRecipeIsSelected(); }
+  {     
+    if (e.getClickCount() >= 2) 
+    {
+      checkRecipeIsSelected();
+    } 
+  }
 
 
   @Override
@@ -555,7 +542,7 @@ public class IngredientPanel extends AbstractEditorPanel implements MouseListene
 
   @Override
   public void mouseEntered(final MouseEvent e)
-  {  checkRecipeIsSelected(); }
+  {  return; }
 
 
   @Override
@@ -567,10 +554,10 @@ public class IngredientPanel extends AbstractEditorPanel implements MouseListene
     if (items.size() > 0 && itemsList.getSelectedIndex() != -1
         && items.get(itemsList.getSelectedIndex()).contains("(Recipe)"))
     {
-      openRecipe.setEnabled(true);
+      openRecipe();
     } else 
     {
-      openRecipe.setEnabled(false);
+      return;
     }
   }
 }
