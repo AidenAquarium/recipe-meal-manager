@@ -16,6 +16,7 @@ import java.util.ResourceBundle;
 import javax.swing.JFileChooser;
 import javax.swing.Box;
 import javax.swing.BoxLayout;
+import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JTextField;
@@ -53,6 +54,8 @@ public class RecipeEditorFrame extends AbstractEditorFrame
   private JTextField recipeNameTextField; // Where the user inputs the recipe name
   // Where the user inputs the number of people recipe is serving
   private JTextField recipeServesTextField;
+  private JTextField recipeDrinkPairingField; // Where the Drink Pairing is saved
+
   
   /*
    * Command Strings
@@ -63,6 +66,8 @@ public class RecipeEditorFrame extends AbstractEditorFrame
   private final String saveAs = "Save_As";
   private final String open = "Open";
   private final String nameStr = STRINGS.getString("Name");
+  private final String pairing = "Pairing";
+
   
   /*
    * Repeat Strings
@@ -87,7 +92,7 @@ public class RecipeEditorFrame extends AbstractEditorFrame
     setTitle(STRINGS.getString("KiLowBites_Recipe_Editor"));
 
     // Formatting all of the center elements.
-    setPreferredSize(new Dimension(700, 900));
+    setPreferredSize(new Dimension(850, 900));
     setMinimumSize(getPreferredSize());
     Container centerContainer = new Container();
     centerContainer.setLayout(new BoxLayout(centerContainer, BoxLayout.Y_AXIS));
@@ -118,6 +123,30 @@ public class RecipeEditorFrame extends AbstractEditorFrame
     allContainer.add(Box.createHorizontalStrut(10), BorderLayout.EAST);
     allContainer.add(Box.createVerticalStrut(10), BorderLayout.SOUTH);
   }
+  
+  private Container createDrinkPairingContainer() 
+  {
+    Container returnContainer = new Container();
+    returnContainer.setLayout(new FlowLayout(FlowLayout.LEFT));
+    
+    // Drink Pairing Text Fields
+    JLabel recipeNameLabel = new JLabel("Drink Pairing" + colonStr); // Recipe Name Label
+    recipeDrinkPairingField = new JTextField(); // Field where user inputs recipe name label
+    recipeDrinkPairingField.setEditable(false);
+    recipeDrinkPairingField.setPreferredSize(new Dimension(getPreferredSize().width/10,
+          recipeNameLabel.getPreferredSize().height)); // Set the size of the text field
+    returnContainer.add(formatTextInputContainer(recipeNameLabel, recipeDrinkPairingField));
+    
+    JButton changePairingButton = new JButton("Change Pairing");
+    changePairingButton.setPreferredSize(new Dimension(getPreferredSize().width/6,
+        recipeNameLabel.getPreferredSize().height));
+    formatButton(changePairingButton);
+    returnContainer.add(changePairingButton);
+    changePairingButton.setActionCommand(pairing);
+    changePairingButton.addActionListener(this);
+    
+    return returnContainer;
+  }
 
   private Container createRecipeInfoContainer()
   {
@@ -130,7 +159,7 @@ public class RecipeEditorFrame extends AbstractEditorFrame
     // Recipe Name Container
     JLabel recipeNameLabel = new JLabel(nameStr + colonStr); // Recipe Name Label
     recipeNameTextField = new JTextField(); // Field where user inputs recipe name label
-    recipeNameTextField.setPreferredSize(new Dimension(getPreferredSize().width/2,
+    recipeNameTextField.setPreferredSize(new Dimension(getPreferredSize().width/4,
           recipeNameLabel.getPreferredSize().height)); // Set the size of the text field
     recipeNameTextField.addKeyListener(this);
     recipeInfoContainer.add(formatTextInputContainer(recipeNameLabel,
@@ -147,6 +176,8 @@ public class RecipeEditorFrame extends AbstractEditorFrame
     recipeInfoContainer.add(formatTextInputContainer(recipeServesLabel,
           recipeServesTextField));
     
+    Container drinkPairingContainer = createDrinkPairingContainer();
+    recipeInfoContainer.add(drinkPairingContainer);
     return recipeInfoContainer;
   }
   
@@ -160,6 +191,7 @@ public class RecipeEditorFrame extends AbstractEditorFrame
     
     recipeNameTextField.setText(null);
     recipeServesTextField.setText(null);
+    recipeDrinkPairingField.setText(null);
   }
   
   /**
@@ -275,6 +307,9 @@ public class RecipeEditorFrame extends AbstractEditorFrame
     Recipe saveRecipe = new Recipe(name, numServes, steps,
         ingredients, utensils, recipes);
     
+    saveRecipe.setDrinkPairing(recipeDrinkPairingField.getText());
+
+    
     /*
      * Save
      */
@@ -364,7 +399,6 @@ public class RecipeEditorFrame extends AbstractEditorFrame
     /*
      * Add the recipe in
      */
-    addComonalities(parsedRecipe);
     recipeNameTextField.setText(parsedRecipe.getName());
     recipeServesTextField.setText("" + parsedRecipe.getNumServes());
     List<Step> steps = parsedRecipe.getSteps();
@@ -392,6 +426,8 @@ public class RecipeEditorFrame extends AbstractEditorFrame
     
     recipeNameTextField.setText(parsedRecipe.getName());
     recipeServesTextField.setText("" + parsedRecipe.getNumServes());
+    recipeDrinkPairingField.setText(parsedRecipe.getDrinkPairing());
+
     
     for (Ingredient ingredient : ingredients) 
     {
@@ -450,7 +486,27 @@ public class RecipeEditorFrame extends AbstractEditorFrame
     } else if (command.equals(saveAs)) 
     {
       saveAsDialog();
+    }  else if (command.equals(pairing)) 
+    {
+      changePairing();
     }
+  }
+  
+  /**
+   * Allows the user to change the drink pairing.
+   * 
+   */
+  public void changePairing() 
+  {
+    String returnStr = JOptionPane.showInputDialog(ingredientPanel, "Please Input Drink Pairing"
+        + " OR Leave Blank to Set No Pairing.", null, JOptionPane.INFORMATION_MESSAGE);
+    
+    if (returnStr == null) 
+      return;
+    
+    recipeDrinkPairingField.setText(returnStr);
+    
+    activateButtons();
   }
 
   /**

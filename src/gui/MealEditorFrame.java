@@ -371,6 +371,7 @@ public class MealEditorFrame extends AbstractEditorFrame implements MouseListene
     for (Recipe recipe : cuisines) 
     {
       items.add(recipe.getName());
+      recipes.add(recipe);
     }
     newButton.setEnabled(true);
   }
@@ -415,6 +416,7 @@ public class MealEditorFrame extends AbstractEditorFrame implements MouseListene
       for (int index : indices) 
       {
         items.remove(index);
+        recipes.remove(index);
       }
       
       activateButtons();
@@ -435,7 +437,6 @@ public class MealEditorFrame extends AbstractEditorFrame implements MouseListene
     
     int recipeIndex = 
           findRecipe(items.get(itemsList.getSelectedIndex()).replace("(Recipe)", "").strip());
-    
     rep.addComonalities(recipes.get(recipeIndex), true);
     rep.setVisible(true);
     
