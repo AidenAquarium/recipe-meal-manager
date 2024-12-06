@@ -22,6 +22,8 @@ import javax.swing.JMenuBar;
 import javax.swing.JMenuItem;
 import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
+import javax.swing.UIDefaults;
+import javax.swing.UIManager;
 
 import utilities.GUIUtils;
 import utilities.IngredientFile;
@@ -52,6 +54,8 @@ public class MainWindow implements Runnable
   private JMenu tools;
   private JMenu configure;
   private JMenu help;
+  UIDefaults defaults = UIManager.getDefaults();
+
 
   /**
    * Stores the command line arguments if needed.
@@ -61,6 +65,9 @@ public class MainWindow implements Runnable
    */
   public MainWindow(final String[] args)
   {
+    defaults.put("Panel.background", new Color(255, 0, 0));
+    defaults.put("Button.background", Color.GREEN);
+    defaults.put("Button.foreground", Color.RED); // Set the text color to white
     this.args = args;
   }
 

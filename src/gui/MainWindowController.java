@@ -317,7 +317,6 @@ public class MainWindowController implements ActionListener
       try
       {
         Path tempDirectory = ResourceCopier.copyResourcesToTemp("test", "Guides");
-        System.out.println(tempDirectory);
         Path htmlFile = tempDirectory.resolve(htmlFilePath);
 
         if (Files.exists(htmlFile))
