@@ -132,6 +132,8 @@ public class MainWindow implements Runnable
         // writes the saved units back to the Units.txt
         File unitFile = new File("Units.txt");
         UnitTypeFile.writeUnits(unitFile);
+        
+        Inventory.save();
         System.exit(0);
       }
     });
