@@ -59,6 +59,7 @@ public class SubstitutionWindow extends JFrame
 
     // Center Panel for the List
     listModel = new DefaultListModel<>();
+    listModel.addElement(substitution.getPrimary());
     ingredientList = new JList<>(listModel);
     JScrollPane scrollPane = new JScrollPane(ingredientList);
     panel.add(scrollPane, BorderLayout.CENTER);
@@ -150,21 +151,14 @@ public class SubstitutionWindow extends JFrame
     if (selectedIngredient != null)
     {
       substitution.setPrimary(selectedIngredient);
-      JOptionPane.showMessageDialog(this,
-          STRINGS.getString("PrimarySetTo") + ": " + selectedIngredient.getName(),
-          STRINGS.getString("Success"), JOptionPane.INFORMATION_MESSAGE);
     }
-    else
-    {
-      JOptionPane.showMessageDialog(this, STRINGS.getString("NoIngredientSelected"),
-          STRINGS.getString("Error"), JOptionPane.ERROR_MESSAGE);
-    }
+    System.out.println("Primary is now: " + substitution.getPrimary().getName());
   }
 
   public static void main(String[] args)
   {
     // Create a sample substitution and show the window
-    Ingredient primary = new Ingredient("Sugar", "", 1.0, Unit.INDIVIDUAL);
+    Ingredient primary = new Ingredient("EGG", "", 1.0, Unit.INDIVIDUAL);
     Substitution substitution = new Substitution(primary);
     SwingUtilities.invokeLater(() -> {
       SubstitutionWindow window = new SubstitutionWindow(substitution);
