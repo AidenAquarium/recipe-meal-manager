@@ -26,6 +26,7 @@ import UserGuides.ResourceCopier;
 import utilities.Cuisine;
 import utilities.FileUtils;
 import utilities.IngredientFile;
+import utilities.Inventory;
 import utilities.UnitTypeFile;
 
 /**
@@ -82,6 +83,8 @@ public class MainWindowController implements ActionListener
       // writes the saved units back to the Units.txt
       File unitFile = new File("Units.txt");
       UnitTypeFile.writeUnits(unitFile);
+      
+      Inventory.save();
       System.exit(0);
 
     }
