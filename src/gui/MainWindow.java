@@ -25,6 +25,7 @@ import javax.swing.SwingUtilities;
 
 import utilities.GUIUtils;
 import utilities.IngredientFile;
+import utilities.Inventory;
 import utilities.UnitTypeFile;
 
 /**
@@ -110,6 +111,7 @@ public class MainWindow implements Runnable
       e.printStackTrace();
     }
     
+    Inventory.loadIntoMap();
 
     // Set up the frame
     JFrame frame = new JFrame(STRINGS.getString("KiLowBites_Main_Window"));
