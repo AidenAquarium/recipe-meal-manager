@@ -47,10 +47,9 @@ public class ShortcutsWindow extends JFrame
   private String shortcutKeys = null;
   private String shortcutCommand = null;
   
-  private JPanel mainWindowPanel;
-  private MainWindowController controller;
+
   
-  public ShortcutsWindow(JPanel mainWindowPanel, MainWindowController controller) 
+  public ShortcutsWindow() 
   {
     super(STRINGS.getString("Shortcuts_Window"));
     setSize(850, 100);
@@ -58,11 +57,6 @@ public class ShortcutsWindow extends JFrame
 //    panel = new JPanel();
 //    panel.setLayout(new FlowLayout(FlowLayout.LEFT));
     formatPanel();
-    this.mainWindowPanel = mainWindowPanel;
-    this.controller = controller;
-    
-    inputs = mainWindowPanel.getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW); 
-    actions = mainWindowPanel.getActionMap();
   }
   
   private void formatPanel()
@@ -130,12 +124,26 @@ public class ShortcutsWindow extends JFrame
     {
       public void actionPerformed(ActionEvent e)
       {
-        updateShortcutKeys();
-        KeyStroke newKeyStroke = KeyStroke.getKeyStroke(shortcutKeys);
+        KeyStroke tempKey = KeyStroke.getKeyStroke(shortcutKeyTextField.getText());
+        if (shortcutKeyTextField.getText().equals("") || tempKey == null)
+        {
+          JOptionPane.showMessageDialog(null, STRINGS.getString("Enter_A_Valid_Keystroke"));
+          return;
+        }
+        else if (shortcutCommandDropDown.getSelectedItem().equals(""))
+        {
+          JOptionPane.showMessageDialog(null, STRINGS.getString("Shortcut_Command_Cannot_Be_Null"));
+          return;
+        }
+//        updateShortcutKeys();
+//        KeyStroke newKeyStroke = KeyStroke.getKeyStroke(shortcutKeys);
         
-        ShortcutFile.createShortcut(newKeyStroke, shortcutCommand);
+        ShortcutFile.createShortcut(tempKey, commandActions.get((String) shortcutCommandDropDown.getSelectedItem()));
+        dispose();
       }
     });
+    
+    
     
     add(shortcutKeysText);
     add(shortcutKeyTextField);
@@ -159,10 +167,9 @@ public class ShortcutsWindow extends JFrame
     return actions;
   }
   
-  public MainWindowController getMainWindowController()
-  {
-    return controller;
-  }
-  
+//  public MainWindowController getMainWindowController()
+//  {
+//    return controller;
+//  }
 
 }
