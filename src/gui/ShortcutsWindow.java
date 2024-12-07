@@ -25,6 +25,8 @@ import javax.swing.JPanel;
 import javax.swing.JTextField;
 import javax.swing.KeyStroke;
 
+import utilities.ShortcutFile;
+
 public class ShortcutsWindow extends JFrame
 {
 
@@ -34,6 +36,8 @@ public class ShortcutsWindow extends JFrame
   private static final long serialVersionUID = 1L;
   static final ResourceBundle STRINGS = ResourceBundle.getBundle("gui.Language.Strings");
   static final Locale         LOCALE  = Locale.getDefault();
+  public static InputMap inputs;
+  public static ActionMap actions;
   
 //  private JPanel panel;
   
@@ -45,9 +49,6 @@ public class ShortcutsWindow extends JFrame
   
   private JPanel mainWindowPanel;
   private MainWindowController controller;
-  
-  InputMap inputs;
-  ActionMap actions;
   
   public ShortcutsWindow(JPanel mainWindowPanel, MainWindowController controller) 
   {
@@ -132,7 +133,7 @@ public class ShortcutsWindow extends JFrame
         updateShortcutKeys();
         KeyStroke newKeyStroke = KeyStroke.getKeyStroke(shortcutKeys);
         
-        createShortcut(shortcutKeys, newKeyStroke);
+        ShortcutFile.createShortcut(newKeyStroke, shortcutCommand);
       }
     });
     
@@ -148,44 +149,20 @@ public class ShortcutsWindow extends JFrame
     shortcutKeys = shortcutKeyTextField.getText();
   }
   
-  public void createShortcut(String shortcutKeys, KeyStroke newKeyStroke)
+  public InputMap getInputMap()
   {
-    if (newKeyStroke == null)
-    {
-      JOptionPane.showMessageDialog(null, STRINGS.getString("Enter_A_Valid_Keystroke"));
-    }
-    else if (shortcutCommand == null)
-    {
-      JOptionPane.showMessageDialog(null, STRINGS.getString("Shortcut_Command_Cannot_Be_Null"));
-    }
-    else
-    {
-      inputs.put(newKeyStroke, shortcutCommand);
-      //System.out.println(newKeyStroke + shortcutCommand);
-      actions.put(shortcutCommand, new AbstractAction()
-      {
-        private static final long serialVersionUID = 1L;
-
-        public void actionPerformed(ActionEvent e)
-        {
-          controller.actionPerformed(new ActionEvent(e.getSource(), e.getID(), shortcutCommand));
-        }
-      });
-      //System.out.println("should be added");
-      
-    }
+    return inputs;
   }
   
-  public void writeShortcutsToFile(File file)
+  public ActionMap getActionMap()
   {
-    try(BufferedWriter writer = new BufferedWriter(new FileWriter(file, false))) {
-      
-    }
-    catch (IOException e)
-    {
-      System.out.println("Error writing shortcuts");
-      e.printStackTrace();
-    }
+    return actions;
   }
+  
+  public MainWindowController getMainWindowController()
+  {
+    return controller;
+  }
+  
 
 }
