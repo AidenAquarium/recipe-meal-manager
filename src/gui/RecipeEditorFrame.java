@@ -403,12 +403,7 @@ public class RecipeEditorFrame extends AbstractEditorFrame
      */
     recipeNameTextField.setText(parsedRecipe.getName());
     recipeServesTextField.setText("" + parsedRecipe.getNumServes());
-    List<Step> steps = parsedRecipe.getSteps();
-    for (Step step : steps) 
-    {
-      stepsPanel.addItem(step.getIngredientUtensil(), step.getUtensil(),
-          step.getAction(), step.getDetails(), step.getTiming());
-    }
+
     addComonalities(parsedRecipe, true);
     newButton.setEnabled(true);
   }

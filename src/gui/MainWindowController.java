@@ -220,7 +220,6 @@ public class MainWindowController implements ActionListener
 
       // Get the selected file path
       String filePath = fileDialog.getDirectory() + File.separator + fileDialog.getFile();
-      System.out.println(filePath);
       if (fileDialog.getFile() == null || fileDialog.getDirectory() == null)
       {
         return;
@@ -275,7 +274,8 @@ public class MainWindowController implements ActionListener
     }
     else if (command.equals("INVENTORY"))
     {
-      InventoryWindow inventory = new InventoryWindow();
+      InventoryWindow inventoryWindow = InventoryWindow.createInstance();
+      inventoryWindow.setFocusable(true);
 
     }
 
