@@ -255,8 +255,6 @@ public class ShoppingListViewer extends AbstractViewer
   {
       StringBuilder shoppingListText = new StringBuilder();
       List<Map.Entry<Integer, String>> shoppingListEntries = new ArrayList<>();
-      Map<String, Ingredient> ingredientMap = new HashMap<>();
-
       // Compile all ingredients from the meal using compileMeal
       List<Ingredient> compiledIngredients = compileMeal(meal);
 
@@ -330,38 +328,6 @@ public class ShoppingListViewer extends AbstractViewer
     {
       return UnitConversion.convert(i.getUnitOfMeasurement(), i.getIngredientAmount(), toUnit,
           formattedName) * scaleFactor;
-    }
-  }
-
-  private void updateIngredientMap(Map<String, Ingredient> ingredientMap, String formattedName,
-      double scaledAmount, Ingredient ingredient)
-  {
-    if (ingredientMap.containsKey(formattedName))
-    {
-      Ingredient existingIngredient = ingredientMap.get(formattedName);
-      double convertedAmount = getConvertedAmount(ingredient, scaledAmount, existingIngredient);
-      double newAmount = existingIngredient.getIngredientAmount() + convertedAmount;
-      ingredientMap.put(formattedName, new Ingredient(existingIngredient.getName(), "", newAmount,
-          existingIngredient.getUnitOfMeasurement()));
-    }
-    else
-    {
-      ingredientMap.put(formattedName, new Ingredient(ingredient.getName(), "", scaledAmount,
-          ingredient.getUnitOfMeasurement()));
-    }
-  }
-
-  private double getConvertedAmount(Ingredient ingredient, double scaledAmount,
-      Ingredient existingIngredient)
-  {
-    if (ingredient.getUnitOfMeasurement() == Unit.INDIVIDUAL)
-    {
-      return ingredient.getIngredientAmount();
-    }
-    else
-    {
-      return UnitConversion.convert(ingredient.getUnitOfMeasurement(), scaledAmount,
-          existingIngredient.getUnitOfMeasurement(), ingredient.getName());
     }
   }
 

@@ -1,8 +1,14 @@
 package gui;
 
 import java.awt.BorderLayout;
+import java.awt.FileDialog;
+import java.awt.FlowLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.io.File;
+import java.io.FilenameFilter;
+import java.io.IOException;
+
 import javax.swing.DefaultListModel;
 import javax.swing.JFrame;
 import javax.swing.JList;
@@ -12,8 +18,13 @@ import javax.swing.JTextField;
 import javax.swing.ListSelectionModel;
 import javax.swing.JComboBox;
 
+import utilities.Cuisine;
+import utilities.FileUtils;
+import utilities.Ingredient;
 import utilities.Inventory;
+import utilities.Recipe;
 import utilities.Unit;
+import utilities.UnitConversion;
 
 /**
  * @author Alston Knight
@@ -41,77 +52,129 @@ public class InventoryWindow extends JFrame
    */
   public InventoryWindow()
   {
-    // Set up the main window
-    setTitle("Inventory Manager");
-    setSize(400, 300);
-    setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
-    setLayout(new BorderLayout());
+      // Set up the main window
+      setTitle("Inventory Manager");
+      setSize(400, 300);
+      setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+      setLayout(new BorderLayout());
 
-    // Initialize the inventory model and list
-    inventoryModel = new DefaultListModel<>();
-    inventoryList = new JList<>(inventoryModel);
-    inventoryList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+      // Initialize the inventory model and list
+      inventoryModel = new DefaultListModel<>();
+      inventoryList = new JList<>(inventoryModel);
+      inventoryList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
 
-    // Wrap the list in a scroll pane
-    JScrollPane scrollPane = new JScrollPane(inventoryList);
+      // Wrap the list in a scroll pane
+      JScrollPane scrollPane = new JScrollPane(inventoryList);
 
-    // Add a listener to handle selection changes
-    inventoryList.addListSelectionListener(e -> {
-      // Only update if the selection is complete (not being actively selected)
-      if (!e.getValueIsAdjusting())
+      // Add a listener to handle selection changes
+      inventoryList.addListSelectionListener(e -> {
+          if (!e.getValueIsAdjusting())
+          {
+              int selectedIndex = inventoryList.getSelectedIndex();
+              if (selectedIndex != -1)
+              {
+                  Inventory.Element selectedItem = inventoryModel.getElementAt(selectedIndex);
+                  inputField.setText(String.valueOf(selectedItem.getValue()));
+                  unitComboBox.setSelectedItem(selectedItem.getUnit());
+              }
+          }
+      });
+
+      // Initialize the input field for modifying inventory
+      inputField = new JTextField();
+      inputField.setColumns(20);
+      inputField.addActionListener(e -> modifySelectedItem());
+
+      // Create the combo box for selecting units
+      unitComboBox = new JComboBox<>(Unit.values());
+      unitComboBox.addActionListener(e -> updateSelectedUnit());
+
+      // Create the "Prepare" button
+      JButton prepareButton = new JButton("Prepare");
+      prepareButton.addActionListener(e -> prepareCuisine());
+
+      // Create a panel for the button and add it to the top
+      JPanel buttonPanel = new JPanel();
+      buttonPanel.add(prepareButton);
+
+      // Create an input panel for fields and combo box
+      JPanel inputPanel = new JPanel();
+      inputPanel.setLayout(new FlowLayout(FlowLayout.LEFT));
+      inputPanel.add(inputField);
+      inputPanel.add(unitComboBox);
+
+      // Add components to the main window
+      add(buttonPanel, BorderLayout.NORTH); // Button panel at the top
+      add(scrollPane, BorderLayout.CENTER); // Scroll pane in the center
+      add(inputPanel, BorderLayout.SOUTH);  // Input panel at the bottom
+
+      // Load inventory data
+      Inventory.load(inventoryModel);
+
+      // Show the window
+      setVisible(true);
+  }
+
+
+  /**
+   * Method called when Prepare button is clicked.
+   */
+  private void prepareCuisine()
+  {
+    FileDialog fileDialog = new FileDialog((JFrame)null);
+    FilenameFilter fileFilter = new FilenameFilter()
+    {
+      @Override
+      public boolean accept(final File dir, final String name)
       {
-        int selectedIndex = inventoryList.getSelectedIndex();
-        if (selectedIndex != -1)
-        {
-          // Get the selected element
-          Inventory.Element selectedItem = inventoryModel.getElementAt(selectedIndex);
+        return name.endsWith(".mel") || name.endsWith(".rcp"); // file filters
+      }
+    };
+    fileDialog.setFilenameFilter(fileFilter); // pass the file filter to the file dialog
+    
+    fileDialog.setVisible(true); // Show the dialog
 
-          // Update the JTextField and JComboBox with the selected item’s details
-          inputField.setText(String.valueOf(selectedItem.getValue()));
-          unitComboBox.setSelectedItem(selectedItem.getUnit());
+    // Get the selected file path
+    String filePath = fileDialog.getDirectory() + File.separator + fileDialog.getFile();
+    if (fileDialog.getFile() == null || fileDialog.getDirectory() == null)
+    {
+      return;
+    }
+
+    try
+    {
+      Cuisine c = FileUtils.read(filePath);
+      if (c instanceof Recipe) {
+        for (Ingredient i : ((Recipe)c).getIngredients()) {
+          String formattedName = i.getName().toUpperCase().replace(" ", "_");
+          double oldValue = Inventory.getAmount(formattedName);
+          Unit oldUnit = Inventory.getUnit(formattedName);
+          
+          double newValue;
+          
+          if (i.getUnitOfMeasurement().equals(oldUnit)){
+            newValue = oldValue + i.getIngredientAmount();
+          }else if (!i.getUnitOfMeasurement().equals(Unit.INDIVIDUAL) && !oldUnit.equals(Unit.INDIVIDUAL)) {
+            double convertedInventory = UnitConversion.convert(oldUnit, oldValue, i.getUnitOfMeasurement(), formattedName);
+            newValue = convertedInventory + i.getIngredientAmount();
+          }else {
+            newValue = 0.0;
+          }
+          Inventory.setUnit(formattedName, i.getUnitOfMeasurement());
+          Inventory.updateAmount(formattedName, newValue);
+          System.out.println(oldValue);
+          System.out.println(newValue);
         }
       }
-    });
-
-    // Initialize the input field for modifying inventory
-    inputField = new JTextField();
-    inputField.setColumns(20);
-    inputField.addActionListener(new ActionListener()
+    }
+    catch (ClassNotFoundException cnfe)
     {
-      @Override
-      public void actionPerformed(ActionEvent e)
-      {
-        modifySelectedItem();
-      }
-    });
-
-    // Create the combo box for selecting units
-    unitComboBox = new JComboBox<>(Unit.values());
-    unitComboBox.addActionListener(new ActionListener()
+      JOptionPane.showMessageDialog(null, "Couldn't find file");
+    }
+    catch (IOException io)
     {
-      @Override
-      public void actionPerformed(ActionEvent e)
-      {
-        updateSelectedUnit();
-      }
-    });
-
-    // // Create the menu bar
-    // createMenuBar();
-
-    // Add components to the main window
-    JPanel inputPanel = new JPanel();
-    inputPanel.add(inputField);
-    inputPanel.add(unitComboBox);
-
-    add(scrollPane, BorderLayout.CENTER);
-    add(inputPanel, BorderLayout.SOUTH);
-
-    // Load inventory data
-    Inventory.load(inventoryModel);
-
-    // Show the window
-    setVisible(true);
+      JOptionPane.showMessageDialog(null, "Invalid file");
+    }
   }
 
   /**

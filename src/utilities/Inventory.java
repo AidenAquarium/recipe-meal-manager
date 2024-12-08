@@ -28,7 +28,69 @@ public class Inventory
 
   // Static map to hold inventory elements, with name as key and Element as value
   public static Map<String, Element> items = new HashMap<>();
+  
+  /**
+   * Method to update the amount of an ingredient in the inventory.
+   * If the ingredient exists, the amount is updated; otherwise, a new entry is added.
+   *
+   * @param name  the name of the ingredient
+   * @param newAmount the new amount to update
+   */
+  public static void updateAmount(String name, double newAmount)
+  {
+      if (newAmount < 0) {
+          JOptionPane.showMessageDialog(null, "Amount cannot be negative.");
+          return;
+      }
 
+      Element element = items.get(name);
+      if (element != null) {
+          // Element exists, update its value
+          element.setValue(newAmount);
+      } else {
+          // Element doesn't exist, add a new one (prompt for unit)
+          String unitInput = JOptionPane.showInputDialog("Enter unit for " + name + ":");
+          try {
+              Unit unit = Unit.valueOf(unitInput.toUpperCase());
+              Element newElement = new Element(name, newAmount, unit);
+              items.put(name, newElement);
+              JOptionPane.showMessageDialog(null, "New item " + name + " added with " + newAmount + " " + unit);
+          } catch (IllegalArgumentException e) {
+              JOptionPane.showMessageDialog(null, "Invalid unit entered.");
+          }
+      }
+
+      // Save inventory after update
+      save();
+  }
+  
+  /**
+   * Method to update the unit of an ingredient in the inventory.
+   * If the ingredient exists, the unit is updated; otherwise, a message is displayed.
+   *
+   * @param name   the name of the ingredient
+   * @param newUnit the new unit to set
+   */
+  public static void setUnit(String name, Unit newUnit)
+  {
+      Element element = items.get(name);
+      if (element != null)
+      {
+          // Element exists, update its unit
+          element.setUnit(newUnit);
+      }
+      else
+      {
+          // Element doesn't exist
+          JOptionPane.showMessageDialog(null, "Ingredient " + name + " not found in inventory.");
+      }
+
+      // Save inventory after updating unit
+      save();
+  }
+
+
+  
   /**
    * Method for getting the inventory amount of a certain key
    * 
