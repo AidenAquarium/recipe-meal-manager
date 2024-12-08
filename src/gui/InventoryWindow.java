@@ -120,6 +120,7 @@ public class InventoryWindow extends JFrame
   @Override
   public void dispose() {
       super.dispose();
+      Inventory.save();
       instance = null;
   }
 
