@@ -32,6 +32,7 @@ import utilities.GUIUtils;
 import utilities.Ingredient;
 import utilities.IngredientFile;
 import utilities.Recipe;
+import utilities.Substitution;
 import utilities.Unit;
 import utilities.UnitTypeFile;
 
@@ -65,6 +66,7 @@ public class IngredientPanel extends AbstractEditorPanel implements MouseListene
   private Vector<String> items; // Elements the itemsList displays
   private ArrayList<Ingredient> ingredients; // Ingredients added to the panel
   private ArrayList<Recipe> recipes; // Recipes added into ingredients panel
+  private ArrayList<Substitution> substitutions;
   private RecipeEditorFrame recipeFrame; // Frame that the panel is apart of
   
   /*
@@ -94,6 +96,7 @@ public class IngredientPanel extends AbstractEditorPanel implements MouseListene
     itemsList.addMouseListener(this);
     ingredients = new ArrayList<Ingredient>();
     recipes = new ArrayList<Recipe>();
+    substitutions = new ArrayList<Substitution>();
     this.recipeFrame = recipeFrame;
     
     // Setting Border for the Panel
@@ -235,6 +238,7 @@ public class IngredientPanel extends AbstractEditorPanel implements MouseListene
       itemsList.updateUI();
       ingredients.clear();
       recipes.clear();
+      substitutions.clear();
     }
     
     // Run through all the textFields and make them empty
@@ -242,7 +246,6 @@ public class IngredientPanel extends AbstractEditorPanel implements MouseListene
       currField.setText(null);
     unitsCombo.setSelectedItem(null); // Makes the selected null
   }
-  
   
   @Override 
   public void reset() 
@@ -293,9 +296,23 @@ public class IngredientPanel extends AbstractEditorPanel implements MouseListene
     } else if (e.getActionCommand().equals(addRecipe)) 
     {
       addRecipe();
+    } else if (command.equals("newPrimary")) 
+    {
+      changeSub();
     }
   }
   
+  private void changeSub() 
+  {
+    items.clear();
+    
+    for (Substitution sub : substitutions) 
+    {      
+      items.add(sub.getPrimary().toString());
+    }
+    
+    itemsList.updateUI();
+  }
   
   /**
    * Returns whether the item is invalid or not.
@@ -380,12 +397,40 @@ public class IngredientPanel extends AbstractEditorPanel implements MouseListene
     }
     
     items.add(itemStr);
-    ingredients.add(item);
     reset(); // Resets the input fields
     itemsList.updateUI(); // Updates the UI
     
+    ingredients.add(item);
+    substitutions.add(new Substitution(item));
     // Adding to the steps panel
     recipeFrame.getStepsPanel().addIngredient(item);
+  }
+  
+  /**
+   * Adds a substitution.
+   * 
+   * @param item
+   * @param ingredient
+   */
+  public void addItem(final Substitution item, final Ingredient ingredient) 
+  {
+    // Parse the ingredient to add to the JList
+    String itemStr = item.getPrimary().toString();
+    // if the lists contains the ingredient already, declare its already inserted 
+    // and don't insert it
+    if (items.contains(itemStr)) 
+    {
+      return;
+    }
+    
+    items.add(itemStr);
+    reset(); // Resets the input fields
+    itemsList.updateUI(); // Updates the UI
+    
+    substitutions.add(item);
+    ingredients.add(ingredient);
+    // Adding to the steps panel
+    recipeFrame.getStepsPanel().addIngredient(ingredient);
   }
   
   
@@ -433,6 +478,7 @@ public class IngredientPanel extends AbstractEditorPanel implements MouseListene
           {
             recipeFrame.getStepsPanel().deleteIngredient(ingredients.get(index));
             ingredients.remove(index);
+            substitutions.remove(index);
             break;
           }
           index++;
@@ -557,7 +603,42 @@ public class IngredientPanel extends AbstractEditorPanel implements MouseListene
       openRecipe();
     } else 
     {
-      return;
+      int index = findIngredientIndex(items.get(itemsList.getSelectedIndex()));
+      SubstitutionWindow subWin = new SubstitutionWindow(substitutions.get(
+            index), this);
+      subWin.setVisible(true);
     }
+  }
+  
+  private int findIngredientIndex(String selected) 
+  {
+    int currentIndex = selected.length() - 1;
+    while (currentIndex >= 0 && selected.charAt(currentIndex) != ' ') 
+    {
+      currentIndex--;
+    }
+    
+    String name = selected.substring(currentIndex, selected.length()).strip();
+    int index = 0;
+    for (Substitution sub : substitutions) 
+    {
+      if (sub.getPrimary().getName().contains(name)) 
+      {
+        return index;
+      }
+      
+      index++;
+    }
+    return -1;
+  }
+  
+  /**
+   * Get the substitutions.
+   * 
+   * @return the subs
+   */
+  public List<Substitution> getSubstitutions() 
+  {
+    return substitutions;
   }
 }

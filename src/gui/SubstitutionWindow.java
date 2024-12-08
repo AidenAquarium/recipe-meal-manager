@@ -30,10 +30,13 @@ public class SubstitutionWindow extends JFrame
     private Substitution substitution;
     private DefaultListModel<Ingredient> listModel;
     private JList<Ingredient> ingredientList;
+    private ActionListener listener;
 
-    public SubstitutionWindow(Substitution substitution)
+
+    public SubstitutionWindow(Substitution substitution, ActionListener listener)
     {
         this.substitution = substitution;
+        this.listener = listener;
         initializeFrame();
     }
 
@@ -80,6 +83,8 @@ public class SubstitutionWindow extends JFrame
 
         // Set Primary Button
         JButton setPrimaryButton = new JButton(STRINGS.getString("SetPrimary"));
+        setPrimaryButton.setActionCommand("newPrimary");
+        setPrimaryButton.addActionListener(listener);
         setPrimaryButton.addActionListener(new ActionListener()
         {
             @Override
@@ -157,15 +162,15 @@ public class SubstitutionWindow extends JFrame
         System.out.println("Primary is now: " + substitution.getPrimary().getName());
     }
 
-    public static void main(String[] args)
-    {
-        // Create a sample substitution and show the window
-        Ingredient primary = new Ingredient("EGG", "", 1.0, Unit.INDIVIDUAL);
-        Substitution substitution = new Substitution(primary);
-        substitution.addIngredient(new Ingredient("SUGAR", "", 1.0, Unit.INDIVIDUAL));
-        SwingUtilities.invokeLater(() -> {
-            SubstitutionWindow window = new SubstitutionWindow(substitution);
-            window.setVisible(true);
-        });
-    }
+//    public static void main(String[] args)
+//    {
+//        // Create a sample substitution and show the window
+//        Ingredient primary = new Ingredient("EGG", "", 1.0, Unit.INDIVIDUAL);
+//        Substitution substitution = new Substitution(primary);
+//        substitution.addIngredient(new Ingredient("SUGAR", "", 1.0, Unit.INDIVIDUAL));
+//        SwingUtilities.invokeLater(() -> {
+//            SubstitutionWindow window = new SubstitutionWindow(substitution);
+//            window.setVisible(true);
+//        });
+//    }
 }

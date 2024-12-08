@@ -23,6 +23,7 @@ public class Recipe implements Cuisine, Serializable
   private List<Ingredient> ingredients;
   private List<Utensil> utensils;
   private List<Recipe> recipes;
+  private List<Substitution> substitutions;
   private String drinkPairing;
 
   private int totalTime;
@@ -59,7 +60,32 @@ public class Recipe implements Cuisine, Serializable
     this(name, numServes, steps, ingredients, utensils);
     this.recipes = recipes;
   }
-  
+  /**
+   * Recipe Ctor for list of Recipes.
+   * 
+   * @param name
+   *          the name of the Recipe
+   * @param numServes
+   *          the number of people the Recipe serves
+   * @param steps
+   *          the List of Steps performed in the recipe
+   * @param ingredients
+   *          the List of Ingredients used in the recipe
+   * @param utensils
+   *          the List of Utensils used in the recipe
+   * @param recipes
+   *          the List of Utensils used in the recipe
+   * @param substitutions 
+   *          this List of subs used in the recipe
+   */
+  public Recipe(final String name, final int numServes, final List<Step> steps,
+      final List<Ingredient> ingredients, final List<Utensil> utensils, 
+        final List<Recipe> recipes, final List<Substitution> substitutions)  
+  {
+    this(name, numServes, steps, ingredients, utensils);
+    this.recipes = recipes;
+    this.substitutions = substitutions;
+  }
   /**
    * Creates a Recipe with specified values.
    * 
@@ -201,6 +227,7 @@ public class Recipe implements Cuisine, Serializable
   public void addIngredient(final Ingredient ingredient)
   {
     ingredients.add(ingredient);
+    substitutions.add(new Substitution(ingredient));
   }
 
   /**
@@ -212,6 +239,7 @@ public class Recipe implements Cuisine, Serializable
   public void removeIngredient(final Ingredient ingredient)
   {
     ingredients.remove(ingredient);
+    substitutions.remove(ingredients.indexOf(ingredient));
   }
 
   /**
@@ -337,4 +365,13 @@ public class Recipe implements Cuisine, Serializable
     this.drinkPairing = drinkPairing;
   }
 
+  /**
+   * Gets the substitutions list.
+   * 
+   * @return substitutinos list
+   */
+  public List<Substitution> getSubstitutions()
+  {
+    return substitutions;
+  }
 }
