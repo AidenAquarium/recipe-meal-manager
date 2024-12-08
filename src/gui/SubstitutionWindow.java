@@ -12,7 +12,6 @@ import java.awt.event.ActionListener;
 import utilities.Ingredient;
 import utilities.IngredientFile;
 import utilities.Substitution;
-import utilities.Unit;
 
 /**
  * The window for adding a substitute ingredient

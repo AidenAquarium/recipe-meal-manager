@@ -275,7 +275,8 @@ public class MainWindowController implements ActionListener
     }
     else if (command.equals("INVENTORY"))
     {
-      InventoryWindow inventory = new InventoryWindow();
+      InventoryWindow inventoryWindow = InventoryWindow.createInstance();
+      inventoryWindow.setFocusable(true);
 
     }
 

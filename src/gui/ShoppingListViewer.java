@@ -46,6 +46,7 @@ public class ShoppingListViewer extends AbstractViewer
   private JTextArea shoppingListTextArea;
   private JScrollPane shoppingListScrollPane;
   private JButton printButton;
+  @SuppressWarnings("unused")
   private int numServes;
   private double totalPrice;
 
