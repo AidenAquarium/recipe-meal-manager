@@ -136,7 +136,9 @@ public abstract class ToolsFrame extends JFrame implements ActionListener
    */
   protected abstract void onButtonClicked(ActionEvent e);
   
-  @Override
+  /**
+   * Deals with actions.
+   */
   public void actionPerformed(ActionEvent e) {
       onButtonClicked(e); // Delegate action to subclass method
   }
