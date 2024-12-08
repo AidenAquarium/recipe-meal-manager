@@ -1,0 +1,3 @@
+ctrl pressed A|MEAL
+shift pressed A|EXIT
+shift pressed Z|RECIPES

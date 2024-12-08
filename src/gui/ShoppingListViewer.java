@@ -192,48 +192,68 @@ public class ShoppingListViewer extends AbstractViewer
 
   private String generateShoppingListForMeal(Meal meal, double scaleFactor,
       DecimalFormat numberFormat, DecimalFormat numberFormatAisle,
-      NumberFormat localizedCurrencyFormat)
-  {
-    StringBuilder shoppingListText = new StringBuilder();
-    Map<String, Ingredient> ingredientMap = new HashMap<>();
-    double scaleFactorForMeal = (double) numServes / cuisine.getNumServes();
+      NumberFormat localizedCurrencyFormat) {
+    
+      StringBuilder shoppingListText = new StringBuilder();
+      List<Map.Entry<Integer, String>> shoppingListEntries = new ArrayList<>();
+      Map<String, Ingredient> ingredientMap = new HashMap<>(); // Track ingredients
 
-    for (Recipe recipe : meal.getCuisines())
-    {
-      for (Ingredient ingredient : recipe.getIngredients())
-      {
-        String formattedName = ingredient.getName().toUpperCase().replace(" ", "_");
-        double scaledAmount = ingredient.getIngredientAmount() * scaleFactorForMeal;
-        updateIngredientMap(ingredientMap, formattedName, scaledAmount, ingredient);
+      // Compile ingredients from all recipes in the meal
+      for (Recipe recipe : meal.getCuisines()) {
+          List<Ingredient> compiledIngredients = compileRecipes(recipe);
+
+          // Process each ingredient from the compiled list
+          for (Ingredient ingredient : compiledIngredients) {
+              String formattedName = ingredient.getName().toUpperCase().replace(" ", "_");
+              double scaledAmount = getScaledPriceFactor(ingredient, formattedName, scaleFactor);
+
+              // Update the ingredient map with the scaled amount
+              updateIngredientMap(ingredientMap, formattedName, scaledAmount, ingredient);
+          }
       }
-    }
 
-    List<Map.Entry<Integer, String>> shoppingListEntries = new ArrayList<>();
-    for (Map.Entry<String, Ingredient> entry : ingredientMap.entrySet())
-    {
-      Ingredient ingredient = entry.getValue();
-      double aisleNumber = IngredientPrices.getIngredientPrices().get(entry.getKey())[1];
-      double unitPrice = IngredientPrices.getIngredientPrices().get(entry.getKey())[0];
+      // Process each unique ingredient
+      for (Map.Entry<String, Ingredient> entry : ingredientMap.entrySet()) {
+          String formattedName = entry.getKey();
+          Ingredient ingredient = entry.getValue();
+          double totalRequiredAmount = ingredient.getIngredientAmount();
 
-      double totalIngredientPrice = getTotalIngredientPrice(unitPrice, ingredient, entry.getKey());
-      int aisle = (int) aisleNumber;
-      String formattedCurrency = localizedCurrencyFormat.format(totalIngredientPrice);
-      String shoppingListLine = generateShoppingListLine(ingredient, entry.getKey(),
-          ingredient.getIngredientAmount(), formattedCurrency, aisle);
+          // Get the amount available in inventory for the ingredient
+          Double availableAmount = Inventory.getAmount(formattedName);
 
-      shoppingListEntries.add(new AbstractMap.SimpleEntry<>(aisle, shoppingListLine));
-      // Accumulate the price directly into the class member totalPrice
-      totalPrice += totalIngredientPrice;
-    }
+          // Calculate how much needs to be bought
+          Double amountToBuy = Math.max(0.0, totalRequiredAmount - availableAmount);
 
-    shoppingListEntries.sort(Comparator.comparingInt(Map.Entry::getKey));
-    for (Map.Entry<Integer, String> entry : shoppingListEntries)
-    {
-      shoppingListText.append(entry.getValue()).append("\n");
-    }
+          // Only add the ingredient to the shopping list if there's a deficit
+          if (amountToBuy > 0) {
+              // Get the unit price and aisle number for the ingredient
+              Double unitPrice = IngredientPrices.getIngredientPrices().get(formattedName)[0];
+              Double aisleNumber = IngredientPrices.getIngredientPrices().get(formattedName)[1];
+              Double totalPriceForIngredient = unitPrice * amountToBuy;
 
-    return shoppingListText.toString();
+              // Format the aisle and total price
+              int aisle = Integer.parseInt(numberFormatAisle.format(aisleNumber));
+              String formattedCurrency = localizedCurrencyFormat.format(totalPriceForIngredient);
+
+              // Generate the shopping list line for this ingredient
+              String shoppingListLine = generateShoppingListLine(ingredient, formattedName,
+                  amountToBuy, formattedCurrency, aisle);
+              shoppingListEntries.add(new AbstractMap.SimpleEntry<>(aisle, shoppingListLine));
+
+              // Accumulate the total price
+              totalPrice += totalPriceForIngredient;
+          }
+      }
+
+      // Sort shopping list entries by aisle
+      shoppingListEntries.sort(Comparator.comparingInt(Map.Entry::getKey));
+      for (Map.Entry<Integer, String> entry : shoppingListEntries) {
+          shoppingListText.append(entry.getValue()).append("\n");
+      }
+
+      return shoppingListText.toString();
   }
+
 
   private Double getScaledPriceFactor(Ingredient i, String formattedName, double scaleFactor)
   {
@@ -277,20 +297,6 @@ public class ShoppingListViewer extends AbstractViewer
     {
       return UnitConversion.convert(ingredient.getUnitOfMeasurement(), scaledAmount,
           existingIngredient.getUnitOfMeasurement(), ingredient.getName());
-    }
-  }
-
-  private double getTotalIngredientPrice(double unitPrice, Ingredient ingredient,
-      String formattedName)
-  {
-    if (ingredient.getUnitOfMeasurement() == Unit.INDIVIDUAL)
-    {
-      return unitPrice * ingredient.getIngredientAmount();
-    }
-    else
-    {
-      return unitPrice * UnitConversion.convert(ingredient.getUnitOfMeasurement(),
-          ingredient.getIngredientAmount(), toUnit, formattedName);
     }
   }
 
@@ -381,44 +387,40 @@ public class ShoppingListViewer extends AbstractViewer
     buttonPanel.add(printButton);
     topPanel.add(buttonPanel);
 
-    
-
     Container peoplePairing = new Container();
     peoplePairing.setLayout(new FlowLayout(FlowLayout.LEFT));
     topPanel.add(peoplePairing);
-    
+
     // Add "Number of People" label and field below the button, left-aligned
     JPanel peoplePanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
     peoplePanel.add(new JLabel(STRINGS.getString("Number_of_People") + ":"));
     peoplePanel.add(numberOfPeopleField);
     peoplePairing.add(peoplePanel);
 
-    
     peoplePairing.add(Box.createHorizontalStrut(10));
 
- // Add Drink Pairing
+    // Add Drink Pairing
     JPanel drinkPairing = new JPanel(new FlowLayout(FlowLayout.LEFT));
     drinkPairing.add(new JLabel("Drink Pairing: "));
-    
+
     String label = " ";
-    if (cuisine instanceof Meal) 
+    if (cuisine instanceof Meal)
     {
       Meal mealCast = (Meal) cuisine;
-      for (Recipe rcp : mealCast.getCuisines()) 
+      for (Recipe rcp : mealCast.getCuisines())
       {
-        if (!label.contains(rcp.getDrinkPairing())) 
-        {
-          label += rcp.getDrinkPairing() + " ";
-        }
+//         if (!label.contains(rcp.getDrinkPairing()))
+//         {
+//         label += rcp.getDrinkPairing() + " ";
+//         }
       }
-    } else 
+    }
+    else
     {
       Recipe recipeCast = (Recipe) cuisine;
       label += recipeCast.getDrinkPairing() + " ";
     }
-    
-    
-    
+
     JTextField pairingField = new JTextField(label);
     pairingField.setEditable(false);
     drinkPairing.add(pairingField);

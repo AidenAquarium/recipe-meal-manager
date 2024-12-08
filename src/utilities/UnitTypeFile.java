@@ -23,6 +23,7 @@ public class UnitTypeFile
   
   private static ArrayList<String> unitStrings = new ArrayList<>();
   private static ArrayList<Unit> units = new ArrayList<>();
+  private static ArrayList<Unit> unitsSpecial = new ArrayList<>();
   
   /**
    * Sets the type of unit that they want to be used.
@@ -38,24 +39,25 @@ public class UnitTypeFile
    */
   public static ArrayList<String> getUnitStrings() {
     
+    ArrayList<String> tempUnitStrings = new ArrayList<>();
     //If the unit type selected is US units add all US units to the list
     if (type.equals("IMPERIAL")) {
       for (Unit unit : Unit.values()) {
         if (unit.getType().equals(type) || unit.getType().equals("BOTH")) {
-          unitStrings.add(unit.toString());
+          tempUnitStrings.add(unit.toString());
         }
       }
       //If the unit type selected is UK units add all UK units to the list
     } else {
       for (Unit unit : Unit.values()) {
         if (unit.getType().equals(type) || unit.getType().equals("BOTH")) {
-          unitStrings.add(unit.toString());
+          tempUnitStrings.add(unit.toString());
         }
       }
     }
     
     //return the list of units
-    return unitStrings;
+    return tempUnitStrings;
   }
   
   /**
@@ -65,23 +67,25 @@ public class UnitTypeFile
    */
   public static ArrayList<Unit> getUnits() {
     //If the unit type selected is US units add all US units to the list
+    ArrayList<Unit> tempUnits = new ArrayList<>();
+    
     if (type.equals("IMPERIAL")) {
       for (Unit unit : Unit.values()) {
         if (unit.getType().equals(type) || unit.getType().equals("BOTH")) {
-          units.add(unit);
+          tempUnits.add(unit);
         }
       }
       //If the unit type selected is UK units add all UK units to the list
     } else {
       for (Unit unit : Unit.values()) {
         if (unit.getType().equals(type) || unit.getType().equals("BOTH")) {
-          units.add(unit);
+          tempUnits.add(unit);
         }
       }
     }
     
     //return the list of units
-    return units;
+    return tempUnits;
   }
   
   /**
@@ -90,24 +94,25 @@ public class UnitTypeFile
    * @return the list of units including special units
    */
   public static ArrayList<Unit> getUnitsSpecial() {
+    ArrayList<Unit> tempUnitsSpecial = new ArrayList<>();
     //If the unit type selected is US units add all US units to the list
     if (type.equals("IMPERIAL")) {
       for (Unit unit : Unit.values()) {
         if (unit.getType().equals(type) || unit.getType().equals("BOTH") || unit.getType().equals("SPECIAL")) {
-          units.add(unit);
+          tempUnitsSpecial.add(unit);
         }
       }
       //If the unit type selected is UK units add all UK units to the list
     } else {
       for (Unit unit : Unit.values()) {
         if (unit.getType().equals(type) || unit.getType().equals("BOTH") || unit.getType().equals("SPECIAL")) {
-          units.add(unit);
+          tempUnitsSpecial.add(unit);
         }
       }
     }
     
     //return the list of units
-    return units;
+    return tempUnitsSpecial;
   }
   
   

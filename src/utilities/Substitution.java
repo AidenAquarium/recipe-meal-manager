@@ -15,6 +15,7 @@ public class Substitution implements Serializable
   {
     this.primary = primary;
     this.data = new ArrayList<Ingredient>();
+    this.data.add(primary);
   }
 
   public void addIngredient(Ingredient ingredient)
@@ -39,6 +40,10 @@ public class Substitution implements Serializable
   public Ingredient getPrimary()
   {
     return this.primary;
+  }
+  
+  public List<Ingredient> getIngredients(){
+    return this.data;
   }
 
 }

@@ -28,6 +28,7 @@ import javax.swing.UIManager;
 import utilities.GUIUtils;
 import utilities.IngredientFile;
 import utilities.Inventory;
+import utilities.ShortcutFile;
 import utilities.UnitTypeFile;
 
 /**
@@ -139,16 +140,15 @@ public class MainWindow implements Runnable
         File unitFile = new File("Units.txt");
         UnitTypeFile.writeUnits(unitFile);
         
+        File shortcutFile = new File("Shortcuts.txt");
+        ShortcutFile.writeShortcutsToFile(shortcutFile);
+        
         Inventory.save();
         System.exit(0);
       }
     });
     
-    // in the future for Keyboard Shortcuts:
-    //frame.addKeyListener(whateverICallThis);
     
-    
-
     // Create the Menu Bar
     menuBar = new JMenuBar();
     menuBar.setBackground(new Color(0, 135, 62));
@@ -156,6 +156,18 @@ public class MainWindow implements Runnable
 
     // create action listener controller
     MainWindowController control = new MainWindowController(contentPane);
+    
+    //***possible shortcuts call
+    File shortFile = new File("Shortcuts.txt");
+    try
+    {
+      ShortcutFile.readShortcutsToFile(shortFile, contentPane, control);
+    }
+    catch (IOException e1)
+    {
+      // TODO Auto-generated catch block
+      e1.printStackTrace();
+    }
 
     // Add file to the menu bar
     file = new JMenu(STRINGS.getString("File"));

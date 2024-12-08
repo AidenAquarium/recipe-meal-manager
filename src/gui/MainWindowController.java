@@ -27,6 +27,7 @@ import utilities.Cuisine;
 import utilities.FileUtils;
 import utilities.IngredientFile;
 import utilities.Inventory;
+import utilities.ShortcutFile;
 import utilities.UnitTypeFile;
 
 /**
@@ -85,6 +86,9 @@ public class MainWindowController implements ActionListener
       UnitTypeFile.writeUnits(unitFile);
       
       Inventory.save();
+      
+      File shortcutFile = new File("Shortcuts.txt");
+      ShortcutFile.writeShortcutsToFile(shortcutFile);
       System.exit(0);
 
     }
@@ -291,7 +295,7 @@ public class MainWindowController implements ActionListener
     // Deals with the shortcuts button
     else if (command.equals("SHORTCUTS"))
     {
-      ShortcutsWindow shortWin = new ShortcutsWindow(mainWindowPanel, this);
+      ShortcutsWindow shortWin = new ShortcutsWindow();
       shortWin.setVisible(true);
     }
     else if (command.equals("PREFERENCES"))
