@@ -29,15 +29,16 @@ public class Time
     }
   }
 
-  public Time(int totalMinutes)
+  public Time(final int totalMinutes)
   {
+    int temp = totalMinutes;
     if (totalMinutes < 0)
     {
-      throw new IllegalArgumentException("Minutes cannot be negative.");
+      temp = 1440 + totalMinutes;
     }
 
-    int hours = totalMinutes / 60;
-    int remainingMinutes = totalMinutes % 60;
+    int hours = temp / 60;
+    int remainingMinutes = temp % 60;
 
     this.time = String.format("%02d:%02d", hours, remainingMinutes);
     this.totalMinutes = totalMinutes;
