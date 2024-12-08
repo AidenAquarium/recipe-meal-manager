@@ -400,7 +400,7 @@ public class StepsPanel extends AbstractEditorPanel implements MouseListener
     if (command.equals(addStr))
     {
 
-      if (checkInvalid())
+      if (testInvalid())
         return;
 
       Utensil sourceUtensil = null;
@@ -630,8 +630,8 @@ public class StepsPanel extends AbstractEditorPanel implements MouseListener
     }
     for (int i = indices.length - 1; i >= 0; i--)
     {
-      items.remove(i);
-      steps.remove(i);
+      items.remove(indices[i]);
+      steps.remove(indices[i]);
     }
 
     itemsList.setSelectedIndex(0);
