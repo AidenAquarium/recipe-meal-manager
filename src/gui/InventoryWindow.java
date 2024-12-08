@@ -160,10 +160,10 @@ public class InventoryWindow extends JFrame
           double newValue;
           
           if (i.getUnitOfMeasurement().equals(oldUnit)){
-            newValue = oldValue + i.getIngredientAmount();
+            newValue = oldValue - i.getIngredientAmount();
           }else if (!i.getUnitOfMeasurement().equals(Unit.INDIVIDUAL) && !oldUnit.equals(Unit.INDIVIDUAL)) {
             double convertedInventory = UnitConversion.convert(oldUnit, oldValue, i.getUnitOfMeasurement(), formattedName);
-            newValue = convertedInventory + i.getIngredientAmount();
+            newValue = convertedInventory - i.getIngredientAmount();
           }else {
             newValue = 0.0;
           }
@@ -180,10 +180,10 @@ public class InventoryWindow extends JFrame
           double newValue;
           
           if (i.getUnitOfMeasurement().equals(oldUnit)){
-            newValue = oldValue + i.getIngredientAmount();
+            newValue = oldValue - i.getIngredientAmount();
           }else if (!i.getUnitOfMeasurement().equals(Unit.INDIVIDUAL) && !oldUnit.equals(Unit.INDIVIDUAL)) {
             double convertedInventory = UnitConversion.convert(oldUnit, oldValue, i.getUnitOfMeasurement(), formattedName);
-            newValue = convertedInventory + i.getIngredientAmount();
+            newValue = convertedInventory - i.getIngredientAmount();
           }else {
             newValue = 0.0;
           }

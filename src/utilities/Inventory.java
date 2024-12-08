@@ -39,8 +39,7 @@ public class Inventory
   public static void updateAmount(String name, double newAmount)
   {
       if (newAmount < 0) {
-          JOptionPane.showMessageDialog(null, "Amount cannot be negative.");
-          return;
+          newAmount = 0.0;
       }
 
       Element element = items.get(name);
