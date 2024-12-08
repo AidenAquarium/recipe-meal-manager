@@ -44,6 +44,7 @@ public class InventoryTest {
     @Test
     public void testLoadIntoMap() {
         Inventory.items.clear(); // Clear the inventory for fresh test
+        @SuppressWarnings("unused")
         DefaultListModel<Inventory.Element> model = new DefaultListModel<>();
 
         // Simulate loading directly into the map
