@@ -138,7 +138,9 @@ public class ProcessViewer extends AbstractViewer implements MouseListener
       @Override
       public void actionPerformed(ActionEvent e)
       {
-        stepsTextArea.setText(update(inputFinishTime.getText()));
+        items.clear();
+        update(inputFinishTime.getText());
+        itemsList.updateUI();
       }
     });
 
@@ -150,18 +152,17 @@ public class ProcessViewer extends AbstractViewer implements MouseListener
     add(stepsScrollPane, BorderLayout.CENTER);
   }
 
-  public String update(final String timeStr)
+  public void update(final String timeStr)
   {
     Time time = new Time(timeStr);
     if (time.getMinutes() == -1)
     {
       JOptionPane.showMessageDialog(this, STRINGS.getString("Please_Input_a_valid") + ": "
           + STRINGS.getString("usegoodinputtiming"));
-      return stepsTextArea.getText();
     }
     else
     {
-      return stepCreation(true, time.getMinutes());
+      stepCreation(true, time.getMinutes());
     }
 
   }
@@ -176,7 +177,6 @@ public class ProcessViewer extends AbstractViewer implements MouseListener
         for (Step step : ((Recipe) cuisine).getSteps())
         {
           String itemString = step.toString();
-          
           if (step.getTiming() != -1)
           {
             Time tmp = new Time(finishTimeMinutes - step.getTiming());

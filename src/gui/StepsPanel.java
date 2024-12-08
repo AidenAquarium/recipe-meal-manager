@@ -591,7 +591,7 @@ public class StepsPanel extends AbstractEditorPanel implements MouseListener
     }
 
     Step addedStep = new Step(sourceUtensil, destinationUtensil,
-          action, details, steps.size() + 1, -1);
+          action, details, steps.size() + 1, timing);
     
     if (items.contains(stepsStrTemp))
       return;

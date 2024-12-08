@@ -136,8 +136,8 @@ public abstract class AbstractEditorFrame extends JFrame implements Editor, Acti
    */
   protected void formatButton(final JButton button)
   {
-    button.setContentAreaFilled(false);
-    button.setFocusable(false);
+    //button.setContentAreaFilled(false);
+    //button.setFocusable(false);
   }
   
   /**

@@ -7,11 +7,17 @@ public class Time
 
   public Time(String timeInput)
   {
+    if (timeInput.equals("") || timeInput.length() <= 3)
+    {
+      time = "";
+      totalMinutes = -1;
+      return;
+    }
     String[] timeSplit = timeInput.split(":");
     String hours = timeSplit[0];
     String minutes = timeSplit[1];
-    if (timeSplit.length != 2 || Integer.parseInt(hours) >= 24
-        || Integer.parseInt(minutes) >= 60 || hours.length() != 2 || minutes.length() != 2)
+    if (timeSplit.length != 2 || Integer.parseInt(hours) >= 24 || Integer.parseInt(minutes) >= 60
+        || !(hours.length() != 2 || hours.length() != 1) || minutes.length() != 2)
     {
       time = "";
       totalMinutes = -1;
