@@ -33,6 +33,12 @@ public class ShortcutFile
   
   private static MainWindowController control;
   
+  /**
+   * Creates a shortcut.
+   * 
+   * @param newKeyStroke the keystroke for the shortcut
+   * @param shortcutCommand the functionality of the shortcut
+   */
   public static void createShortcut(KeyStroke newKeyStroke, String shortcutCommand)
   {
    inputs.put(newKeyStroke, shortcutCommand);
@@ -48,6 +54,11 @@ public class ShortcutFile
    });
    }
   
+  /**
+   * Writes the saved shortcuts to a file.
+   * 
+   * @param file the file to write to
+   */
   public static void writeShortcutsToFile(File file)
   {
     try (BufferedWriter writer = new BufferedWriter(new FileWriter(file, false))) {
@@ -64,6 +75,14 @@ public class ShortcutFile
   }
   }
  
+  /**
+   * Reads shortcuts from a file and loads them into the system.
+   * 
+   * @param file the file to read from
+   * @param mainWindowPanel the mainwindow that the shortcuts work on
+   * @param controller the action listener that the shortcuts work with
+   * @throws IOException if there is an error reading
+   */
   public static void readShortcutsToFile(File file, JPanel mainWindowPanel, MainWindowController controller) throws IOException {
     
     //set panel and controller
