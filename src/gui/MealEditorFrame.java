@@ -32,7 +32,6 @@ import javax.swing.filechooser.FileNameExtensionFilter;
 
 import utilities.*;
 
-
 /**
  * MealEditorFrame Class.
  * 
@@ -225,7 +224,7 @@ public class MealEditorFrame extends AbstractEditorFrame implements MouseListene
     
     if (invalid.length() != 0) 
       JOptionPane.showMessageDialog(this, 
-            STRINGS.getString("Please_Input_a_Valid") + colonStr + invalid);
+            STRINGS.getString("Please_Input_a_valid") + colonStr + invalid);
 
     return invalid.length() != 0;
   }
