@@ -66,9 +66,17 @@ public class MainWindow implements Runnable
    */
   public MainWindow(final String[] args)
   {
-    defaults.put("Panel.background", new Color(255, 0, 0));
-    defaults.put("Button.background", Color.GREEN);
-    defaults.put("Button.foreground", Color.RED); // Set the text color to white
+    defaults.put("Panel.background", new Color(0, 135, 62));
+
+    defaults.put("MenuBar.background", new Color(255, 255, 255));
+    defaults.put("Menu.foreground", new Color(214, 0, 28));
+    // defaults.put("Label.background", new Color(0, 135, 62));
+    defaults.put("Label.foreground", new Color(214, 0, 28));
+
+    defaults.put("ComboBox.background", new Color(255, 255, 255));
+    defaults.put("ComboBox.foreground", new Color(214, 0, 28));
+    defaults.put("ScrollPane.background", new Color(0, 135, 62));
+    defaults.put("Button.foreground", new Color(214, 0, 28));
     this.args = args;
   }
 
