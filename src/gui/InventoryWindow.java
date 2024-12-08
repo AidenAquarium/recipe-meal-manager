@@ -8,6 +8,10 @@ import java.awt.event.ActionListener;
 import java.io.File;
 import java.io.FilenameFilter;
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 import javax.swing.DefaultListModel;
 import javax.swing.JFrame;
@@ -22,6 +26,7 @@ import utilities.Cuisine;
 import utilities.FileUtils;
 import utilities.Ingredient;
 import utilities.Inventory;
+import utilities.Meal;
 import utilities.Recipe;
 import utilities.Unit;
 import utilities.UnitConversion;
@@ -144,8 +149,10 @@ public class InventoryWindow extends JFrame
     try
     {
       Cuisine c = FileUtils.read(filePath);
+      List<Ingredient> allIngredients;
       if (c instanceof Recipe) {
-        for (Ingredient i : ((Recipe)c).getIngredients()) {
+        allIngredients = compileRecipes((Recipe)c);
+        for (Ingredient i : allIngredients) {
           String formattedName = i.getName().toUpperCase().replace(" ", "_");
           double oldValue = Inventory.getAmount(formattedName);
           Unit oldUnit = Inventory.getUnit(formattedName);
@@ -162,8 +169,26 @@ public class InventoryWindow extends JFrame
           }
           Inventory.setUnit(formattedName, i.getUnitOfMeasurement());
           Inventory.updateAmount(formattedName, newValue);
-          System.out.println(oldValue);
-          System.out.println(newValue);
+        }
+      } else if (c instanceof Meal) {
+        allIngredients = compileMeal((Meal)c);
+        for (Ingredient i : allIngredients) {
+          String formattedName = i.getName().toUpperCase().replace(" ", "_");
+          double oldValue = Inventory.getAmount(formattedName);
+          Unit oldUnit = Inventory.getUnit(formattedName);
+          
+          double newValue;
+          
+          if (i.getUnitOfMeasurement().equals(oldUnit)){
+            newValue = oldValue + i.getIngredientAmount();
+          }else if (!i.getUnitOfMeasurement().equals(Unit.INDIVIDUAL) && !oldUnit.equals(Unit.INDIVIDUAL)) {
+            double convertedInventory = UnitConversion.convert(oldUnit, oldValue, i.getUnitOfMeasurement(), formattedName);
+            newValue = convertedInventory + i.getIngredientAmount();
+          }else {
+            newValue = 0.0;
+          }
+          Inventory.setUnit(formattedName, i.getUnitOfMeasurement());
+          Inventory.updateAmount(formattedName, newValue);
         }
       }
     }
@@ -176,6 +201,84 @@ public class InventoryWindow extends JFrame
       JOptionPane.showMessageDialog(null, "Invalid file");
     }
   }
+  
+  private List<Ingredient> compileRecipes(Recipe recipe)
+  {
+    Map<String, Ingredient> tempMap = new HashMap<String, Ingredient>();
+
+    // Add ingredients from the current recipe
+    for (Ingredient i : recipe.getIngredients())
+    {
+      tempMap.put(i.getName(), i);
+      System.out.println(i.getName());
+    }
+
+    // Recursively process any recipes inside this recipe
+    for (Recipe r : recipe.getRecipes())
+    {
+      // Compile ingredients from the nested recipe
+      List<Ingredient> nestedIngredients = compileRecipes(r);
+
+      // Add or update ingredients from the nested recipe
+      for (Ingredient i : nestedIngredients)
+      {
+        if (tempMap.containsKey(i.getName()))
+        {
+          Ingredient old = tempMap.get(i.getName());
+          double newAmount = UnitConversion.convert(i.getUnitOfMeasurement(),
+              i.getIngredientAmount(), old.getUnitOfMeasurement(), i.getName())
+              + old.getIngredientAmount();
+          Ingredient newIng = new Ingredient(i.getName(), i.getDetails(), newAmount,
+              old.getUnitOfMeasurement());
+          tempMap.replace(i.getName(), newIng);
+        }
+        else
+        {
+          tempMap.put(i.getName(), i);
+        }
+      }
+    }
+
+    // Return the list of compiled ingredients
+    return new ArrayList<>(tempMap.values());
+  }
+  
+  public List<Ingredient> compileMeal(Meal meal) {
+    Map<String, Ingredient> tempMap = new HashMap<>();
+
+    // Loop through each recipe in the meal
+    for (Recipe recipe : meal.getCuisines()) {
+        // Compile ingredients for each recipe
+        List<Ingredient> recipeIngredients = compileRecipes(recipe);
+
+        // Add or update ingredients in the tempMap
+        for (Ingredient ingredient : recipeIngredients) {
+            if (tempMap.containsKey(ingredient.getName())) {
+                Ingredient existing = tempMap.get(ingredient.getName());
+                double newAmount = UnitConversion.convert(
+                        ingredient.getUnitOfMeasurement(),
+                        ingredient.getIngredientAmount(),
+                        existing.getUnitOfMeasurement(),
+                        ingredient.getName()
+                ) + existing.getIngredientAmount();
+
+                Ingredient updated = new Ingredient(
+                        ingredient.getName(),
+                        ingredient.getDetails(),
+                        newAmount,
+                        existing.getUnitOfMeasurement()
+                );
+
+                tempMap.replace(ingredient.getName(), updated);
+            } else {
+                tempMap.put(ingredient.getName(), ingredient);
+            }
+        }
+    }
+
+    // Return the list of compiled ingredients
+    return new ArrayList<>(tempMap.values());
+}
 
   /**
    * Override dispose to reset the instance when the window is closed.

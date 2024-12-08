@@ -144,42 +144,41 @@ public class ShoppingListViewer extends AbstractViewer
     return new ArrayList<>(tempMap.values());
   }
   
-  public List<Ingredient> compileMeal(Meal meal) {
+  public List<Ingredient> compileMeal(Meal meal)
+  {
     Map<String, Ingredient> tempMap = new HashMap<>();
 
     // Loop through each recipe in the meal
-    for (Recipe recipe : meal.getCuisines()) {
-        // Compile ingredients for each recipe
-        List<Ingredient> recipeIngredients = compileRecipes(recipe);
+    for (Recipe recipe : meal.getCuisines())
+    {
+      // Compile ingredients for each recipe
+      List<Ingredient> recipeIngredients = compileRecipes(recipe);
 
-        // Add or update ingredients in the tempMap
-        for (Ingredient ingredient : recipeIngredients) {
-            if (tempMap.containsKey(ingredient.getName())) {
-                Ingredient existing = tempMap.get(ingredient.getName());
-                double newAmount = UnitConversion.convert(
-                        ingredient.getUnitOfMeasurement(),
-                        ingredient.getIngredientAmount(),
-                        existing.getUnitOfMeasurement(),
-                        ingredient.getName()
-                ) + existing.getIngredientAmount();
+      // Add or update ingredients in the tempMap
+      for (Ingredient ingredient : recipeIngredients)
+      {
+        if (tempMap.containsKey(ingredient.getName()))
+        {
+          Ingredient existing = tempMap.get(ingredient.getName());
+          double newAmount = UnitConversion.convert(ingredient.getUnitOfMeasurement(),
+              ingredient.getIngredientAmount(), existing.getUnitOfMeasurement(),
+              ingredient.getName()) + existing.getIngredientAmount();
 
-                Ingredient updated = new Ingredient(
-                        ingredient.getName(),
-                        ingredient.getDetails(),
-                        newAmount,
-                        existing.getUnitOfMeasurement()
-                );
+          Ingredient updated = new Ingredient(ingredient.getName(), ingredient.getDetails(),
+              newAmount, existing.getUnitOfMeasurement());
 
-                tempMap.replace(ingredient.getName(), updated);
-            } else {
-                tempMap.put(ingredient.getName(), ingredient);
-            }
+          tempMap.replace(ingredient.getName(), updated);
         }
+        else
+        {
+          tempMap.put(ingredient.getName(), ingredient);
+        }
+      }
     }
 
     // Return the list of compiled ingredients
     return new ArrayList<>(tempMap.values());
-}
+  }
 
   private String generateShoppingListForRecipe(Recipe recipe, double scaleFactor,
       DecimalFormat numberFormat, DecimalFormat numberFormatAisle,
