@@ -96,8 +96,8 @@ public class InventoryWindow extends JFrame
       }
     });
 
-    // Create the menu bar
-    createMenuBar();
+//    // Create the menu bar
+//    createMenuBar();
 
     // Add components to the main window
     JPanel inputPanel = new JPanel();
@@ -120,7 +120,7 @@ public class InventoryWindow extends JFrame
   @Override
   public void dispose() {
       super.dispose();
-      Inventory.save();
+      Inventory.save(); // Automatically save when closed
       instance = null;
   }
 
@@ -140,34 +140,34 @@ public class InventoryWindow extends JFrame
     return instance;
   }
 
-  // Create the menu bar with File and Save options
-  private void createMenuBar()
-  {
-    JMenuBar menuBar = new JMenuBar();
-
-    // Create the 'File' menu
-    JMenu fileMenu = new JMenu("File");
-
-    // Create the 'Save' menu item
-    JMenuItem saveItem = new JMenuItem("Save");
-    saveItem.addActionListener(new ActionListener()
-    {
-      @Override
-      public void actionPerformed(ActionEvent e)
-      {
-        Inventory.save();
-      }
-    });
-
-    // Add the 'Save' item to the 'File' menu
-    fileMenu.add(saveItem);
-
-    // Add the 'File' menu to the menu bar
-    menuBar.add(fileMenu);
-
-    // Set the menu bar for the frame
-    setJMenuBar(menuBar);
-  }
+//  // Create the menu bar with File and Save options
+//  private void createMenuBar()
+//  {
+//    JMenuBar menuBar = new JMenuBar();
+//
+//    // Create the 'File' menu
+//    JMenu fileMenu = new JMenu("File");
+//
+//    // Create the 'Save' menu item
+//    JMenuItem saveItem = new JMenuItem("Save");
+//    saveItem.addActionListener(new ActionListener()
+//    {
+//      @Override
+//      public void actionPerformed(ActionEvent e)
+//      {
+//        Inventory.save();
+//      }
+//    });
+//
+//    // Add the 'Save' item to the 'File' menu
+//    fileMenu.add(saveItem);
+//
+//    // Add the 'File' menu to the menu bar
+//    menuBar.add(fileMenu);
+//
+//    // Set the menu bar for the frame
+//    setJMenuBar(menuBar);
+//  }
 
   private void modifySelectedItem()
   {
