@@ -44,6 +44,7 @@ public class InventoryWindow extends JFrame
     // Set up the main window
     setTitle("Inventory Manager");
     setSize(400, 300);
+    setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
     setLayout(new BorderLayout());
 
     // Initialize the inventory model and list
@@ -112,6 +113,15 @@ public class InventoryWindow extends JFrame
     // Show the window
     setVisible(true);
   }
+  
+  /**
+   * Override dispose to reset the instance when the window is closed.
+   */
+  @Override
+  public void dispose() {
+      super.dispose();
+      instance = null;
+  }
 
   /**
    * Returns the single instance of InventoryWindow, creating it if necessary.
@@ -123,7 +133,9 @@ public class InventoryWindow extends JFrame
     if (instance == null)
     {
       instance = new InventoryWindow();
+      instance.requestFocus();
     }
+    instance.requestFocus();
     return instance;
   }
 
