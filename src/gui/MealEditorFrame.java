@@ -50,7 +50,6 @@ public class MealEditorFrame extends AbstractEditorFrame implements MouseListene
    */
   private JButton deleteButton; // Delete Button
   private JTextField nameTextField; // Text Field where name is inserted
-  private JButton openRecipe;
   
   /*
    * Elements List GUI elements.
@@ -76,9 +75,7 @@ public class MealEditorFrame extends AbstractEditorFrame implements MouseListene
   private final String mealFiles = ".mel";
   private final String colonStr = ": "; 
   private final String dot = ".";
-  
-  private final String openRecipeCommand = "openRecipe";
-  
+    
   /**
    * Ctor.
    * 
@@ -169,12 +166,6 @@ public class MealEditorFrame extends AbstractEditorFrame implements MouseListene
     
     // Creates the container that has the scrollable interface with elements and delete button
     Container scrollableDeleteContainer = createScrollDeleteContainer(scrollPane, deleteButton);
-    openRecipe = new JButton("Open Recipe");
-    openRecipe.setEnabled(false);
-    openRecipe.setActionCommand(openRecipeCommand);
-    openRecipe.addActionListener(this);
-    formatButton(openRecipe);
-    ((Container) scrollableDeleteContainer.getComponent(1)).add(openRecipe, 0);
     recipeContainer.add(scrollableDeleteContainer);
     
     
@@ -422,9 +413,6 @@ public class MealEditorFrame extends AbstractEditorFrame implements MouseListene
       activateButtons();
       itemsList.setSelectedValue(null, rootPaneCheckingEnabled);
       itemsList.updateUI();
-    } else if (command.equals(openRecipeCommand)) 
-    {
-      openRecipe();
     }
   }
   
@@ -525,7 +513,9 @@ public class MealEditorFrame extends AbstractEditorFrame implements MouseListene
   @Override
   public void mouseClicked(MouseEvent e)
   {
-    checkRecipeIsSelected();
+    if (e.getClickCount() >= 2) {
+      openRecipe();
+    }
   }
 
 
@@ -548,7 +538,6 @@ public class MealEditorFrame extends AbstractEditorFrame implements MouseListene
   @Override
   public void mouseEntered(MouseEvent e)
   {
-    checkRecipeIsSelected();
     
   }
 
@@ -559,15 +548,5 @@ public class MealEditorFrame extends AbstractEditorFrame implements MouseListene
     // TODO Auto-generated method stub
     
   }
-  
-  private void checkRecipeIsSelected() 
-  {
-    if (items.size() > 0 && itemsList.getSelectedIndex() != -1)
-    {
-      openRecipe.setEnabled(true);
-    } else 
-    {
-      openRecipe.setEnabled(false);
-    }
-  }
+
 }
