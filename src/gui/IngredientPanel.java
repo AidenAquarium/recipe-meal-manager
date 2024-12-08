@@ -605,7 +605,6 @@ public class IngredientPanel extends AbstractEditorPanel implements MouseListene
     } else 
     {
       int index = findIngredientIndex(items.get(itemsList.getSelectedIndex()));
-      System.out.println(index);
       SubstitutionWindow subWin = new SubstitutionWindow(substitutions.get(
             index), this);
       subWin.setVisible(true);
