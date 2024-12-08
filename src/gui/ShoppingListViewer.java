@@ -409,10 +409,10 @@ public class ShoppingListViewer extends AbstractViewer
       Meal mealCast = (Meal) cuisine;
       for (Recipe rcp : mealCast.getCuisines())
       {
-//         if (!label.contains(rcp.getDrinkPairing()))
-//         {
-//         label += rcp.getDrinkPairing() + " ";
-//         }
+         if (!label.contains(rcp.getDrinkPairing()))
+         {
+         label += rcp.getDrinkPairing() + " ";
+         }
       }
     }
     else
