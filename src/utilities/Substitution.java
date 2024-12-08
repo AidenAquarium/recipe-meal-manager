@@ -1,10 +1,13 @@
 package utilities;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Substitution
+public class Substitution implements Serializable
 {
+  private static final long serialVersionUID = 1L;
+  
   Ingredient primary;
   List<Ingredient> data;
 

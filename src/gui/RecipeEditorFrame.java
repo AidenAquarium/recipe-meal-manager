@@ -27,6 +27,7 @@ import utilities.FileUtils;
 import utilities.Ingredient;
 import utilities.Recipe;
 import utilities.Step;
+import utilities.Substitution;
 import utilities.Utensil;
 
 /**
@@ -303,9 +304,10 @@ public class RecipeEditorFrame extends AbstractEditorFrame
     List<Utensil> utensils = getUtensilsPanel().getUtensils();
     List<Step> steps = getStepsPanel().getSteps();
     List<Recipe> recipes = getIngredientPanel().getRecipes();
+    List<Substitution> substitutions = getIngredientPanel().getSubstitutions();
     
     Recipe saveRecipe = new Recipe(name, numServes, steps,
-        ingredients, utensils, recipes);
+        ingredients, utensils, recipes, substitutions);
     
     saveRecipe.setDrinkPairing(recipeDrinkPairingField.getText());
 
@@ -321,7 +323,7 @@ public class RecipeEditorFrame extends AbstractEditorFrame
     catch (IOException e)
     {
       // Shouldnt happen
-      System.out.println(STRINGS.getString("Fail"));
+      e.printStackTrace();
     }
   }
   
@@ -423,15 +425,16 @@ public class RecipeEditorFrame extends AbstractEditorFrame
     List<Utensil> utensils = parsedRecipe.getUtensils();
     List<Recipe> recipes = parsedRecipe.getRecipes();
     List <Step> steps = parsedRecipe.getSteps();
+    List<Substitution> substitutions = parsedRecipe.getSubstitutions();
     
     recipeNameTextField.setText(parsedRecipe.getName());
     recipeServesTextField.setText("" + parsedRecipe.getNumServes());
     recipeDrinkPairingField.setText(parsedRecipe.getDrinkPairing());
 
     
-    for (Ingredient ingredient : ingredients) 
+    for (int i = 0; i < ingredients.size(); i++) 
     {
-      ingredientPanel.addItem(ingredient);
+      ingredientPanel.addItem(substitutions.get(i), ingredients.get(i));
     }
     
     for (Utensil utensil : utensils) 
@@ -439,7 +442,7 @@ public class RecipeEditorFrame extends AbstractEditorFrame
       utensilsPanel.addItem(utensil);
     }
     
-    
+
     for (Recipe recipe : recipes) 
     {
       ingredientPanel.addRecipes(recipe);

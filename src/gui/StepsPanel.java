@@ -125,7 +125,7 @@ public class StepsPanel extends AbstractEditorPanel implements MouseListener
         new Dimension(frameDimension.width / 8, stepsLabelTemp.getPreferredSize().height));
     Container actionContainer = formatTextComboBox(stepsLabelTemp, stepsActionCombo);
     topContainer.add(actionContainer);
-
+    
     // Creating the On Container
     stepsLabelTemp = new JLabel(onStr + colonspace);
     stepsOnCombo = new JComboBox<String>();
