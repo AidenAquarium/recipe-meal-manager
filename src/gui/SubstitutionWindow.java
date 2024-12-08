@@ -59,7 +59,6 @@ public class SubstitutionWindow extends JFrame
     JPanel panel = new JPanel();
     panel.setLayout(new BorderLayout());
 
-    // Center Panel for the List
     listModel = new DefaultListModel<>();
     updateListModel();
     ingredientList = new JList<>(listModel);
@@ -194,17 +193,4 @@ public class SubstitutionWindow extends JFrame
               STRINGS.getString("Error"), JOptionPane.ERROR_MESSAGE);
       }
   }
-
-
-  // public static void main(String[] args)
-  // {
-  // // Create a sample substitution and show the window
-  // Ingredient primary = new Ingredient("EGG", "", 1.0, Unit.INDIVIDUAL);
-  // Substitution substitution = new Substitution(primary);
-  // substitution.addIngredient(new Ingredient("SUGAR", "", 1.0, Unit.INDIVIDUAL));
-  // SwingUtilities.invokeLater(() -> {
-  // SubstitutionWindow window = new SubstitutionWindow(substitution);
-  // window.setVisible(true);
-  // });
-  // }
 }
