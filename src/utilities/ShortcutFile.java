@@ -22,6 +22,11 @@ import javax.swing.KeyStroke;
 import gui.MainWindowController;
 import gui.ShortcutsWindow;
 
+/**
+ * Reads writes and creates shortcuts.
+ * 
+ * @author Patrick Jabalee and Sheldon Phillips
+ */
 public class ShortcutFile
 {
   

@@ -48,7 +48,9 @@ public class ShortcutsWindow extends JFrame
   private String shortcutCommand = null;
   
 
-  
+  /**
+   * The constructor.
+   */
   public ShortcutsWindow() 
   {
     super(STRINGS.getString("Shortcuts_Window"));
@@ -59,6 +61,9 @@ public class ShortcutsWindow extends JFrame
     formatPanel();
   }
   
+  /**
+   * Creates the panel to put onto the frame.
+   */
   private void formatPanel()
   {
     // do the stuff with the thing
@@ -135,8 +140,6 @@ public class ShortcutsWindow extends JFrame
           JOptionPane.showMessageDialog(null, STRINGS.getString("Shortcut_Command_Cannot_Be_Null"));
           return;
         }
-//        updateShortcutKeys();
-//        KeyStroke newKeyStroke = KeyStroke.getKeyStroke(shortcutKeys);
         
         ShortcutFile.createShortcut(tempKey, commandActions.get((String) shortcutCommandDropDown.getSelectedItem()));
         dispose();
@@ -152,24 +155,32 @@ public class ShortcutsWindow extends JFrame
     add(addShortcutButton);
   }
   
+  /**
+   * Updates the shortcutKeys.
+   */
   private void updateShortcutKeys()
   {
     shortcutKeys = shortcutKeyTextField.getText();
   }
   
+  /**
+   * Returns the inputMap.
+   * 
+   * @return the input map
+   */
   public InputMap getInputMap()
   {
     return inputs;
   }
   
+  /**
+   * Returns the action map.
+   * 
+   * @return the acion map
+   */
   public ActionMap getActionMap()
   {
     return actions;
   }
   
-//  public MainWindowController getMainWindowController()
-//  {
-//    return controller;
-//  }
-
 }

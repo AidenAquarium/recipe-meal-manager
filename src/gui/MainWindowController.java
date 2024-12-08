@@ -50,6 +50,11 @@ public class MainWindowController implements ActionListener
 
   JPanel mainWindowPanel;
 
+  /**
+   * The constructor for the controller.
+   * 
+   * @param mainWindowPanel the panel this controller controls
+   */
   public MainWindowController(JPanel mainWindowPanel)
   {
     exists = false;

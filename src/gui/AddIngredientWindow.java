@@ -175,13 +175,13 @@ public class AddIngredientWindow extends JDialog
     return panel;
   }
   
+  /**
+   * Sets the name of the gui textfield to the a name.
+   * 
+   * @param name the name to set it to
+   */
   public void setName(String name) {
     nameField.setText(name);
   }
 
-//   public static void main(String[] args) {
-//   // Create an instance of AddIngredientWindow and make it visible
-//   AddIngredientWindow window = new AddIngredientWindow();
-//   window.setVisible(true);
-//   }
 }

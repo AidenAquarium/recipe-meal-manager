@@ -34,23 +34,14 @@ public abstract class ToolsFrame extends JFrame implements ActionListener
   
   protected String[] ingredients;
   
+  /**
+   * The constructor.
+   * 
+   * @param title the title of the frame
+   */
   public ToolsFrame(final String title) {
     initializeFrame(title);
     
-//    //Create the Ingredient list with the hashmap
-//    Set<String> keys = IngredientFile.ingredients.keySet(); // getting the ingredient names
-//    
-//    ingredients = new String[keys.size() + 1]; // creating the array to put in the drop down
-//    
-//    ingredients[0] = ""; // Set the first element as an empty string
-//
-//    // Copy the keys into the array, starting from index 1
-//    int index = 1;
-//    for (String key : keys) 
-//    {
-//      ingredients[index++] = key;
-//    }
-//    Arrays.sort(ingredients);
   }
   
   /**
@@ -108,6 +99,12 @@ public abstract class ToolsFrame extends JFrame implements ActionListener
     return menuBar;
   }
   
+  /**
+   * Creates a button with an imageIcon.
+   * 
+   * @param icon the imageIcon
+   * @return the created JButton
+   */
   private JButton createButton(final ImageIcon icon) {
     Image scaledImage = icon.getImage().getScaledInstance(20, 20, Image.SCALE_FAST);
     ImageIcon scaledIcon = new ImageIcon(scaledImage);
@@ -121,16 +118,25 @@ public abstract class ToolsFrame extends JFrame implements ActionListener
           icon.getIconHeight() + 5));
     return button;
   }
-  public abstract void setIngredientDropDown();
-  
-  public abstract void setUnitDropDowns();
-  
-  //Abstract method to handle button actions
-  protected abstract void onButtonClicked(ActionEvent e);
   
   /**
-   * Does the 
+   * Sets the ingredient drop down with the correct ingredients.
    */
+  public abstract void setIngredientDropDown();
+  
+  /**
+   * Sets the units drop down with the correct units
+   */
+  public abstract void setUnitDropDowns();
+  
+  /**
+   * Deals with action events when a button is clicked.
+   * 
+   * @param e the ActionEvent
+   */
+  protected abstract void onButtonClicked(ActionEvent e);
+  
+  @Override
   public void actionPerformed(ActionEvent e) {
       onButtonClicked(e); // Delegate action to subclass method
   }
