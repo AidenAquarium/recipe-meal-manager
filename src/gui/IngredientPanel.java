@@ -473,9 +473,9 @@ public class IngredientPanel extends AbstractEditorPanel implements MouseListene
         int index = 0;
         while (index < ingredients.size()) 
         {
-          String ingredientStr = items.get(index);
-          
-          if (ingredients.get(index).toString().equals(ingredientStr)) 
+          String ingredientStr = items.get(indices[i]);
+
+          if (substitutions.get(index).getPrimary().toString().equals(ingredientStr)) 
           {
             recipeFrame.getStepsPanel().deleteIngredient(ingredients.get(index));
             ingredients.remove(index);
