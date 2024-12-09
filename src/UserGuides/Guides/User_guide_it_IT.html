@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Guida Utente</title>
+    <title>Guida dell'utente</title>
     <style>
         * {
             margin: 0;
@@ -14,8 +14,8 @@
 
         body {
             line-height: 1.6;
-            background-color: #f4f4f9;
-            color: #333;
+            background-color: #00c862;
+            color: #f40038;
             padding: 20px;
         }
 
@@ -37,7 +37,7 @@
             display: flex;
             justify-content: space-around;
             list-style-type: none;
-            background: #333;
+            background: #f40038;
             padding: 10px;
             border-radius: 5px;
         }
@@ -47,7 +47,7 @@
         }
 
         nav ul li a {
-            color: #fff;
+            color: #f9f9f9;
             text-decoration: none;
         }
 
@@ -56,14 +56,14 @@
         }
 
         h1, h2 {
-            color: #333;
+            color: #f40038;
         }
 
         footer {
             text-align: center;
             padding: 20px;
             font-size: 0.9em;
-            color: #555;
+            color: #f9f9f9;
         }
 
     </style>
@@ -71,133 +71,157 @@
 <body>
 
     <header>
-        <h1>Guida Utente di KiloBites</h1>
+        <h1>Guida dell'utente per KiloBites</h1>
         <p>La tua guida completa per utilizzare KiloBites in modo efficace.</p>
     </header>
 
     <nav>
         <ul>
             <li><a href="#introduction">Introduzione</a></li>
-            <li><a href="#getting-started">Primi Passi</a></li>
-            <li><a href="#faq">Domande Frequenti</a></li>
-            <li><a href="#contact">Contatto</a></li>
+            <li><a href="#getting-started">Iniziare</a></li>
+            <li><a href="#faq">Domande Frequenti (FAQ)</a></li>
+            <li><a href="#contact">Contatti</a></li>
         </ul>
     </nav>
 
     <main>
         <section id="introduction">
             <h2>Introduzione</h2>
-            <p>Benvenuto nella Guida Utente di KiLowBites! Questa guida fornisce tutte le informazioni necessarie per iniziare con KiLowBites, comprendere le sue funzionalità e risolvere problemi comuni.</p>
+            <p>Benvenuto nella Guida dell'utente di KiLowBites! Questa guida fornisce tutte le informazioni necessarie per iniziare con KiLowBites, comprendere le sue funzionalità e risolvere i problemi comuni.</p>
         </section>
 
         <section id="getting-started">
-            <h2>Primi Passi</h2>
-            <p>Questa sezione copre i fondamenti della finestra principale.</p>
+            <h2>Iniziare</h2>
+            <p>Questa sezione copre le basi della Finestra Principale.</p>
             <ul>
-				<img src="mainwindowitalian.png">
-                <li><strong>File:</strong> Esci Chiude il programma.</li>
-                <li><strong>Modifica:</strong> <a href="#recipeEditor">Ricetta</a> ti permette di modificare o creare una nuova ricetta e <a href="#mealeditor">Pasto</a> fa lo stesso per i pasti.</li>
-                <li><strong><a href="#searcher">Cerca</a>:</strong> Ricetta ti permette di cercare una ricetta specifica e Pasto fa lo stesso per i pasti.</li>
-                <li><strong>Visualizza:</strong> <a href="#shoppinglistviewer">Lista della Spesa</a> ti consente di creare una lista della spesa per pasti e ricette, e <a href="#processviewer">Processo</a> permette di visualizzare un pasto o una ricetta.</li>
-                <li><strong>Strumenti:</strong> <a href="#calorieconverter">Calcolatore di Calorie</a> calcola le calorie di un alimento specifico, e <a href="#unitconverter">Convertitore di Unità</a> permette conversioni tra unità diverse.</li>
-                <li><strong>Aiuto:</strong> La Guida Utente apre questo documento.</li>
+                <img src="mainwindowitalian.png">
+                <li><strong>File:</strong> Esci per chiudere il programma.</li>
+                <li><strong>Modifica:</strong> <a href="#recipeEditor">Ricetta</a> ti consente di modificare o creare una nuova ricetta e <a href="#mealeditor">Pasto</a> fa lo stesso per i pasti.</li>
+                <li><strong><a href="#searcher">Cerca</a>:</strong> Ricetta ti consente di cercare una determinata ricetta e Pasto fa lo stesso per i pasti.</li>
+                <li><strong>Vista:</strong> <a href="#shoppinglistviewer">Lista della Spesa</a> ti consente di creare una lista della spesa per una serie di pasti e ricette, mentre il <a href="#processviewer">Processo</a> ti permette di vedere un pasto o una ricetta.</li>
+                <li><strong>Strumenti:</strong> <a href="#calorieconverter">Calorie Converter</a> ti aiuta a calcolare le calorie in un determinato alimento e <a href="#unitconverter">UnitConverter</a> ti permette di convertire tra diverse unità.</li>
+                <li><strong>Aiuto:</strong> La Guida dell'utente apre questo documento.</li>
             </ul>
         </section>
 
         <section id="recipeeditor">
             <h2>Editor di Ricette</h2>
-            <p>In questa sezione, forniamo guide passo-passo per modificare le ricette:</p>
+            <p>In questa sezione, forniamo guide passo-passo per la modifica delle ricette:</p>
             <ul>
-				<img src="recipeeditoritalian.png">
-                <li><strong>Pulsanti in Alto a Sinistra:</strong> Sono Nuovo, Apri, Salva, Salva Come, e Chiudi, ciascuno esegue la sua funzione indicata.</li>
-                <li><strong>Nome e Porzioni:</strong> Qui inserisci il nome della ricetta e il numero di persone servite.</li>
-                <li><strong>Utensili:</strong> Puoi aggiungere utensili alla ricetta. È disponibile anche una funzione di eliminazione.</li>
-                <li><strong>Ingredienti:</strong> Puoi aggiungere ingredienti alla ricetta. È disponibile anche una funzione di eliminazione.</li>
-                <li><strong>Passaggi:</strong> Puoi aggiungere passaggi alla ricetta, eliminare e riordinare usando le frecce su e giù per cambiare l’ordine dei passaggi.</li>
+                <img src="recipeeditoritalian.png">
+                <li><strong>Pulsanti in alto a sinistra:</strong> Questi includono Nuovo, Apri, Salva, Salva con nome e Chiudi, ciascuno con la propria funzione.</li>
+                <li><strong>Nome e Porzioni:</strong> Qui inserisci il nome della ricetta e il numero di persone che la ricetta serve.</li>
+                <li><strong>Utensili:</strong> Puoi aggiungere utensili alla ricetta. C'è anche una funzione per eliminarli.</li>
+                <li><strong>Ingredienti:</strong> Puoi aggiungere ingredienti alla ricetta. C'è anche una funzione per eliminarli.</li>
+                <li><strong>Passaggi:</strong> Puoi aggiungere passaggi alla ricetta. C'è anche una funzione per eliminarli e una funzione per scambiare l'ordine dei passaggi utilizzando le frecce su e giù a sinistra. Il tempo del passaggio è il tempo necessario per completare il passaggio.</li>
+                <li><strong>Abbinamento con Bevande:</strong> Puoi aggiungere un abbinamento con una bevanda alla ricetta.</li>
             </ul>
         </section>
 
         <section id="mealeditor">
-          <h2>Editor di Pasti</h2>
-          <p>In questa sezione, forniamo guide passo-passo per modificare i pasti:</p>
-          <ul>
-			<img src="mealeditoritalain.png">'
-              <li><strong>Pulsanti in Alto a Sinistra:</strong> Sono Nuovo, Apri, Salva, Salva Come, e Chiudi, ciascuno esegue la sua funzione indicata.</li>
-              <li><strong>Aggiungi Ricetta:</strong> Aggiungi ricette con il pulsante aggiungi ricetta. Non puoi aggiungere ricette duplicate.</li>
-          </ul>
+            <h2>Editor di Pasti</h2>
+            <p>In questa sezione, forniamo guide passo-passo per la modifica dei pasti:</p>
+            <ul>
+                <img src="mealeditoritalian.png">
+                <li><strong>Pulsanti in alto a sinistra:</strong> Questi sono Nuovo, Apri, Salva, Salva con nome e Chiudi, ciascuno con la propria funzione.</li>
+                <li><strong>Aggiungere Ricette:</strong> Puoi aggiungere ricette utilizzando il pulsante "Aggiungi ricetta". Non puoi aggiungere ricette duplicate.</li>
+            </ul>
         </section>
 
         <section id="searcher">
-          <h2>Ricerca Ricette/Pasti</h2>
-          <p>In questa sezione, forniamo guide passo-passo per la ricerca:</p>
-          <ul>
-			<img src="searchingitalian.png">'
-			  <li><strong>Apri File:</strong> Quando si seleziona l'elemento del menu, si aprirà un file explorer dove scegli la directory in cui cercare.</li>
-              <li><strong>Ingrediente:</strong> Digita l'ingrediente che desideri cercare. Assicurati di scriverlo correttamente.</li>
-			  <li><strong>Contiene:</strong> Qui decidi se includere o escludere l'ingrediente. Se incluso, appariranno solo le ricette con quell'ingrediente e viceversa se escluso.</li>
-			  <li><strong>Cerca:</strong> Premi il pulsante di ricerca e appariranno tutte le ricette corrispondenti alle tue scelte.</li>
-          </ul>
+            <h2>Ricerca Ricette/Pasti</h2>
+            <p>In questa sezione, forniamo guide passo-passo per la ricerca:</p>
+            <ul>
+                <img src="searchingitalian.png">
+                <li><strong>Apertura File:</strong> Quando selezioni l'elemento del menu, si apre un hub di file, dove puoi scegliere la directory in cui desideri cercare.</li>
+                <li><strong>Ingrediente:</strong> Digita l'ingrediente che desideri cercare. Assicurati di scriverlo correttamente.</li>
+                <li><strong>Contiene:</strong> Qui scegli se consentire o meno l'ingrediente. Se lo consenti, verranno visualizzate solo le ricette con quell'ingrediente e viceversa per disabilitarlo.</li>
+                <li><strong>Cerca:</strong> Premi il pulsante di ricerca e verranno visualizzate tutte le ricette in base alle tue impostazioni.</li>
+            </ul>
         </section>
 
         <section id="shoppinglistviewer">
-          <h2>Visualizzatore Lista della Spesa</h2>
-          <p>In questa sezione, forniamo guide passo-passo per il visualizzatore lista della spesa:</p>
-          <ul>
-			<img src="shoppinglistvieweritalian.png">'
-              <li><strong>Apri File:</strong> Quando si seleziona l'elemento del menu, si aprirà un file explorer dove scegli la ricetta o il pasto per la lista della spesa.</li>
-              <li><strong>Numero di Persone:</strong> Seleziona il numero di persone da servire e verrà calcolata la quantità di ingredienti necessaria.</li>
-              <li><strong>Pulsante Stampa:</strong> Premendo questo pulsante potrai stampare la ricetta o il pasto selezionato.</li>
-              <li><strong>Lista:</strong> Verranno elencati gli elementi da acquistare per il pasto o la ricetta selezionata.</li>
-          </ul>
+            <h2>Visualizzatore Lista della Spesa</h2>
+            <p>In questa sezione, forniamo guide passo-passo per il Visualizzatore della Lista della Spesa:</p>
+            <ul>
+                <img src="shoppinglistvieweritalian.png">
+                <li><strong>Apertura File:</strong> Quando selezioni l'elemento del menu, si apre un hub di file dove puoi scegliere la ricetta o il pasto per cui desideri vedere la lista della spesa.</li>
+                <li><strong>Numero di Persone:</strong> Seleziona il numero di persone che servirai e verrà calcolato il quantitativo degli ingredienti necessari.</li>
+                <li><strong>Pulsante Stampa:</strong> Premendo questo pulsante puoi stampare la ricetta o il pasto che hai selezionato.</li>
+                <li><strong>Lista:</strong> Vengono elencati gli ingredienti necessari per il pasto o la ricetta selezionati.</li>
+                <li><strong>Segna come Comprato:</strong> Questo cancellerà la lista e aggiungerà tutti gli articoli all'inventario.</li>
+            </ul>
         </section>
 
         <section id="processviewer">
-          <h2>Visualizzatore Processi</h2>
-          <p>In questa sezione, forniamo guide passo-passo per il visualizzatore dei processi:</p>
-          <ul>
-			<img src="processvieweritalian.png">'
-            <li><strong>Apri File:</strong> Selezionando l'elemento del menu, si aprirà un file explorer dove scegli la ricetta o il pasto che desideri visualizzare.</li>
-            <li><strong>Pulsante Stampa:</strong> Premendo questo pulsante potrai stampare la ricetta o il pasto selezionato.</li>
-            <li><strong>Utensili e Passaggi:</strong> Qui sono mostrati gli utensili e i passaggi che hai creato per la ricetta selezionata.</li>
-          </ul>
+            <h2>Visualizzatore del Processo</h2>
+            <p>In questa sezione, forniamo guide passo-passo per il Visualizzatore del Processo:</p>
+            <ul>
+                <img src="processvieweritalian.png">
+                <li><strong>Apertura File:</strong> Quando selezioni l'elemento del menu, si apre un hub di file dove puoi scegliere la ricetta o il pasto per cui desideri vedere il processo.</li>
+                <li><strong>Pulsante Stampa:</strong> Premendo questo pulsante puoi stampare la ricetta o il pasto che hai selezionato.</li>
+                <li><strong>Utensili e Passaggi:</strong> Qui sono elencati gli utensili e i passaggi creati per la ricetta selezionata.</li>
+                <li><strong>Tempo di Completamento Desiderato:</strong> Questo è il tempo entro cui devi completare la ricetta e qualsiasi passaggio con un tempo specificato mostrerà l'orario di inizio necessario per completare entro l'orario di fine desiderato. Usa il formato XX:XX e l'ora militare per inserire l'orario di fine e premi il pulsante "Aggiorna" per aggiornare i passaggi con l'orario di inizio.</li>
+            </ul>
+        </section>
+
+        <section id="inventory">
+            <h2>Inventario</h2>
+            <p>In questa sezione, forniamo guide passo-passo per l'Inventario:</p>
+            <ul>
+                <img src="inventoryitalian.png">
+                <li><strong>Manipolazione Manuale dell'Inventario:</strong> Clicca su un ingrediente, inserisci la quantità, seleziona l'unità e premi invio per aggiornare l'inventario dell'ingrediente.</li>
+                <li><strong>Preparazione:</strong> Premi questo pulsante, seleziona una ricetta e questo diminuirà la quantità di ciascun ingrediente della ricetta in base alla quantità utilizzata nella ricetta.</li>
+            </ul>
+        </section>
+
+        <section id="shortcuts">
+            <h2>Configurazioni</h2>
+            <p>In questa sezione, forniamo guide passo-passo per la visualizzazione delle preferenze:</p>
+            <ul>
+                <img src="shortcutsitalian.png">
+                <img src="preferencesitalian.png">
+                <li><strong>Scorciatoie:</strong> Digita i tasti per la tua scorciatoia, separati da uno spazio. Qualsiasi lettera singola deve essere maiuscola. Poi seleziona dal menu a discesa cosa dovrebbe fare la scorciatoia. Premi il pulsante "Crea Scorciatoia" e la scorciatoia sarà implementata.</li>
+                <li><strong>Preferenze:</strong> Seleziona il tipo di unità preferito e premi "Seleziona" per aggiornare le unità utilizzate nel programma. Digita un ingrediente esistente e premi "Aggiungi/Modifica" per modificare i valori nutrizionali di quell'ingrediente. Digita un ingrediente nuovo non esistente e premi "Aggiungi/Modifica" per aggiungere quell'ingrediente alla lista degli ingredienti utilizzabili e aggiungere eventuali valori nutrizionali supplementari.</li>
+            </ul>
         </section>
 
         <section id="calorieconverter">
-          <h2>Calcolatore di Calorie</h2>
-          <p>In questa sezione, forniamo guide passo-passo per il calcolatore di calorie:</p>
-          <ul>
-			<img src="calorieconverteritalian.png">'
-              <li><strong>Pulsanti in Alto a Sinistra:</strong> Questi sono i pulsanti di calcolo e ripristino, rispettivamente.</li>
-              <li><strong>Campi:</strong> Ingrediente, Quantità e Unità sono i campi per le informazioni specifiche per i calcoli. Assicurati di compilare tutto prima di convertire.</li>
-              <li><strong>Risultato:</strong> Una volta che i campi sono completi e il pulsante di calcolo è premuto, la risposta apparirà accanto a Calorie.</li>
-          </ul>
+            <h2>Calorie Converter</h2>
+            <p>In questa sezione, forniamo guide passo-passo per il Calorie Converter:</p>
+            <ul>
+                <img src="calorieconverteritalian.png">
+                <li><strong>Pulsanti in alto a sinistra:</strong> Questi sono i pulsanti Calcola e Reset.</li>
+                <li><strong>Inserimenti:</strong> Ingrediente, Quantità e Unità sono dove inserisci le informazioni specifiche per i calcoli. Assicurati di inserirle tutte prima di eseguire la conversione.</li>
+                <li><strong>Risultato:</strong> Una volta compilati i campi di input e cliccato sul pulsante "Calcola", il risultato verrà visualizzato accanto a Calorie.</li>
+            </ul>
         </section>
 
         <section id="unitconverter">
-          <h2>Convertitore di Unità</h2>
-          <p>In questa sezione, forniamo guide passo-passo per la conversione di unità:</p>
-          <ul>
-			<img src="unitconverteritalian.png">'
-            <li><strong>Pulsanti in Alto a Sinistra:</strong> Questi sono i pulsanti di calcolo e ripristino, rispettivamente.</li>
-            <li><strong>Campi:</strong> Unità di Origine, Unità di Destinazione e Quantità di Origine sono i campi necessari. L'ingrediente è richiesto solo per conversioni tra peso e volume.</li>
-            <li><strong>Risultato:</strong> Una volta completati i campi necessari e premuto il pulsante di calcolo, la risposta apparirà accanto a Quantità di Destinazione.</li>
-          </ul>
-      </section>
+            <h2>Unit Converter</h2>
+            <p>In questa sezione, forniamo guide passo-passo per la Conversione delle Unità:</p>
+            <ul>
+                <img src="unitconverteritalian.png">
+                <li><strong>Pulsanti in alto a sinistra:</strong> Questi sono i pulsanti Calcola e Reset.</li>
+                <li><strong>Inserimenti:</strong> Unità di partenza, Unità di destinazione e Quantità di partenza sono dove inserisci queste informazioni specifiche. L'Ingrediente è richiesto solo quando si converte da peso a volume o viceversa.</li>
+                <li><strong>Risultato:</strong> Una volta compilati i campi di input e cliccato sul pulsante "Calcola", il risultato verrà visualizzato accanto a Quantità di destinazione.</li>
+            </ul>
+        </section>
 
         <section id="faq">
             <h2>Domande Frequenti (FAQ)</h2>
-            <p>Trova risposte a domande comuni:</p>
+            <p>Trova risposte alle domande più comuni:</p>
             <dl>
                 <dt>Domanda 1: Come cucino?</dt>
-                <dd>Risposta: Concentrati e basta.</dd>
-                <dt>Domanda 2: Cosa faccio se ho perso il file di una ricetta salvata?</dt>
-                <dd>Risposta: Sfortuna.</dd>
+                <dd>Risposta: Basta seguirlo, fratello.</dd>
+                <dt>Domanda 2: Cosa fare se ho perso il file di una ricetta salvata?</dt>
+                <dd>Risposta: Peccato.</dd>
             </dl>
         </section>
 
         <section id="contact">
             <h2>Contattaci</h2>
-            <p>Se hai bisogno di ulteriore assistenza, contatta il nostro team di supporto.</p>
+            <p>Se hai bisogno di ulteriori assistenza, contatta il nostro team di supporto.</p>
             <ul>
                 <li><strong>Email:</strong> support@kilowbites.com</li>
                 <li><strong>Telefono:</strong> +1-800-KiLowBites</li>
@@ -209,4 +233,5 @@
         <p>&copy; 2024 KitchIntel.</p>
     </footer>
 </body>
+
 </html>

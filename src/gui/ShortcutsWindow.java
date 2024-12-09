@@ -63,7 +63,8 @@ public class ShortcutsWindow extends JFrame
    */
   private void formatPanel()
   {
-    JLabel shortcutKeysText = new JLabel("Enter the keys for the shortcut: ");
+    JLabel shortcutKeysText = new JLabel(
+        STRINGS.getString("Enter_the_keys_for_the_shortcut") + ": ");
 
     shortcutKeyTextField = new JTextField();
     shortcutKeyTextField.setPreferredSize(new Dimension(100, 20));
@@ -76,7 +77,8 @@ public class ShortcutsWindow extends JFrame
       }
     });
 
-    JLabel commandDropDownText = new JLabel("Enter the function for the shortcut: ");
+    JLabel commandDropDownText = new JLabel(
+        STRINGS.getString("Enter_the_function_for_the_shortcut") + ": ");
 
     String[] commandOptions = {"", STRINGS.getString("Exit_Program"),
         STRINGS.getString("Open_Recipe_Editor"), STRINGS.getString("Open_Meal_Editor"),
@@ -112,7 +114,7 @@ public class ShortcutsWindow extends JFrame
       }
     });
 
-    JButton addShortcutButton = new JButton("Create Shortcut");
+    JButton addShortcutButton = new JButton(STRINGS.getString("Create_Shortcut"));
     addShortcutButton.addActionListener(new ActionListener()
     {
       public void actionPerformed(ActionEvent e)

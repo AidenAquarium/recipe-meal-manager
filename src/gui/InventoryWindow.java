@@ -11,7 +11,9 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
+import java.util.ResourceBundle;
 
 import javax.swing.DefaultListModel;
 import javax.swing.JFrame;
@@ -45,88 +47,91 @@ import javax.swing.*;
  */
 public class InventoryWindow extends JFrame
 {
+  static final Locale LOCALE = Locale.getDefault();
+  static final ResourceBundle STRINGS = ResourceBundle.getBundle("gui.Language.Strings");
+  
   private static final long serialVersionUID = 1L;
   private static InventoryWindow instance;
   private DefaultListModel<Inventory.Element> inventoryModel;
   private JList<Inventory.Element> inventoryList;
   private JTextField inputField;
   private JComboBox<Unit> unitComboBox;
+  
 
   /**
    * Constructor
    */
   public InventoryWindow()
   {
-      // Set up the main window
-      setTitle("Inventory Manager");
-      setSize(400, 300);
-      setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
-      setLayout(new BorderLayout());
+    // Set up the main window
+    setTitle(STRINGS.getString("Inventory_Manager"));
+    setSize(400, 300);
+    setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+    setLayout(new BorderLayout());
 
-      // Initialize the inventory model and list
-      inventoryModel = new DefaultListModel<>();
-      inventoryList = new JList<>(inventoryModel);
-      inventoryList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+    // Initialize the inventory model and list
+    inventoryModel = new DefaultListModel<>();
+    inventoryList = new JList<>(inventoryModel);
+    inventoryList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
 
-      // Wrap the list in a scroll pane
-      JScrollPane scrollPane = new JScrollPane(inventoryList);
+    // Wrap the list in a scroll pane
+    JScrollPane scrollPane = new JScrollPane(inventoryList);
 
-      // Add a listener to handle selection changes
-      inventoryList.addListSelectionListener(e -> {
-          if (!e.getValueIsAdjusting())
-          {
-              int selectedIndex = inventoryList.getSelectedIndex();
-              if (selectedIndex != -1)
-              {
-                  Inventory.Element selectedItem = inventoryModel.getElementAt(selectedIndex);
-                  inputField.setText(String.valueOf(selectedItem.getValue()));
-                  unitComboBox.setSelectedItem(selectedItem.getUnit());
-              }
-          }
-      });
+    // Add a listener to handle selection changes
+    inventoryList.addListSelectionListener(e -> {
+      if (!e.getValueIsAdjusting())
+      {
+        int selectedIndex = inventoryList.getSelectedIndex();
+        if (selectedIndex != -1)
+        {
+          Inventory.Element selectedItem = inventoryModel.getElementAt(selectedIndex);
+          inputField.setText(String.valueOf(selectedItem.getValue()));
+          unitComboBox.setSelectedItem(selectedItem.getUnit());
+        }
+      }
+    });
 
-      // Initialize the input field for modifying inventory
-      inputField = new JTextField();
-      inputField.setColumns(20);
-      inputField.addActionListener(e -> modifySelectedItem());
+    // Initialize the input field for modifying inventory
+    inputField = new JTextField();
+    inputField.setColumns(20);
+    inputField.addActionListener(e -> modifySelectedItem());
 
-      // Create the combo box for selecting units
-      unitComboBox = new JComboBox<>(Unit.values());
-      unitComboBox.addActionListener(e -> updateSelectedUnit());
+    // Create the combo box for selecting units
+    unitComboBox = new JComboBox<>(Unit.values());
+    unitComboBox.addActionListener(e -> updateSelectedUnit());
 
-      // Create the "Prepare" button
-      JButton prepareButton = new JButton("Prepare");
-      prepareButton.addActionListener(e -> prepareCuisine());
+    // Create the "Prepare" button
+    JButton prepareButton = new JButton(STRINGS.getString("Prepare"));
+    prepareButton.addActionListener(e -> prepareCuisine());
 
-      // Create a panel for the button and add it to the top
-      JPanel buttonPanel = new JPanel();
-      buttonPanel.add(prepareButton);
+    // Create a panel for the button and add it to the top
+    JPanel buttonPanel = new JPanel();
+    buttonPanel.add(prepareButton);
 
-      // Create an input panel for fields and combo box
-      JPanel inputPanel = new JPanel();
-      inputPanel.setLayout(new FlowLayout(FlowLayout.LEFT));
-      inputPanel.add(inputField);
-      inputPanel.add(unitComboBox);
+    // Create an input panel for fields and combo box
+    JPanel inputPanel = new JPanel();
+    inputPanel.setLayout(new FlowLayout(FlowLayout.LEFT));
+    inputPanel.add(inputField);
+    inputPanel.add(unitComboBox);
 
-      // Add components to the main window
-      add(buttonPanel, BorderLayout.NORTH); // Button panel at the top
-      add(scrollPane, BorderLayout.CENTER); // Scroll pane in the center
-      add(inputPanel, BorderLayout.SOUTH);  // Input panel at the bottom
+    // Add components to the main window
+    add(buttonPanel, BorderLayout.NORTH); // Button panel at the top
+    add(scrollPane, BorderLayout.CENTER); // Scroll pane in the center
+    add(inputPanel, BorderLayout.SOUTH); // Input panel at the bottom
 
-      // Load inventory data
-      Inventory.load(inventoryModel);
+    // Load inventory data
+    Inventory.load(inventoryModel);
 
-      // Show the window
-      setVisible(true);
+    // Show the window
+    setVisible(true);
   }
-
 
   /**
    * Method called when Prepare button is clicked.
    */
   private void prepareCuisine()
   {
-    FileDialog fileDialog = new FileDialog((JFrame)null);
+    FileDialog fileDialog = new FileDialog((JFrame) null);
     FilenameFilter fileFilter = new FilenameFilter()
     {
       @Override
@@ -136,7 +141,7 @@ public class InventoryWindow extends JFrame
       }
     };
     fileDialog.setFilenameFilter(fileFilter); // pass the file filter to the file dialog
-    
+
     fileDialog.setVisible(true); // Show the dialog
 
     // Get the selected file path
@@ -150,41 +155,60 @@ public class InventoryWindow extends JFrame
     {
       Cuisine c = FileUtils.read(filePath);
       List<Ingredient> allIngredients;
-      if (c instanceof Recipe) {
-        allIngredients = compileRecipes((Recipe)c);
-        for (Ingredient i : allIngredients) {
+      if (c instanceof Recipe)
+      {
+        allIngredients = compileRecipes((Recipe) c);
+        for (Ingredient i : allIngredients)
+        {
           String formattedName = i.getName().toUpperCase().replace(" ", "_");
           double oldValue = Inventory.getAmount(formattedName);
           Unit oldUnit = Inventory.getUnit(formattedName);
-          
+
           double newValue;
-          
-          if (i.getUnitOfMeasurement().equals(oldUnit)){
+
+          if (i.getUnitOfMeasurement().equals(oldUnit))
+          {
             newValue = oldValue - i.getIngredientAmount();
-          }else if (!i.getUnitOfMeasurement().equals(Unit.INDIVIDUAL) && !oldUnit.equals(Unit.INDIVIDUAL)) {
-            double convertedInventory = UnitConversion.convert(oldUnit, oldValue, i.getUnitOfMeasurement(), formattedName);
+          }
+          else if (!i.getUnitOfMeasurement().equals(Unit.INDIVIDUAL)
+              && !oldUnit.equals(Unit.INDIVIDUAL))
+          {
+            double convertedInventory = UnitConversion.convert(oldUnit, oldValue,
+                i.getUnitOfMeasurement(), formattedName);
             newValue = convertedInventory - i.getIngredientAmount();
-          }else {
+          }
+          else
+          {
             newValue = 0.0;
           }
           Inventory.setUnit(formattedName, i.getUnitOfMeasurement());
           Inventory.updateAmount(formattedName, newValue);
         }
-      } else if (c instanceof Meal) {
-        allIngredients = compileMeal((Meal)c);
-        for (Ingredient i : allIngredients) {
+      }
+      else if (c instanceof Meal)
+      {
+        allIngredients = compileMeal((Meal) c);
+        for (Ingredient i : allIngredients)
+        {
           String formattedName = i.getName().toUpperCase().replace(" ", "_");
           double oldValue = Inventory.getAmount(formattedName);
           Unit oldUnit = Inventory.getUnit(formattedName);
-          
+
           double newValue;
-          
-          if (i.getUnitOfMeasurement().equals(oldUnit)){
+
+          if (i.getUnitOfMeasurement().equals(oldUnit))
+          {
             newValue = oldValue - i.getIngredientAmount();
-          }else if (!i.getUnitOfMeasurement().equals(Unit.INDIVIDUAL) && !oldUnit.equals(Unit.INDIVIDUAL)) {
-            double convertedInventory = UnitConversion.convert(oldUnit, oldValue, i.getUnitOfMeasurement(), formattedName);
+          }
+          else if (!i.getUnitOfMeasurement().equals(Unit.INDIVIDUAL)
+              && !oldUnit.equals(Unit.INDIVIDUAL))
+          {
+            double convertedInventory = UnitConversion.convert(oldUnit, oldValue,
+                i.getUnitOfMeasurement(), formattedName);
             newValue = convertedInventory - i.getIngredientAmount();
-          }else {
+          }
+          else
+          {
             newValue = 0.0;
           }
           Inventory.setUnit(formattedName, i.getUnitOfMeasurement());
@@ -194,14 +218,14 @@ public class InventoryWindow extends JFrame
     }
     catch (ClassNotFoundException cnfe)
     {
-      JOptionPane.showMessageDialog(null, "Couldn't find file");
+      JOptionPane.showMessageDialog(null, STRINGS.getString("No_Such_File_Found"));
     }
     catch (IOException io)
     {
-      JOptionPane.showMessageDialog(null, "Invalid file");
+      JOptionPane.showMessageDialog(null, STRINGS.getString("No_Such_File_Found"));
     }
   }
-  
+
   private List<Ingredient> compileRecipes(Recipe recipe)
   {
     Map<String, Ingredient> tempMap = new HashMap<String, Ingredient>();
@@ -242,43 +266,42 @@ public class InventoryWindow extends JFrame
     // Return the list of compiled ingredients
     return new ArrayList<>(tempMap.values());
   }
-  
-  public List<Ingredient> compileMeal(Meal meal) {
+
+  public List<Ingredient> compileMeal(Meal meal)
+  {
     Map<String, Ingredient> tempMap = new HashMap<>();
 
     // Loop through each recipe in the meal
-    for (Recipe recipe : meal.getCuisines()) {
-        // Compile ingredients for each recipe
-        List<Ingredient> recipeIngredients = compileRecipes(recipe);
+    for (Recipe recipe : meal.getCuisines())
+    {
+      // Compile ingredients for each recipe
+      List<Ingredient> recipeIngredients = compileRecipes(recipe);
 
-        // Add or update ingredients in the tempMap
-        for (Ingredient ingredient : recipeIngredients) {
-            if (tempMap.containsKey(ingredient.getName())) {
-                Ingredient existing = tempMap.get(ingredient.getName());
-                double newAmount = UnitConversion.convert(
-                        ingredient.getUnitOfMeasurement(),
-                        ingredient.getIngredientAmount(),
-                        existing.getUnitOfMeasurement(),
-                        ingredient.getName()
-                ) + existing.getIngredientAmount();
+      // Add or update ingredients in the tempMap
+      for (Ingredient ingredient : recipeIngredients)
+      {
+        if (tempMap.containsKey(ingredient.getName()))
+        {
+          Ingredient existing = tempMap.get(ingredient.getName());
+          double newAmount = UnitConversion.convert(ingredient.getUnitOfMeasurement(),
+              ingredient.getIngredientAmount(), existing.getUnitOfMeasurement(),
+              ingredient.getName()) + existing.getIngredientAmount();
 
-                Ingredient updated = new Ingredient(
-                        ingredient.getName(),
-                        ingredient.getDetails(),
-                        newAmount,
-                        existing.getUnitOfMeasurement()
-                );
+          Ingredient updated = new Ingredient(ingredient.getName(), ingredient.getDetails(),
+              newAmount, existing.getUnitOfMeasurement());
 
-                tempMap.replace(ingredient.getName(), updated);
-            } else {
-                tempMap.put(ingredient.getName(), ingredient);
-            }
+          tempMap.replace(ingredient.getName(), updated);
         }
+        else
+        {
+          tempMap.put(ingredient.getName(), ingredient);
+        }
+      }
     }
 
     // Return the list of compiled ingredients
     return new ArrayList<>(tempMap.values());
-}
+  }
 
   /**
    * Override dispose to reset the instance when the window is closed.
@@ -354,14 +377,14 @@ public class InventoryWindow extends JFrame
         }
         catch (NumberFormatException ex)
         {
-          //TODO: add language support
-          JOptionPane.showMessageDialog(this, "Please enter a valid number.");
+          // TODO: add language support
+          JOptionPane.showMessageDialog(this, STRINGS.getString("Please_enter_a_valid"));
         }
       }
     }
     else
     {
-      JOptionPane.showMessageDialog(this, "No item selected.");
+      JOptionPane.showMessageDialog(this, STRINGS.getString("No_item_selected"));
     }
   }
 

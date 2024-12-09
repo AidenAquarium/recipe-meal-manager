@@ -57,7 +57,7 @@ public class MainWindow implements Runnable
   private JMenu help;
   UIDefaults defaults = UIManager.getDefaults();
 
-
+  
   /**
    * Stores the command line arguments if needed.
    * 
@@ -68,7 +68,7 @@ public class MainWindow implements Runnable
   {
     defaults.put("Panel.background", new Color(0, 135, 62));
 
-    defaults.put("MenuBar.background", new Color(255, 255, 255));
+    defaults.put("MenuBar.background", new Color(0, 132, 62));
     defaults.put("Menu.foreground", new Color(214, 0, 28));
     // defaults.put("Label.background", new Color(0, 135, 62));
     defaults.put("Label.foreground", new Color(214, 0, 28));
@@ -159,7 +159,6 @@ public class MainWindow implements Runnable
     
     // Create the Menu Bar
     menuBar = new JMenuBar();
-    menuBar.setBackground(new Color(0, 135, 62));
     frame.setJMenuBar(menuBar);
 
     // create action listener controller
@@ -228,7 +227,7 @@ public class MainWindow implements Runnable
     JMenuItem process = new JMenuItem(STRINGS.getString("Process"));
     // A ProcessViewer is opened
     
-    JMenuItem inventory = new JMenuItem("Inventory");
+    JMenuItem inventory = new JMenuItem(STRINGS.getString("Inventory"));
     //An inventory view is opened
     
     // adds action listener to shoppingList
