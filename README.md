@@ -1,24 +1,39 @@
-# KILowBites
+# Recipe and Meal Utilities
+A desktop application for managing recipes and meals, with tools for searching, inventory, tracking, and conversion utilities.
 
-## Product Backlog Negotiated Out
+*This project was completed as a course assignment in Fall 2024 by a group of five students, myself included. It simulated an agile development environment using SCRUM, with version control and 100–125 person-hours logged per 2-week sprint.*
+---
 
-### Stories
+## Features
+- Recipe and Meal Management: Create, edit, and organize recipes and meals.
+- Search Functionality: Find recipes or meals based on ingredients with include/exclude filters
+- Shopping List Generation: Automatically generate shopping lists tailored to serving sizes.
+- Process Viewer: Plan cooking steps with timing based on desired finish times.
+ - Inventory Tracking: Track ingredients, update stock when preparing recipes.
+ - Conversion Tools: Built-in calorie calculator and unit converter for accurate measurements.
+ - Customizable Shortcuts & Preferences: Personalize keyboard shortcuts and units throughout the application.
 
-- The Configuration Epic
-- Logo and Color Scheme
-- Step Timings
-- Step Times
-- Embedded Recipes
-- Drilling-Down into Embedded Recipes
+ ---
 
-## Fixes for Sprint 1
+ ## Technical Highlights
+ - Agile Workflow: Implemented in 2-week SCRUM sprints with peer-reviewed commits.
+ - Comprehensive GUI: Intuitive interface for recipe, meal, and inventory management.
+ - Step Management: Supports reordering, timing, and pairing for each recipe step.
+ - Data Handling: Supports saving/loading recipes and meals for persistent storage.
+ - Automated Calculations: Scales ingredient quantities based on servings; calculates start times for cooking steps.
+- Extensible Utility Tools: Unit conversion handles weight-to-volume conversions; calorie converter supports nutritional calculations.
 
-### Backlog
-- Unsigned values for weights/ volume (no negative values)
-- Allow ingredient field to be empty
-- Check the interaction design document
-- Use recipes/ demonstrations that are provided for presentation
-- Allow reording of steps without removal and insertion
-- Fix deleting an item in the Recipe Editor
-- '+' Button should create a new recipe
-- Before presentation have everyone check the GUI for defects
+---
+
+## Project Structure
+```
+huffman/
+├── doc/ # Documentation
+├── src/ # Source code
+│ ├── gui/ # All GUI elements
+│ ├── icons/ # Any necessary icons
+│ ├── testing/ # Unit tests
+│ ├── UserGuides/ # User Guide
+│ ├── utilities/ # Utils used in unit converter and calorie converter
+└── README.md
+```
