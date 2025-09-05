@@ -2,6 +2,7 @@
 A desktop application for managing recipes and meals, with tools for searching, inventory, tracking, and conversion utilities.
 
 *This project was completed as a course assignment in Fall 2024 by a group of five students, myself included. It simulated an agile development environment using SCRUM, with version control and 100–125 person-hours logged per 2-week sprint.*
+
 ---
 
 ## Features
@@ -37,3 +38,19 @@ huffman/
 │ ├── utilities/ # Utils used in unit converter and calorie converter
 └── README.md
 ```
+
+---
+
+## Setup and Usage
+
+### Requirements
+- Java 21 or Newer
+- A terminal or command prompt
+
+### Compile
+From the project root (recipe-meal-manager-main/) run:
+```javac -d bin (Get-ChildItem -Recurse src -Exclude *Test.java -Filter *.java).FullName```
+
+### Run
+After compiling, run the program with:
+```java -cp "bin;src" drivers.Launcher```
