@@ -48,9 +48,9 @@ huffman/
 - A terminal or command prompt
 
 ### Compile
-From the project root (recipe-meal-manager-main/) run:
+From the project root (recipe-meal-manager-main/) run: <br>
 ```javac -d bin (Get-ChildItem -Recurse src -Exclude *Test.java -Filter *.java).FullName```
 
 ### Run
-After compiling, run the program with:
+After compiling, run the program with: <br>
 ```java -cp "bin;src" drivers.Launcher```
